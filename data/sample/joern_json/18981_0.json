@@ -1,0 +1,103 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 41,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemDeclaration",
+      "code": "static int64_t coroutine_fn bdrv_co_get_block_status_above(BlockDriverState *bs,\n\n        BlockDriverState *base,\n\n        int64_t sector_num,\n\n        int nb_sectors,\n\n        int *pnum)\n\n{\n\n    BlockDriverState *p;\n\n    int64_t ret = 0;\n\n\n\n    assert(bs != base);\n\n    for (p = bs; p != base; p = backing_bs(p)) {\n\n        ret = bdrv_co_get_block_status(p, sector_num, nb_sectors, pnum);\n\n        if (ret < 0 || ret & BDRV_BLOCK_ALLOCATED) {\n\n            break;\n\n        }\n\n        /* [sector_num, pnum] unallocated on this layer, which could be only\n\n         * the first part of [sector_num, nb_sectors].  */\n\n        nb_sectors = MIN(nb_sectors, *pnum);\n\n    }\n\n    return ret;\n\n}",
+      "typeFullName": "<empty>",
+      "columnNumber": 1,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 1,
+      "id": 7,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 8
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      13,
+      15
+    ]
+  ],
+  
+  "cdg_edges":  [
+    
+  ],
+  
+  "ddg_edges":  [
+    
+  ]
+
+}

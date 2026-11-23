@@ -1,0 +1,2316 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 45,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "vorbis_parse",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "vorbis_parse",
+      "signature": "int vorbis_parse (AVCodecParserContext*,AVCodecContext*,uint8_t**,int*,uint8_t*,int)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 45,
+      "_label": "METHOD",
+      "code": "static int vorbis_parse(AVCodecParserContext *s1, AVCodecContext *avctx,\n\n                        const uint8_t **poutbuf, int *poutbuf_size,\n\n                        const uint8_t *buf, int buf_size)\n\n{\n\n    VorbisParseContext *s = s1->priv_data;\n\n    int duration;\n\n\n\n    if (!s->vp && avctx->extradata && avctx->extradata_size) {\n\n        s->vp = av_vorbis_parse_init(avctx->extradata, avctx->extradata_size);\n\n        if (!s->vp)\n\n            goto end;\n\n    }\n\n\n\n    if ((duration = av_vorbis_parse_frame(s->vp, buf, buf_size)) >= 0)\n\n        s1->duration = duration;\n\n\n\nend:\n\n    /* always return the full packet. this parser isn't doing any splitting or\n\n       combining, only packet analysis */\n\n    *poutbuf      = buf;\n\n    *poutbuf_size = buf_size;\n\n    return buf_size;\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s1",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "AVCodecParserContext *s1",
+      "typeFullName": "AVCodecParserContext*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "avctx",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "AVCodecContext *avctx",
+      "typeFullName": "AVCodecContext*",
+      "columnNumber": 51,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "poutbuf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "const uint8_t **poutbuf",
+      "typeFullName": "uint8_t**",
+      "columnNumber": 25,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 3,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "poutbuf_size",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int *poutbuf_size",
+      "typeFullName": "int*",
+      "columnNumber": 50,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 4,
+      "lineNumber": 3,
+      "id": 11
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "const uint8_t *buf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 25,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 5,
+      "lineNumber": 5,
+      "id": 12
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf_size",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int buf_size",
+      "typeFullName": "int",
+      "columnNumber": 45,
+      "order": 6,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 6,
+      "lineNumber": 5,
+      "id": 13
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    VorbisParseContext *s = s1->priv_data;\n\n    int duration;\n\n\n\n    if (!s->vp && avctx->extradata && avctx->extradata_size) {\n\n        s->vp = av_vorbis_parse_init(avctx->extradata, avctx->extradata_size);\n\n        if (!s->vp)\n\n            goto end;\n\n    }\n\n\n\n    if ((duration = av_vorbis_parse_frame(s->vp, buf, buf_size)) >= 0)\n\n        s1->duration = duration;\n\n\n\nend:\n\n    /* always return the full packet. this parser isn't doing any splitting or\n\n       combining, only packet analysis */\n\n    *poutbuf      = buf;\n\n    *poutbuf_size = buf_size;\n\n    return buf_size;\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 7,
+      "_label": "BLOCK",
+      "lineNumber": 7,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "typeFullName": "VorbisParseContext*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "VorbisParseContext* s",
+      "lineNumber": 9,
+      "id": 15
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*s = s1->priv_data",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "VorbisParseContext*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s1->priv_data",
+      "typeFullName": "<empty>",
+      "columnNumber": 29,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s1",
+      "code": "s1",
+      "typeFullName": "AVCodecParserContext*",
+      "columnNumber": 29,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "priv_data",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "priv_data",
+      "lineNumber": 9,
+      "id": 20
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "duration",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 3,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int duration",
+      "lineNumber": 11,
+      "id": 21
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!s->vp && avctx->extradata && avctx->extradata_size)",
+      "columnNumber": 5,
+      "order": 4,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 15,
+      "id": 22
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "!s->vp && avctx->extradata && avctx->extradata_size",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "!s->vp && avctx->extradata",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!s->vp",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->vp",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "VorbisParseContext*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "vp",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "vp",
+      "lineNumber": 15,
+      "id": 28
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "avctx->extradata",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "avctx",
+      "code": "avctx",
+      "typeFullName": "AVCodecContext*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "extradata",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "extradata",
+      "lineNumber": 15,
+      "id": 31
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "avctx->extradata_size",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "avctx",
+      "code": "avctx",
+      "typeFullName": "AVCodecContext*",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "extradata_size",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "extradata_size",
+      "lineNumber": 15,
+      "id": 34
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        s->vp = av_vorbis_parse_init(avctx->extradata, avctx->extradata_size);\n\n        if (!s->vp)\n\n            goto end;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 62,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 15,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "s->vp = av_vorbis_parse_init(avctx->extradata, avctx->extradata_size)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->vp",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "VorbisParseContext*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "vp",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "vp",
+      "lineNumber": 17,
+      "id": 39
+    },
+    {
+      "name": "av_vorbis_parse_init",
+      "signature": "",
+      "code": "av_vorbis_parse_init(avctx->extradata, avctx->extradata_size)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "av_vorbis_parse_init",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "avctx->extradata",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "avctx",
+      "code": "avctx",
+      "typeFullName": "AVCodecContext*",
+      "columnNumber": 38,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "extradata",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "extradata",
+      "lineNumber": 17,
+      "id": 43
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "avctx->extradata_size",
+      "typeFullName": "<empty>",
+      "columnNumber": 56,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "avctx",
+      "code": "avctx",
+      "typeFullName": "AVCodecContext*",
+      "columnNumber": 56,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "extradata_size",
+      "columnNumber": 56,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "extradata_size",
+      "lineNumber": 17,
+      "id": 46
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!s->vp)",
+      "columnNumber": 9,
+      "order": 2,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 19,
+      "id": 47
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!s->vp",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->vp",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "VorbisParseContext*",
+      "columnNumber": 14,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "vp",
+      "columnNumber": 14,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "vp",
+      "lineNumber": 19,
+      "id": 51
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 21,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTGotoStatement",
+      "code": "goto end;",
+      "columnNumber": 13,
+      "order": 1,
+      "controlStructureType": "GOTO",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": 1,
+      "lineNumber": 21,
+      "id": 53
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if ((duration = av_vorbis_parse_frame(s->vp, buf, buf_size)) >= 0)",
+      "columnNumber": 5,
+      "order": 5,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 27,
+      "id": 54
+    },
+    {
+      "name": "<operator>.greaterEqualsThan",
+      "signature": "",
+      "code": "(duration = av_vorbis_parse_frame(s->vp, buf, buf_size)) >= 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.greaterEqualsThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "duration = av_vorbis_parse_frame(s->vp, buf, buf_size)",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "duration",
+      "code": "duration",
+      "typeFullName": "int",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "av_vorbis_parse_frame",
+      "signature": "",
+      "code": "av_vorbis_parse_frame(s->vp, buf, buf_size)",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 2,
+      "methodFullName": "av_vorbis_parse_frame",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->vp",
+      "typeFullName": "<empty>",
+      "columnNumber": 43,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "VorbisParseContext*",
+      "columnNumber": 43,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "vp",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "vp",
+      "lineNumber": 27,
+      "id": 61
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf",
+      "code": "buf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 50,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf_size",
+      "code": "buf_size",
+      "typeFullName": "int",
+      "columnNumber": 55,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 69,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 29,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "s1->duration = duration",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s1->duration",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s1",
+      "code": "s1",
+      "typeFullName": "AVCodecParserContext*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "duration",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "duration",
+      "lineNumber": 29,
+      "id": 69
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "duration",
+      "code": "duration",
+      "typeFullName": "int",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "end",
+      "parserTypeName": "CASTLabelStatement",
+      "code": "end:\n\n    /* always return the full packet. this parser isn't doing any splitting or\n\n       combining, only packet analysis */\n\n    *poutbuf      = buf;",
+      "columnNumber": 1,
+      "order": 6,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 33,
+      "id": 71
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*poutbuf      = buf",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirection",
+      "signature": "",
+      "code": "*poutbuf",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirection",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "poutbuf",
+      "code": "poutbuf",
+      "typeFullName": "uint8_t**",
+      "columnNumber": 6,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf",
+      "code": "buf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*poutbuf_size = buf_size",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 8,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 76,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirection",
+      "signature": "",
+      "code": "*poutbuf_size",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirection",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "poutbuf_size",
+      "code": "poutbuf_size",
+      "typeFullName": "int*",
+      "columnNumber": 6,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf_size",
+      "code": "buf_size",
+      "typeFullName": "int",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "return buf_size;",
+      "columnNumber": 5,
+      "order": 9,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 43,
+      "id": 80
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf_size",
+      "code": "buf_size",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 81,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "int",
+      "columnNumber": 1,
+      "order": 8,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 82
+    },
+    {
+      "name": "s1",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "AVCodecParserContext *s1",
+      "typeFullName": "AVCodecParserContext*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 151
+    },
+    {
+      "name": "avctx",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "AVCodecContext *avctx",
+      "typeFullName": "AVCodecContext*",
+      "columnNumber": 51,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 152
+    },
+    {
+      "name": "poutbuf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "const uint8_t **poutbuf",
+      "typeFullName": "uint8_t**",
+      "columnNumber": 25,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 3,
+      "id": 153
+    },
+    {
+      "name": "poutbuf_size",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int *poutbuf_size",
+      "typeFullName": "int*",
+      "columnNumber": 50,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 4,
+      "lineNumber": 3,
+      "id": 154
+    },
+    {
+      "name": "buf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "const uint8_t *buf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 25,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 5,
+      "lineNumber": 5,
+      "id": 155
+    },
+    {
+      "name": "buf_size",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int buf_size",
+      "typeFullName": "int",
+      "columnNumber": 45,
+      "order": 6,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 6,
+      "lineNumber": 5,
+      "id": 156
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 84
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      84
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      7,
+      82
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      14,
+      22
+    ],
+    [
+      14,
+      54
+    ],
+    [
+      14,
+      71
+    ],
+    [
+      14,
+      72
+    ],
+    [
+      14,
+      76
+    ],
+    [
+      14,
+      80
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      18,
+      20
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      35
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      32
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      29
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      31
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      32,
+      34
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      35,
+      47
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      40
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      40,
+      44
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      41,
+      43
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      44,
+      46
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      52
+    ],
+    [
+      48,
+      49
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      49,
+      51
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      54,
+      65
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      64
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      58
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      58,
+      62
+    ],
+    [
+      58,
+      63
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      66,
+      70
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      67,
+      69
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      75
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      76,
+      79
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      80,
+      81
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      16,
+      28
+    ],
+    [
+      72,
+      77
+    ],
+    [
+      76,
+      80
+    ],
+    [
+      80,
+      82
+    ],
+    [
+      18,
+      16
+    ],
+    [
+      23,
+      39
+    ],
+    [
+      23,
+      61
+    ],
+    [
+      55,
+      69
+    ],
+    [
+      55,
+      73
+    ],
+    [
+      73,
+      72
+    ],
+    [
+      77,
+      76
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      24,
+      23
+    ],
+    [
+      24,
+      34
+    ],
+    [
+      32,
+      23
+    ],
+    [
+      36,
+      51
+    ],
+    [
+      56,
+      55
+    ],
+    [
+      66,
+      73
+    ],
+    [
+      25,
+      24
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      34,
+      32
+    ],
+    [
+      37,
+      43
+    ],
+    [
+      40,
+      36
+    ],
+    [
+      48,
+      73
+    ],
+    [
+      48,
+      61
+    ],
+    [
+      58,
+      56
+    ],
+    [
+      67,
+      66
+    ],
+    [
+      26,
+      25
+    ],
+    [
+      31,
+      29
+    ],
+    [
+      39,
+      37
+    ],
+    [
+      41,
+      46
+    ],
+    [
+      44,
+      40
+    ],
+    [
+      49,
+      48
+    ],
+    [
+      59,
+      58
+    ],
+    [
+      69,
+      67
+    ],
+    [
+      28,
+      26
+    ],
+    [
+      43,
+      41
+    ],
+    [
+      46,
+      44
+    ],
+    [
+      51,
+      49
+    ],
+    [
+      61,
+      59
+    ],
+    [
+      7,
+      20
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      23,
+      48
+    ],
+    [
+      23,
+      58
+    ],
+    [
+      23,
+      49
+    ],
+    [
+      23,
+      61
+    ],
+    [
+      23,
+      51
+    ],
+    [
+      23,
+      36
+    ],
+    [
+      23,
+      37
+    ],
+    [
+      23,
+      46
+    ],
+    [
+      23,
+      56
+    ],
+    [
+      23,
+      41
+    ],
+    [
+      23,
+      40
+    ],
+    [
+      23,
+      59
+    ],
+    [
+      23,
+      44
+    ],
+    [
+      23,
+      55
+    ],
+    [
+      23,
+      39
+    ],
+    [
+      23,
+      43
+    ],
+    [
+      55,
+      66
+    ],
+    [
+      55,
+      69
+    ],
+    [
+      55,
+      67
+    ],
+    [
+      24,
+      34
+    ],
+    [
+      24,
+      32
+    ],
+    [
+      25,
+      29
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      48,
+      58
+    ],
+    [
+      48,
+      61
+    ],
+    [
+      48,
+      56
+    ],
+    [
+      48,
+      59
+    ],
+    [
+      48,
+      55
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      80,
+      82
+    ],
+    [
+      8,
+      82
+    ],
+    [
+      9,
+      82
+    ],
+    [
+      10,
+      82
+    ],
+    [
+      11,
+      82
+    ],
+    [
+      16,
+      82
+    ],
+    [
+      16,
+      82
+    ],
+    [
+      16,
+      82
+    ],
+    [
+      24,
+      82
+    ],
+    [
+      24,
+      82
+    ],
+    [
+      23,
+      82
+    ],
+    [
+      23,
+      82
+    ],
+    [
+      23,
+      82
+    ],
+    [
+      40,
+      82
+    ],
+    [
+      40,
+      82
+    ],
+    [
+      36,
+      82
+    ],
+    [
+      36,
+      82
+    ],
+    [
+      48,
+      82
+    ],
+    [
+      48,
+      82
+    ],
+    [
+      56,
+      82
+    ],
+    [
+      58,
+      82
+    ],
+    [
+      56,
+      82
+    ],
+    [
+      55,
+      82
+    ],
+    [
+      55,
+      82
+    ],
+    [
+      66,
+      82
+    ],
+    [
+      66,
+      82
+    ],
+    [
+      66,
+      82
+    ],
+    [
+      72,
+      82
+    ],
+    [
+      72,
+      82
+    ],
+    [
+      72,
+      82
+    ],
+    [
+      76,
+      82
+    ],
+    [
+      76,
+      82
+    ],
+    [
+      76,
+      82
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      12,
+      72
+    ],
+    [
+      58,
+      72
+    ],
+    [
+      7,
+      72
+    ],
+    [
+      13,
+      76
+    ],
+    [
+      58,
+      76
+    ],
+    [
+      7,
+      76
+    ],
+    [
+      81,
+      80
+    ],
+    [
+      7,
+      81
+    ],
+    [
+      13,
+      81
+    ],
+    [
+      58,
+      81
+    ],
+    [
+      24,
+      23
+    ],
+    [
+      24,
+      23
+    ],
+    [
+      9,
+      23
+    ],
+    [
+      40,
+      36
+    ],
+    [
+      40,
+      36
+    ],
+    [
+      56,
+      55
+    ],
+    [
+      58,
+      55
+    ],
+    [
+      58,
+      55
+    ],
+    [
+      58,
+      55
+    ],
+    [
+      7,
+      55
+    ],
+    [
+      56,
+      66
+    ],
+    [
+      7,
+      66
+    ],
+    [
+      25,
+      24
+    ],
+    [
+      9,
+      24
+    ],
+    [
+      58,
+      56
+    ],
+    [
+      58,
+      56
+    ],
+    [
+      58,
+      56
+    ],
+    [
+      16,
+      25
+    ],
+    [
+      9,
+      40
+    ],
+    [
+      24,
+      40
+    ],
+    [
+      23,
+      40
+    ],
+    [
+      16,
+      48
+    ],
+    [
+      36,
+      48
+    ],
+    [
+      16,
+      58
+    ],
+    [
+      25,
+      58
+    ],
+    [
+      48,
+      58
+    ],
+    [
+      12,
+      58
+    ],
+    [
+      7,
+      58
+    ],
+    [
+      13,
+      58
+    ]
+  ]
+
+}

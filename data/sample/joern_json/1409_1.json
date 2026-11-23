@@ -1,0 +1,2243 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 49,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "qemu_peek_buffer",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "qemu_peek_buffer",
+      "signature": "int qemu_peek_buffer (QEMUFile*,uint8_t*,int,size_t)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 49,
+      "_label": "METHOD",
+      "code": "int qemu_peek_buffer(QEMUFile *f, uint8_t *buf, int size, size_t offset)\n\n{\n\n    int pending;\n\n    int index;\n\n\n\n    assert(!qemu_file_is_writable(f));\n\n\n\n    index = f->buf_index + offset;\n\n    pending = f->buf_size - index;\n\n    if (pending < size) {\n\n        qemu_fill_buffer(f);\n\n        index = f->buf_index + offset;\n\n        pending = f->buf_size - index;\n\n    }\n\n\n\n    if (pending <= 0) {\n\n        return 0;\n\n    }\n\n    if (size > pending) {\n\n        size = pending;\n\n    }\n\n\n\n    memcpy(buf, f->buf + index, size);\n\n    return size;\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "QEMUFile *f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t *buf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "size",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int size",
+      "typeFullName": "int",
+      "columnNumber": 49,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 1,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "offset",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "size_t offset",
+      "typeFullName": "size_t",
+      "columnNumber": 59,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 4,
+      "lineNumber": 1,
+      "id": 11
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    int pending;\n\n    int index;\n\n\n\n    assert(!qemu_file_is_writable(f));\n\n\n\n    index = f->buf_index + offset;\n\n    pending = f->buf_size - index;\n\n    if (pending < size) {\n\n        qemu_fill_buffer(f);\n\n        index = f->buf_index + offset;\n\n        pending = f->buf_size - index;\n\n    }\n\n\n\n    if (pending <= 0) {\n\n        return 0;\n\n    }\n\n    if (size > pending) {\n\n        size = pending;\n\n    }\n\n\n\n    memcpy(buf, f->buf + index, size);\n\n    return size;\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 5,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "pending",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int pending",
+      "lineNumber": 5,
+      "id": 13
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int index",
+      "lineNumber": 7,
+      "id": 14
+    },
+    {
+      "name": "assert",
+      "signature": "",
+      "code": "assert(!qemu_file_is_writable(f))",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 3,
+      "methodFullName": "assert",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!qemu_file_is_writable(f)",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "qemu_file_is_writable",
+      "signature": "",
+      "code": "qemu_file_is_writable(f)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "qemu_file_is_writable",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "code": "f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "index = f->buf_index + offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "int",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "f->buf_index + offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "f->buf_index",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "code": "f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "buf_index",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "buf_index",
+      "lineNumber": 15,
+      "id": 24
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "offset",
+      "code": "offset",
+      "typeFullName": "size_t",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "pending = f->buf_size - index",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 5,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "pending",
+      "code": "pending",
+      "typeFullName": "int",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.subtraction",
+      "signature": "",
+      "code": "f->buf_size - index",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 2,
+      "methodFullName": "<operator>.subtraction",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "f->buf_size",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "code": "f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "buf_size",
+      "columnNumber": 15,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "buf_size",
+      "lineNumber": 17,
+      "id": 31
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "int",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (pending < size)",
+      "columnNumber": 5,
+      "order": 6,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 19,
+      "id": 33
+    },
+    {
+      "name": "<operator>.lessThan",
+      "signature": "",
+      "code": "pending < size",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.lessThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "pending",
+      "code": "pending",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "size",
+      "code": "size",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        qemu_fill_buffer(f);\n\n        index = f->buf_index + offset;\n\n        pending = f->buf_size - index;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 19,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "qemu_fill_buffer",
+      "signature": "",
+      "code": "qemu_fill_buffer(f)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "qemu_fill_buffer",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "code": "f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "index = f->buf_index + offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "f->buf_index + offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "f->buf_index",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "code": "f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "buf_index",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "buf_index",
+      "lineNumber": 23,
+      "id": 45
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "offset",
+      "code": "offset",
+      "typeFullName": "size_t",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "pending = f->buf_size - index",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "pending",
+      "code": "pending",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.subtraction",
+      "signature": "",
+      "code": "f->buf_size - index",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.subtraction",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "f->buf_size",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "code": "f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "buf_size",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "buf_size",
+      "lineNumber": 25,
+      "id": 52
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "int",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (pending <= 0)",
+      "columnNumber": 5,
+      "order": 7,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 31,
+      "id": 54
+    },
+    {
+      "name": "<operator>.lessEqualsThan",
+      "signature": "",
+      "code": "pending <= 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.lessEqualsThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "pending",
+      "code": "pending",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 20,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 31,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        return 0;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 31,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return 0;",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 33,
+      "id": 59
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 33,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (size > pending)",
+      "columnNumber": 5,
+      "order": 8,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 37,
+      "id": 61
+    },
+    {
+      "name": "<operator>.greaterThan",
+      "signature": "",
+      "code": "size > pending",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.greaterThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "size",
+      "code": "size",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "pending",
+      "code": "pending",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        size = pending;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 37,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "size = pending",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "size",
+      "code": "size",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "pending",
+      "code": "pending",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "memcpy",
+      "signature": "",
+      "code": "memcpy(buf, f->buf + index, size)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 9,
+      "methodFullName": "memcpy",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "buf",
+      "code": "buf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "f->buf + index",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "f->buf",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "f",
+      "code": "f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "buf",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "buf",
+      "lineNumber": 45,
+      "id": 74
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "size",
+      "code": "size",
+      "typeFullName": "int",
+      "columnNumber": 33,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 76,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "code": "return size;",
+      "columnNumber": 5,
+      "order": 10,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 47,
+      "id": 77
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "size",
+      "code": "size",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "int",
+      "columnNumber": 1,
+      "order": 6,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 79
+    },
+    {
+      "name": "f",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "QEMUFile *f",
+      "typeFullName": "QEMUFile*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 160
+    },
+    {
+      "name": "buf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t *buf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 161
+    },
+    {
+      "name": "size",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int size",
+      "typeFullName": "int",
+      "columnNumber": 49,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 1,
+      "id": 162
+    },
+    {
+      "name": "offset",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "size_t offset",
+      "typeFullName": "size_t",
+      "columnNumber": 59,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 4,
+      "lineNumber": 1,
+      "id": 163
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 81
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      81
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      79
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      12,
+      15
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      12,
+      26
+    ],
+    [
+      12,
+      33
+    ],
+    [
+      12,
+      54
+    ],
+    [
+      12,
+      61
+    ],
+    [
+      12,
+      69
+    ],
+    [
+      12,
+      77
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      21
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      21,
+      25
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      24
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      28,
+      32
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      31
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      37
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      34,
+      36
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      40
+    ],
+    [
+      37,
+      47
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      40,
+      42
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      42,
+      46
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      45
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      49
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      49,
+      53
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      52
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      54,
+      58
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      57
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      61,
+      65
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      62,
+      64
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      66,
+      68
+    ],
+    [
+      69,
+      70
+    ],
+    [
+      69,
+      71
+    ],
+    [
+      69,
+      76
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      71,
+      75
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      74
+    ],
+    [
+      77,
+      78
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      15,
+      24
+    ],
+    [
+      19,
+      31
+    ],
+    [
+      26,
+      34
+    ],
+    [
+      69,
+      77
+    ],
+    [
+      77,
+      79
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      21,
+      19
+    ],
+    [
+      28,
+      26
+    ],
+    [
+      34,
+      38
+    ],
+    [
+      34,
+      55
+    ],
+    [
+      55,
+      59
+    ],
+    [
+      55,
+      62
+    ],
+    [
+      62,
+      66
+    ],
+    [
+      62,
+      74
+    ],
+    [
+      71,
+      69
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      22,
+      21
+    ],
+    [
+      29,
+      28
+    ],
+    [
+      38,
+      45
+    ],
+    [
+      40,
+      52
+    ],
+    [
+      47,
+      55
+    ],
+    [
+      59,
+      79
+    ],
+    [
+      66,
+      74
+    ],
+    [
+      72,
+      71
+    ],
+    [
+      24,
+      22
+    ],
+    [
+      31,
+      29
+    ],
+    [
+      42,
+      40
+    ],
+    [
+      49,
+      47
+    ],
+    [
+      74,
+      72
+    ],
+    [
+      43,
+      42
+    ],
+    [
+      50,
+      49
+    ],
+    [
+      45,
+      43
+    ],
+    [
+      52,
+      50
+    ],
+    [
+      7,
+      17
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      34,
+      47
+    ],
+    [
+      34,
+      49
+    ],
+    [
+      34,
+      42
+    ],
+    [
+      34,
+      52
+    ],
+    [
+      34,
+      38
+    ],
+    [
+      34,
+      45
+    ],
+    [
+      34,
+      40
+    ],
+    [
+      34,
+      50
+    ],
+    [
+      34,
+      43
+    ],
+    [
+      55,
+      77
+    ],
+    [
+      55,
+      71
+    ],
+    [
+      55,
+      72
+    ],
+    [
+      55,
+      69
+    ],
+    [
+      55,
+      74
+    ],
+    [
+      55,
+      59
+    ],
+    [
+      55,
+      62
+    ],
+    [
+      62,
+      66
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      77,
+      79
+    ],
+    [
+      59,
+      79
+    ],
+    [
+      9,
+      79
+    ],
+    [
+      17,
+      79
+    ],
+    [
+      16,
+      79
+    ],
+    [
+      15,
+      79
+    ],
+    [
+      15,
+      79
+    ],
+    [
+      21,
+      79
+    ],
+    [
+      21,
+      79
+    ],
+    [
+      19,
+      79
+    ],
+    [
+      19,
+      79
+    ],
+    [
+      28,
+      79
+    ],
+    [
+      28,
+      79
+    ],
+    [
+      26,
+      79
+    ],
+    [
+      26,
+      79
+    ],
+    [
+      34,
+      79
+    ],
+    [
+      34,
+      79
+    ],
+    [
+      38,
+      79
+    ],
+    [
+      38,
+      79
+    ],
+    [
+      42,
+      79
+    ],
+    [
+      42,
+      79
+    ],
+    [
+      40,
+      79
+    ],
+    [
+      40,
+      79
+    ],
+    [
+      49,
+      79
+    ],
+    [
+      49,
+      79
+    ],
+    [
+      47,
+      79
+    ],
+    [
+      47,
+      79
+    ],
+    [
+      55,
+      79
+    ],
+    [
+      55,
+      79
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      17,
+      19
+    ],
+    [
+      11,
+      19
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      28,
+      26
+    ],
+    [
+      28,
+      26
+    ],
+    [
+      78,
+      77
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      9,
+      69
+    ],
+    [
+      7,
+      69
+    ],
+    [
+      17,
+      69
+    ],
+    [
+      38,
+      69
+    ],
+    [
+      28,
+      69
+    ],
+    [
+      49,
+      69
+    ],
+    [
+      62,
+      69
+    ],
+    [
+      66,
+      69
+    ],
+    [
+      69,
+      78
+    ],
+    [
+      7,
+      78
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      11,
+      21
+    ],
+    [
+      7,
+      21
+    ],
+    [
+      17,
+      28
+    ],
+    [
+      19,
+      28
+    ],
+    [
+      7,
+      28
+    ],
+    [
+      26,
+      34
+    ],
+    [
+      7,
+      34
+    ],
+    [
+      10,
+      34
+    ],
+    [
+      38,
+      40
+    ],
+    [
+      17,
+      40
+    ],
+    [
+      7,
+      40
+    ],
+    [
+      11,
+      40
+    ],
+    [
+      49,
+      47
+    ],
+    [
+      49,
+      47
+    ],
+    [
+      34,
+      55
+    ],
+    [
+      47,
+      55
+    ],
+    [
+      7,
+      55
+    ],
+    [
+      60,
+      59
+    ],
+    [
+      7,
+      59
+    ],
+    [
+      34,
+      62
+    ],
+    [
+      7,
+      62
+    ],
+    [
+      55,
+      62
+    ],
+    [
+      62,
+      66
+    ],
+    [
+      7,
+      66
+    ],
+    [
+      17,
+      71
+    ],
+    [
+      38,
+      71
+    ],
+    [
+      28,
+      71
+    ],
+    [
+      49,
+      71
+    ],
+    [
+      7,
+      71
+    ],
+    [
+      8,
+      17
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      17,
+      38
+    ],
+    [
+      28,
+      38
+    ],
+    [
+      7,
+      38
+    ],
+    [
+      7,
+      60
+    ],
+    [
+      38,
+      42
+    ],
+    [
+      17,
+      42
+    ],
+    [
+      7,
+      42
+    ],
+    [
+      11,
+      42
+    ],
+    [
+      28,
+      49
+    ],
+    [
+      38,
+      49
+    ],
+    [
+      40,
+      49
+    ],
+    [
+      7,
+      49
+    ]
+  ]
+
+}

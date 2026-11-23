@@ -1,0 +1,866 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 15,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "ff_xvmc_field_end",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "ff_xvmc_field_end",
+      "signature": "void ff_xvmc_field_end (MpegEncContext*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 15,
+      "_label": "METHOD",
+      "code": "void ff_xvmc_field_end(MpegEncContext *s)\n\n{\n\n    struct xvmc_pix_fmt *render = (struct xvmc_pix_fmt*)s->current_picture.f->data[2];\n\n    assert(render);\n\n\n\n    if (render->filled_mv_blocks_num > 0)\n\n        ff_mpeg_draw_horiz_band(s, 0, 0);\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "MpegEncContext *s",
+      "typeFullName": "MpegEncContext*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    struct xvmc_pix_fmt *render = (struct xvmc_pix_fmt*)s->current_picture.f->data[2];\n\n    assert(render);\n\n\n\n    if (render->filled_mv_blocks_num > 0)\n\n        ff_mpeg_draw_horiz_band(s, 0, 0);\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 9,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "render",
+      "typeFullName": "xvmc_pix_fmt*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "struct xvmc_pix_fmt* render",
+      "lineNumber": 5,
+      "id": 10
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*render = (struct xvmc_pix_fmt*)s->current_picture.f->data[2]",
+      "typeFullName": "<empty>",
+      "columnNumber": 25,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 11,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "render",
+      "code": "render",
+      "typeFullName": "xvmc_pix_fmt*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.cast",
+      "signature": "",
+      "code": "(struct xvmc_pix_fmt*)s->current_picture.f->data[2]",
+      "typeFullName": "<empty>",
+      "columnNumber": 35,
+      "order": 2,
+      "methodFullName": "<operator>.cast",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTTypeId",
+      "code": "struct xvmc_pix_fmt*",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 5,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "s->current_picture.f->data[2]",
+      "typeFullName": "<empty>",
+      "columnNumber": 57,
+      "order": 2,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->current_picture.f->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 57,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "s->current_picture.f",
+      "typeFullName": "<empty>",
+      "columnNumber": 57,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->current_picture",
+      "typeFullName": "<empty>",
+      "columnNumber": 57,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "MpegEncContext*",
+      "columnNumber": 57,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "current_picture",
+      "columnNumber": 57,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "current_picture",
+      "lineNumber": 5,
+      "id": 20
+    },
+    {
+      "code": "f",
+      "columnNumber": 57,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "f",
+      "lineNumber": 5,
+      "id": 21
+    },
+    {
+      "code": "data",
+      "columnNumber": 57,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 5,
+      "id": 22
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "2",
+      "typeFullName": "int",
+      "columnNumber": 84,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "assert",
+      "signature": "",
+      "code": "assert(render)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 3,
+      "methodFullName": "assert",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "render",
+      "code": "render",
+      "typeFullName": "xvmc_pix_fmt*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (render->filled_mv_blocks_num > 0)",
+      "columnNumber": 5,
+      "order": 4,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 11,
+      "id": 26
+    },
+    {
+      "name": "<operator>.greaterThan",
+      "signature": "",
+      "code": "render->filled_mv_blocks_num > 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.greaterThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "render->filled_mv_blocks_num",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "render",
+      "code": "render",
+      "typeFullName": "xvmc_pix_fmt*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "filled_mv_blocks_num",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "filled_mv_blocks_num",
+      "lineNumber": 11,
+      "id": 30
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 11,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 13,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "ff_mpeg_draw_horiz_band",
+      "signature": "",
+      "code": "ff_mpeg_draw_horiz_band(s, 0, 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "ff_mpeg_draw_horiz_band",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "MpegEncContext*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 36,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 13,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 39,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 13,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 37
+    },
+    {
+      "name": "s",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "MpegEncContext *s",
+      "typeFullName": "MpegEncContext*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 99
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 39
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      39
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      37
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      9,
+      24
+    ],
+    [
+      9,
+      26
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      22
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      18,
+      20
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      32
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      28,
+      30
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      35
+    ],
+    [
+      33,
+      36
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      11,
+      24
+    ],
+    [
+      24,
+      30
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      27,
+      37
+    ],
+    [
+      27,
+      33
+    ],
+    [
+      14,
+      20
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      28,
+      27
+    ],
+    [
+      33,
+      37
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      30,
+      28
+    ],
+    [
+      17,
+      22
+    ],
+    [
+      22,
+      16
+    ],
+    [
+      18,
+      21
+    ],
+    [
+      21,
+      17
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      7,
+      14
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      27,
+      33
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      13,
+      37
+    ],
+    [
+      11,
+      37
+    ],
+    [
+      11,
+      37
+    ],
+    [
+      24,
+      37
+    ],
+    [
+      24,
+      37
+    ],
+    [
+      27,
+      37
+    ],
+    [
+      27,
+      37
+    ],
+    [
+      33,
+      37
+    ],
+    [
+      33,
+      37
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      24,
+      27
+    ],
+    [
+      7,
+      27
+    ],
+    [
+      8,
+      33
+    ],
+    [
+      7,
+      33
+    ]
+  ]
+
+}

@@ -1,0 +1,3164 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 59,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "scsi_dma_complete",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "scsi_dma_complete",
+      "signature": "void scsi_dma_complete (void*,int)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 59,
+      "_label": "METHOD",
+      "code": "static void scsi_dma_complete(void *opaque, int ret)\n\n{\n\n    SCSIDiskReq *r = (SCSIDiskReq *)opaque;\n\n    SCSIDiskState *s = DO_UPCAST(SCSIDiskState, qdev, r->req.dev);\n\n\n\n    if (r->req.aiocb != NULL) {\n\n        r->req.aiocb = NULL;\n\n        bdrv_acct_done(s->qdev.conf.bs, &r->acct);\n\n    }\n\n\n\n    if (ret < 0) {\n\n        if (scsi_handle_rw_error(r, -ret)) {\n\n            goto done;\n\n        }\n\n    }\n\n\n\n    r->sector += r->sector_count;\n\n    r->sector_count = 0;\n\n    if (r->req.cmd.mode == SCSI_XFER_TO_DEV) {\n\n        scsi_write_do_fua(r);\n\n        return;\n\n    } else {\n\n        scsi_req_complete(&r->req, GOOD);\n\n    }\n\n\n\ndone:\n\n    if (!r->req.io_canceled) {\n\n        scsi_req_unref(&r->req);\n\n    }\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opaque",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "void *opaque",
+      "typeFullName": "void*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int ret",
+      "typeFullName": "int",
+      "columnNumber": 45,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    SCSIDiskReq *r = (SCSIDiskReq *)opaque;\n\n    SCSIDiskState *s = DO_UPCAST(SCSIDiskState, qdev, r->req.dev);\n\n\n\n    if (r->req.aiocb != NULL) {\n\n        r->req.aiocb = NULL;\n\n        bdrv_acct_done(s->qdev.conf.bs, &r->acct);\n\n    }\n\n\n\n    if (ret < 0) {\n\n        if (scsi_handle_rw_error(r, -ret)) {\n\n            goto done;\n\n        }\n\n    }\n\n\n\n    r->sector += r->sector_count;\n\n    r->sector_count = 0;\n\n    if (r->req.cmd.mode == SCSI_XFER_TO_DEV) {\n\n        scsi_write_do_fua(r);\n\n        return;\n\n    } else {\n\n        scsi_req_complete(&r->req, GOOD);\n\n    }\n\n\n\ndone:\n\n    if (!r->req.io_canceled) {\n\n        scsi_req_unref(&r->req);\n\n    }\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 10,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "SCSIDiskReq* r",
+      "lineNumber": 5,
+      "id": 11
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*r = (SCSIDiskReq *)opaque",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 18,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.cast",
+      "signature": "",
+      "code": "(SCSIDiskReq *)opaque",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.cast",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTTypeId",
+      "code": "SCSIDiskReq *",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 5,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opaque",
+      "code": "opaque",
+      "typeFullName": "void*",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "typeFullName": "SCSIDiskState*",
+      "columnNumber": 19,
+      "order": 3,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "SCSIDiskState* s",
+      "lineNumber": 7,
+      "id": 17
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*s = DO_UPCAST(SCSIDiskState, qdev, r->req.dev)",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "SCSIDiskState*",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "DO_UPCAST",
+      "signature": "",
+      "code": "DO_UPCAST(SCSIDiskState, qdev, r->req.dev)",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "DO_UPCAST",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "SCSIDiskState",
+      "code": "SCSIDiskState",
+      "typeFullName": "ANY",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "qdev",
+      "code": "qdev",
+      "typeFullName": "ANY",
+      "columnNumber": 49,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "r->req.dev",
+      "typeFullName": "<empty>",
+      "columnNumber": 55,
+      "order": 3,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 55,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 55,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "req",
+      "columnNumber": 55,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "req",
+      "lineNumber": 7,
+      "id": 26
+    },
+    {
+      "code": "dev",
+      "columnNumber": 55,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "dev",
+      "lineNumber": 7,
+      "id": 27
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (r->req.aiocb != NULL)",
+      "columnNumber": 5,
+      "order": 5,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 11,
+      "id": 28
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "r->req.aiocb != NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "r->req.aiocb",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "req",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "req",
+      "lineNumber": 11,
+      "id": 33
+    },
+    {
+      "code": "aiocb",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "aiocb",
+      "lineNumber": 11,
+      "id": 34
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        r->req.aiocb = NULL;\n\n        bdrv_acct_done(s->qdev.conf.bs, &r->acct);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 11,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "r->req.aiocb = NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "r->req.aiocb",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "req",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "req",
+      "lineNumber": 13,
+      "id": 41
+    },
+    {
+      "code": "aiocb",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "aiocb",
+      "lineNumber": 13,
+      "id": 42
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "bdrv_acct_done",
+      "signature": "",
+      "code": "bdrv_acct_done(s->qdev.conf.bs, &r->acct)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "bdrv_acct_done",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "s->qdev.conf.bs",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "s->qdev.conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->qdev",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "SCSIDiskState*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "qdev",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "qdev",
+      "lineNumber": 15,
+      "id": 49
+    },
+    {
+      "code": "conf",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 15,
+      "id": 50
+    },
+    {
+      "code": "bs",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs",
+      "lineNumber": 15,
+      "id": 51
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&r->acct",
+      "typeFullName": "<empty>",
+      "columnNumber": 41,
+      "order": 2,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->acct",
+      "typeFullName": "<empty>",
+      "columnNumber": 42,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 42,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "acct",
+      "columnNumber": 42,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "acct",
+      "lineNumber": 15,
+      "id": 55
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (ret < 0)",
+      "columnNumber": 5,
+      "order": 6,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 21,
+      "id": 56
+    },
+    {
+      "name": "<operator>.lessThan",
+      "signature": "",
+      "code": "ret < 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.lessThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 15,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 21,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        if (scsi_handle_rw_error(r, -ret)) {\n\n            goto done;\n\n        }\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 21,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (scsi_handle_rw_error(r, -ret))",
+      "columnNumber": 9,
+      "order": 1,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 23,
+      "id": 61
+    },
+    {
+      "name": "scsi_handle_rw_error",
+      "signature": "",
+      "code": "scsi_handle_rw_error(r, -ret)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "scsi_handle_rw_error",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-ret",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 2,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "int",
+      "columnNumber": 38,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            goto done;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 23,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTGotoStatement",
+      "code": "goto done;",
+      "columnNumber": 13,
+      "order": 1,
+      "controlStructureType": "GOTO",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 25,
+      "id": 67
+    },
+    {
+      "name": "<operator>.assignmentPlus",
+      "signature": "",
+      "code": "r->sector += r->sector_count",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "<operator>.assignmentPlus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->sector",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "sector",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "sector",
+      "lineNumber": 33,
+      "id": 71
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->sector_count",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 18,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "sector_count",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "sector_count",
+      "lineNumber": 33,
+      "id": 74
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "r->sector_count = 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 8,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->sector_count",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 76,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "sector_count",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "sector_count",
+      "lineNumber": 35,
+      "id": 78
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 35,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (r->req.cmd.mode == SCSI_XFER_TO_DEV)",
+      "columnNumber": 5,
+      "order": 9,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 37,
+      "id": 80
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "r->req.cmd.mode == SCSI_XFER_TO_DEV",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 81,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "r->req.cmd.mode",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "r->req.cmd",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 83,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 85,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "req",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "req",
+      "lineNumber": 37,
+      "id": 86
+    },
+    {
+      "code": "cmd",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "cmd",
+      "lineNumber": 37,
+      "id": 87
+    },
+    {
+      "code": "mode",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "mode",
+      "lineNumber": 37,
+      "id": 88
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "SCSI_XFER_TO_DEV",
+      "code": "SCSI_XFER_TO_DEV",
+      "typeFullName": "ANY",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        scsi_write_do_fua(r);\n\n        return;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 37,
+      "id": 90,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "scsi_write_do_fua",
+      "signature": "",
+      "code": "scsi_write_do_fua(r)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "scsi_write_do_fua",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 92,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "return;",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 41,
+      "id": 93
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 12,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 43,
+      "id": 94
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        scsi_req_complete(&r->req, GOOD);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 43,
+      "id": 95,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "scsi_req_complete",
+      "signature": "",
+      "code": "scsi_req_complete(&r->req, GOOD)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "scsi_req_complete",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 27,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 28,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 98,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 28,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "req",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "req",
+      "lineNumber": 45,
+      "id": 100
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "GOOD",
+      "code": "GOOD",
+      "typeFullName": "ANY",
+      "columnNumber": 36,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 101,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "done",
+      "parserTypeName": "CASTLabelStatement",
+      "code": "done:\n\n    if (!r->req.io_canceled) {\n\n        scsi_req_unref(&r->req);\n\n    }",
+      "columnNumber": 1,
+      "order": 10,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 51,
+      "id": 102
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!r->req.io_canceled)",
+      "columnNumber": 5,
+      "order": 11,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 53,
+      "id": 103
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!r->req.io_canceled",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 104,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "r->req.io_canceled",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 107,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "req",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "req",
+      "lineNumber": 53,
+      "id": 108
+    },
+    {
+      "code": "io_canceled",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "io_canceled",
+      "lineNumber": 53,
+      "id": 109
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        scsi_req_unref(&r->req);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 53,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "scsi_req_unref",
+      "signature": "",
+      "code": "scsi_req_unref(&r->req)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "scsi_req_unref",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 111,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 112,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "r->req",
+      "typeFullName": "<empty>",
+      "columnNumber": 25,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "SCSIDiskReq*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 114,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "req",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "req",
+      "lineNumber": 55,
+      "id": 115
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 116
+    },
+    {
+      "name": "opaque",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "void *opaque",
+      "typeFullName": "void*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 221
+    },
+    {
+      "name": "ret",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int ret",
+      "typeFullName": "int",
+      "columnNumber": 45,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 222
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 118
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      118
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      116
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      17
+    ],
+    [
+      10,
+      18
+    ],
+    [
+      10,
+      28
+    ],
+    [
+      10,
+      56
+    ],
+    [
+      10,
+      68
+    ],
+    [
+      10,
+      75
+    ],
+    [
+      10,
+      80
+    ],
+    [
+      10,
+      102
+    ],
+    [
+      10,
+      103
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      18,
+      20
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      22
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      27
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      26
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      28,
+      36
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      35
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      30,
+      34
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      31,
+      33
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      44
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      43
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      38,
+      42
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      39,
+      41
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      44,
+      52
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      45,
+      51
+    ],
+    [
+      46,
+      47
+    ],
+    [
+      46,
+      50
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      49
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      53,
+      55
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      60
+    ],
+    [
+      57,
+      58
+    ],
+    [
+      57,
+      59
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      61,
+      66
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      62,
+      64
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      68,
+      69
+    ],
+    [
+      68,
+      72
+    ],
+    [
+      69,
+      70
+    ],
+    [
+      69,
+      71
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      74
+    ],
+    [
+      75,
+      76
+    ],
+    [
+      75,
+      79
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      76,
+      78
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      80,
+      90
+    ],
+    [
+      80,
+      94
+    ],
+    [
+      81,
+      82
+    ],
+    [
+      81,
+      89
+    ],
+    [
+      82,
+      83
+    ],
+    [
+      82,
+      88
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      83,
+      87
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      84,
+      86
+    ],
+    [
+      90,
+      91
+    ],
+    [
+      90,
+      93
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      94,
+      95
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      96,
+      97
+    ],
+    [
+      96,
+      101
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      98,
+      99
+    ],
+    [
+      98,
+      100
+    ],
+    [
+      103,
+      104
+    ],
+    [
+      103,
+      110
+    ],
+    [
+      104,
+      105
+    ],
+    [
+      105,
+      106
+    ],
+    [
+      105,
+      109
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      106,
+      108
+    ],
+    [
+      110,
+      111
+    ],
+    [
+      111,
+      112
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      113,
+      114
+    ],
+    [
+      113,
+      115
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      12,
+      26
+    ],
+    [
+      18,
+      33
+    ],
+    [
+      68,
+      78
+    ],
+    [
+      75,
+      86
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      29,
+      41
+    ],
+    [
+      29,
+      57
+    ],
+    [
+      57,
+      64
+    ],
+    [
+      57,
+      71
+    ],
+    [
+      69,
+      74
+    ],
+    [
+      72,
+      68
+    ],
+    [
+      76,
+      75
+    ],
+    [
+      81,
+      91
+    ],
+    [
+      81,
+      100
+    ],
+    [
+      104,
+      116
+    ],
+    [
+      104,
+      115
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      23,
+      20
+    ],
+    [
+      30,
+      29
+    ],
+    [
+      37,
+      49
+    ],
+    [
+      44,
+      57
+    ],
+    [
+      71,
+      69
+    ],
+    [
+      74,
+      72
+    ],
+    [
+      78,
+      76
+    ],
+    [
+      82,
+      81
+    ],
+    [
+      91,
+      93
+    ],
+    [
+      93,
+      116
+    ],
+    [
+      105,
+      104
+    ],
+    [
+      111,
+      116
+    ],
+    [
+      24,
+      27
+    ],
+    [
+      27,
+      23
+    ],
+    [
+      31,
+      34
+    ],
+    [
+      34,
+      30
+    ],
+    [
+      38,
+      37
+    ],
+    [
+      45,
+      55
+    ],
+    [
+      52,
+      44
+    ],
+    [
+      62,
+      108
+    ],
+    [
+      62,
+      71
+    ],
+    [
+      83,
+      88
+    ],
+    [
+      88,
+      82
+    ],
+    [
+      96,
+      108
+    ],
+    [
+      106,
+      109
+    ],
+    [
+      109,
+      105
+    ],
+    [
+      112,
+      111
+    ],
+    [
+      26,
+      24
+    ],
+    [
+      33,
+      31
+    ],
+    [
+      39,
+      42
+    ],
+    [
+      42,
+      38
+    ],
+    [
+      46,
+      51
+    ],
+    [
+      51,
+      45
+    ],
+    [
+      53,
+      52
+    ],
+    [
+      64,
+      62
+    ],
+    [
+      84,
+      87
+    ],
+    [
+      87,
+      83
+    ],
+    [
+      97,
+      96
+    ],
+    [
+      108,
+      106
+    ],
+    [
+      113,
+      112
+    ],
+    [
+      41,
+      39
+    ],
+    [
+      47,
+      50
+    ],
+    [
+      50,
+      46
+    ],
+    [
+      55,
+      53
+    ],
+    [
+      86,
+      84
+    ],
+    [
+      98,
+      97
+    ],
+    [
+      115,
+      113
+    ],
+    [
+      49,
+      47
+    ],
+    [
+      100,
+      98
+    ],
+    [
+      7,
+      15
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      29,
+      47
+    ],
+    [
+      29,
+      49
+    ],
+    [
+      29,
+      42
+    ],
+    [
+      29,
+      51
+    ],
+    [
+      29,
+      52
+    ],
+    [
+      29,
+      37
+    ],
+    [
+      29,
+      46
+    ],
+    [
+      29,
+      38
+    ],
+    [
+      29,
+      45
+    ],
+    [
+      29,
+      50
+    ],
+    [
+      29,
+      44
+    ],
+    [
+      29,
+      53
+    ],
+    [
+      29,
+      41
+    ],
+    [
+      29,
+      55
+    ],
+    [
+      29,
+      39
+    ],
+    [
+      57,
+      68
+    ],
+    [
+      57,
+      64
+    ],
+    [
+      57,
+      75
+    ],
+    [
+      57,
+      81
+    ],
+    [
+      57,
+      84
+    ],
+    [
+      57,
+      72
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      74
+    ],
+    [
+      57,
+      76
+    ],
+    [
+      57,
+      87
+    ],
+    [
+      57,
+      82
+    ],
+    [
+      57,
+      83
+    ],
+    [
+      57,
+      71
+    ],
+    [
+      57,
+      88
+    ],
+    [
+      57,
+      78
+    ],
+    [
+      57,
+      62
+    ],
+    [
+      57,
+      86
+    ],
+    [
+      81,
+      96
+    ],
+    [
+      81,
+      98
+    ],
+    [
+      81,
+      104
+    ],
+    [
+      81,
+      106
+    ],
+    [
+      81,
+      97
+    ],
+    [
+      81,
+      91
+    ],
+    [
+      81,
+      93
+    ],
+    [
+      81,
+      105
+    ],
+    [
+      81,
+      100
+    ],
+    [
+      81,
+      108
+    ],
+    [
+      81,
+      109
+    ],
+    [
+      104,
+      115
+    ],
+    [
+      104,
+      113
+    ],
+    [
+      104,
+      112
+    ],
+    [
+      104,
+      111
+    ],
+    [
+      62,
+      68
+    ],
+    [
+      62,
+      75
+    ],
+    [
+      62,
+      81
+    ],
+    [
+      62,
+      84
+    ],
+    [
+      62,
+      72
+    ],
+    [
+      62,
+      69
+    ],
+    [
+      62,
+      104
+    ],
+    [
+      62,
+      74
+    ],
+    [
+      62,
+      106
+    ],
+    [
+      62,
+      76
+    ],
+    [
+      62,
+      87
+    ],
+    [
+      62,
+      82
+    ],
+    [
+      62,
+      83
+    ],
+    [
+      62,
+      71
+    ],
+    [
+      62,
+      105
+    ],
+    [
+      62,
+      88
+    ],
+    [
+      62,
+      108
+    ],
+    [
+      62,
+      78
+    ],
+    [
+      62,
+      109
+    ],
+    [
+      62,
+      86
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      93,
+      116
+    ],
+    [
+      14,
+      116
+    ],
+    [
+      12,
+      116
+    ],
+    [
+      12,
+      116
+    ],
+    [
+      18,
+      116
+    ],
+    [
+      20,
+      116
+    ],
+    [
+      18,
+      116
+    ],
+    [
+      18,
+      116
+    ],
+    [
+      29,
+      116
+    ],
+    [
+      29,
+      116
+    ],
+    [
+      37,
+      116
+    ],
+    [
+      37,
+      116
+    ],
+    [
+      44,
+      116
+    ],
+    [
+      44,
+      116
+    ],
+    [
+      44,
+      116
+    ],
+    [
+      57,
+      116
+    ],
+    [
+      57,
+      116
+    ],
+    [
+      64,
+      116
+    ],
+    [
+      62,
+      116
+    ],
+    [
+      62,
+      116
+    ],
+    [
+      68,
+      116
+    ],
+    [
+      68,
+      116
+    ],
+    [
+      75,
+      116
+    ],
+    [
+      75,
+      116
+    ],
+    [
+      81,
+      116
+    ],
+    [
+      91,
+      116
+    ],
+    [
+      91,
+      116
+    ],
+    [
+      20,
+      116
+    ],
+    [
+      96,
+      116
+    ],
+    [
+      81,
+      116
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      12,
+      68
+    ],
+    [
+      62,
+      68
+    ],
+    [
+      7,
+      75
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      7,
+      20
+    ],
+    [
+      7,
+      29
+    ],
+    [
+      29,
+      37
+    ],
+    [
+      7,
+      37
+    ],
+    [
+      9,
+      57
+    ],
+    [
+      7,
+      57
+    ],
+    [
+      7,
+      81
+    ],
+    [
+      7,
+      93
+    ],
+    [
+      12,
+      44
+    ],
+    [
+      12,
+      91
+    ],
+    [
+      62,
+      91
+    ],
+    [
+      68,
+      91
+    ],
+    [
+      75,
+      91
+    ],
+    [
+      7,
+      91
+    ],
+    [
+      96,
+      111
+    ],
+    [
+      12,
+      111
+    ],
+    [
+      20,
+      111
+    ],
+    [
+      29,
+      111
+    ],
+    [
+      37,
+      111
+    ],
+    [
+      62,
+      111
+    ],
+    [
+      104,
+      111
+    ],
+    [
+      12,
+      62
+    ],
+    [
+      7,
+      62
+    ],
+    [
+      64,
+      62
+    ],
+    [
+      12,
+      96
+    ],
+    [
+      20,
+      96
+    ],
+    [
+      29,
+      96
+    ],
+    [
+      37,
+      96
+    ],
+    [
+      62,
+      96
+    ],
+    [
+      7,
+      96
+    ],
+    [
+      57,
+      64
+    ],
+    [
+      7,
+      64
+    ]
+  ]
+
+}

@@ -1,0 +1,7880 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 201,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "vtd_do_iommu_translate",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "vtd_do_iommu_translate",
+      "signature": "void vtd_do_iommu_translate (VTDAddressSpace*,uint8_t,uint8_t,hwaddr,bool,IOMMUTLBEntry*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 201,
+      "_label": "METHOD",
+      "code": "static void vtd_do_iommu_translate(VTDAddressSpace *vtd_as, uint8_t bus_num,\n\n                                   uint8_t devfn, hwaddr addr, bool is_write,\n\n                                   IOMMUTLBEntry *entry)\n\n{\n\n    IntelIOMMUState *s = vtd_as->iommu_state;\n\n    VTDContextEntry ce;\n\n    VTDContextCacheEntry *cc_entry = &vtd_as->context_cache_entry;\n\n    uint64_t slpte;\n\n    uint32_t level;\n\n    uint16_t source_id = vtd_make_source_id(bus_num, devfn);\n\n    int ret_fr;\n\n    bool is_fpd_set = false;\n\n    bool reads = true;\n\n    bool writes = true;\n\n    VTDIOTLBEntry *iotlb_entry;\n\n\n\n    /* Check if the request is in interrupt address range */\n\n    if (vtd_is_interrupt_addr(addr)) {\n\n        if (is_write) {\n\n            /* FIXME: since we don't know the length of the access here, we\n\n             * treat Non-DWORD length write requests without PASID as\n\n             * interrupt requests, too. Withoud interrupt remapping support,\n\n             * we just use 1:1 mapping.\n\n          ...",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "vtd_as",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "VTDAddressSpace *vtd_as",
+      "typeFullName": "VTDAddressSpace*",
+      "columnNumber": 36,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus_num",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t bus_num",
+      "typeFullName": "uint8_t",
+      "columnNumber": 61,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "devfn",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t devfn",
+      "typeFullName": "uint8_t",
+      "columnNumber": 36,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 3,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "hwaddr addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 51,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 4,
+      "lineNumber": 3,
+      "id": 11
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_write",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "bool is_write",
+      "typeFullName": "bool",
+      "columnNumber": 64,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 5,
+      "lineNumber": 3,
+      "id": 12
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "IOMMUTLBEntry *entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 36,
+      "order": 6,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 6,
+      "lineNumber": 5,
+      "id": 13
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    IntelIOMMUState *s = vtd_as->iommu_state;\n\n    VTDContextEntry ce;\n\n    VTDContextCacheEntry *cc_entry = &vtd_as->context_cache_entry;\n\n    uint64_t slpte;\n\n    uint32_t level;\n\n    uint16_t source_id = vtd_make_source_id(bus_num, devfn);\n\n    int ret_fr;\n\n    bool is_fpd_set = false;\n\n    bool reads = true;\n\n    bool writes = true;\n\n    VTDIOTLBEntry *iotlb_entry;\n\n\n\n    /* Check if the request is in interrupt address range */\n\n    if (vtd_is_interrupt_addr(addr)) {\n\n        if (is_write) {\n\n            /* FIXME: since we don't know the length of the access here, we\n\n             * treat Non-DWORD length write requests without PASID as\n\n             * interrupt requests, too. Withoud interrupt remapping support,\n\n             * we just use 1:1 mapping.\n\n             */\n\n            VTD_DPRINTF(MMU, \"write request to interrupt address \"\n\n                        \"gpa 0x%\"PRIx64, addr);\n\n            entry->iova = addr & VTD_PAGE_MASK_4K;\n\n            entry->translated_addr = ad...",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 7,
+      "_label": "BLOCK",
+      "lineNumber": 7,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "IntelIOMMUState* s",
+      "lineNumber": 9,
+      "id": 15
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*s = vtd_as->iommu_state",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "vtd_as->iommu_state",
+      "typeFullName": "<empty>",
+      "columnNumber": 26,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "vtd_as",
+      "code": "vtd_as",
+      "typeFullName": "VTDAddressSpace*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "iommu_state",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "iommu_state",
+      "lineNumber": 9,
+      "id": 20
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 21,
+      "order": 3,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "VTDContextEntry ce",
+      "lineNumber": 11,
+      "id": 21
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cc_entry",
+      "typeFullName": "VTDContextCacheEntry*",
+      "columnNumber": 26,
+      "order": 4,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "VTDContextCacheEntry* cc_entry",
+      "lineNumber": 13,
+      "id": 22
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*cc_entry = &vtd_as->context_cache_entry",
+      "typeFullName": "<empty>",
+      "columnNumber": 26,
+      "order": 5,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cc_entry",
+      "code": "cc_entry",
+      "typeFullName": "VTDContextCacheEntry*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&vtd_as->context_cache_entry",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 2,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "vtd_as->context_cache_entry",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "vtd_as",
+      "code": "vtd_as",
+      "typeFullName": "VTDAddressSpace*",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "context_cache_entry",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "context_cache_entry",
+      "lineNumber": 13,
+      "id": 28
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "slpte",
+      "typeFullName": "uint64_t",
+      "columnNumber": 14,
+      "order": 6,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "uint64_t slpte",
+      "lineNumber": 15,
+      "id": 29
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "level",
+      "typeFullName": "uint32_t",
+      "columnNumber": 14,
+      "order": 7,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "uint32_t level",
+      "lineNumber": 17,
+      "id": 30
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "source_id",
+      "typeFullName": "uint16_t",
+      "columnNumber": 14,
+      "order": 8,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "uint16_t source_id",
+      "lineNumber": 19,
+      "id": 31
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "source_id = vtd_make_source_id(bus_num, devfn)",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 9,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "source_id",
+      "code": "source_id",
+      "typeFullName": "uint16_t",
+      "columnNumber": 14,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "vtd_make_source_id",
+      "signature": "",
+      "code": "vtd_make_source_id(bus_num, devfn)",
+      "typeFullName": "<empty>",
+      "columnNumber": 26,
+      "order": 2,
+      "methodFullName": "vtd_make_source_id",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus_num",
+      "code": "bus_num",
+      "typeFullName": "uint8_t",
+      "columnNumber": 45,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "devfn",
+      "code": "devfn",
+      "typeFullName": "uint8_t",
+      "columnNumber": 54,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 10,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int ret_fr",
+      "lineNumber": 21,
+      "id": 37
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_fpd_set",
+      "typeFullName": "bool",
+      "columnNumber": 10,
+      "order": 11,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "bool is_fpd_set",
+      "lineNumber": 23,
+      "id": 38
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "is_fpd_set = false",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 12,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_fpd_set",
+      "code": "is_fpd_set",
+      "typeFullName": "bool",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "false",
+      "code": "false",
+      "typeFullName": "ANY",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "reads",
+      "typeFullName": "bool",
+      "columnNumber": 10,
+      "order": 13,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "bool reads",
+      "lineNumber": 25,
+      "id": 42
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "reads = true",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 14,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "reads",
+      "code": "reads",
+      "typeFullName": "bool",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "true",
+      "code": "true",
+      "typeFullName": "ANY",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "writes",
+      "typeFullName": "bool",
+      "columnNumber": 10,
+      "order": 15,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "bool writes",
+      "lineNumber": 27,
+      "id": 46
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "writes = true",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 16,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "writes",
+      "code": "writes",
+      "typeFullName": "bool",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "true",
+      "code": "true",
+      "typeFullName": "ANY",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "iotlb_entry",
+      "typeFullName": "VTDIOTLBEntry*",
+      "columnNumber": 19,
+      "order": 17,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "VTDIOTLBEntry* iotlb_entry",
+      "lineNumber": 29,
+      "id": 50
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (vtd_is_interrupt_addr(addr))",
+      "columnNumber": 5,
+      "order": 18,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 35,
+      "id": 51
+    },
+    {
+      "name": "vtd_is_interrupt_addr",
+      "signature": "",
+      "code": "vtd_is_interrupt_addr(addr)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "vtd_is_interrupt_addr",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        if (is_write) {\n\n            /* FIXME: since we don't know the length of the access here, we\n\n             * treat Non-DWORD length write requests without PASID as\n\n             * interrupt requests, too. Withoud interrupt remapping support,\n\n             * we just use 1:1 mapping.\n\n             */\n\n            VTD_DPRINTF(MMU, \"write request to interrupt address \"\n\n                        \"gpa 0x%\"PRIx64, addr);\n\n            entry->iova = addr & VTD_PAGE_MASK_4K;\n\n            entry->translated_addr = addr & VTD_PAGE_MASK_4K;\n\n            entry->addr_mask = ~VTD_PAGE_MASK_4K;\n\n            entry->perm = IOMMU_WO;\n\n            return;\n\n        } else {\n\n            VTD_DPRINTF(GENERAL, \"error: read request from interrupt address \"\n\n                        \"gpa 0x%\"PRIx64, addr);\n\n            vtd_report_dmar_fault(s, source_id, addr, VTD_FR_READ, is_write);\n\n            return;\n\n        }\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 35,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (is_write)",
+      "columnNumber": 9,
+      "order": 1,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 37,
+      "id": 55
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_write",
+      "code": "is_write",
+      "typeFullName": "bool",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            /* FIXME: since we don't know the length of the access here, we\n\n             * treat Non-DWORD length write requests without PASID as\n\n             * interrupt requests, too. Withoud interrupt remapping support,\n\n             * we just use 1:1 mapping.\n\n             */\n\n            VTD_DPRINTF(MMU, \"write request to interrupt address \"\n\n                        \"gpa 0x%\"PRIx64, addr);\n\n            entry->iova = addr & VTD_PAGE_MASK_4K;\n\n            entry->translated_addr = addr & VTD_PAGE_MASK_4K;\n\n            entry->addr_mask = ~VTD_PAGE_MASK_4K;\n\n            entry->perm = IOMMU_WO;\n\n            return;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 37,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemStatement",
+      "code": "VTD_DPRINTF(MMU, \"write request to interrupt address \"\n\n                        \"gpa 0x%\"PRIx64, addr);",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 49,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->iova = addr & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->iova",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "iova",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "iova",
+      "lineNumber": 53,
+      "id": 62
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "addr & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 27,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_PAGE_MASK_4K",
+      "code": "VTD_PAGE_MASK_4K",
+      "typeFullName": "ANY",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->translated_addr = addr & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->translated_addr",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "translated_addr",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "translated_addr",
+      "lineNumber": 55,
+      "id": 69
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "addr & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 38,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_PAGE_MASK_4K",
+      "code": "VTD_PAGE_MASK_4K",
+      "typeFullName": "ANY",
+      "columnNumber": 45,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->addr_mask = ~VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->addr_mask",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 57,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "addr_mask",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "addr_mask",
+      "lineNumber": 57,
+      "id": 76
+    },
+    {
+      "name": "<operator>.not",
+      "signature": "",
+      "code": "~VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 2,
+      "methodFullName": "<operator>.not",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_PAGE_MASK_4K",
+      "code": "VTD_PAGE_MASK_4K",
+      "typeFullName": "ANY",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 57,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->perm = IOMMU_WO",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 5,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 59,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->perm",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 59,
+      "id": 80,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 59,
+      "id": 81,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "perm",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "perm",
+      "lineNumber": 59,
+      "id": 82
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "IOMMU_WO",
+      "code": "IOMMU_WO",
+      "typeFullName": "ANY",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 59,
+      "id": 83,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "return;",
+      "columnNumber": 13,
+      "order": 6,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 61,
+      "id": 84
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 16,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 63,
+      "id": 85
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            VTD_DPRINTF(GENERAL, \"error: read request from interrupt address \"\n\n                        \"gpa 0x%\"PRIx64, addr);\n\n            vtd_report_dmar_fault(s, source_id, addr, VTD_FR_READ, is_write);\n\n            return;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 63,
+      "id": 86,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemStatement",
+      "code": "VTD_DPRINTF(GENERAL, \"error: read request from interrupt address \"\n\n                        \"gpa 0x%\"PRIx64, addr);",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 65,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "vtd_report_dmar_fault",
+      "signature": "",
+      "code": "vtd_report_dmar_fault(s, source_id, addr, VTD_FR_READ, is_write)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "vtd_report_dmar_fault",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 88,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "source_id",
+      "code": "source_id",
+      "typeFullName": "uint16_t",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 90,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 49,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_FR_READ",
+      "code": "VTD_FR_READ",
+      "typeFullName": "ANY",
+      "columnNumber": 55,
+      "order": 4,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 92,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_write",
+      "code": "is_write",
+      "typeFullName": "bool",
+      "columnNumber": 68,
+      "order": 5,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 93,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 5
+    },
+    {
+      "code": "return;",
+      "columnNumber": 13,
+      "order": 3,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 71,
+      "id": 94
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "iotlb_entry = vtd_lookup_iotlb(s, source_id, addr)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 19,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 95,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "iotlb_entry",
+      "code": "iotlb_entry",
+      "typeFullName": "VTDIOTLBEntry*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 79,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "vtd_lookup_iotlb",
+      "signature": "",
+      "code": "vtd_lookup_iotlb(s, source_id, addr)",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "vtd_lookup_iotlb",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 36,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 79,
+      "id": 98,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "source_id",
+      "code": "source_id",
+      "typeFullName": "uint16_t",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 79,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 50,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 79,
+      "id": 100,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (iotlb_entry)",
+      "columnNumber": 5,
+      "order": 20,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 81,
+      "id": 101
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "iotlb_entry",
+      "code": "iotlb_entry",
+      "typeFullName": "VTDIOTLBEntry*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 81,
+      "id": 102,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        VTD_DPRINTF(CACHE, \"hit iotlb sid 0x%\"PRIx16 \" gpa 0x%\"PRIx64\n\n                    \" slpte 0x%\"PRIx64 \" did 0x%\"PRIx16, source_id, addr,\n\n                    iotlb_entry->slpte, iotlb_entry->domain_id);\n\n        slpte = iotlb_entry->slpte;\n\n        reads = iotlb_entry->read_flags;\n\n        writes = iotlb_entry->write_flags;\n\n        goto out;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 81,
+      "id": 103,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemStatement",
+      "code": "VTD_DPRINTF(CACHE, \"hit iotlb sid 0x%\"PRIx16 \" gpa 0x%\"PRIx64\n\n                    \" slpte 0x%\"PRIx64 \" did 0x%\"PRIx16, source_id, addr,\n\n                    iotlb_entry->slpte, iotlb_entry->domain_id);",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 83,
+      "id": 104,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "slpte = iotlb_entry->slpte",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 89,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "slpte",
+      "code": "slpte",
+      "typeFullName": "uint64_t",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 89,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "iotlb_entry->slpte",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 89,
+      "id": 107,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "iotlb_entry",
+      "code": "iotlb_entry",
+      "typeFullName": "VTDIOTLBEntry*",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 89,
+      "id": 108,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "slpte",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "slpte",
+      "lineNumber": 89,
+      "id": 109
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "reads = iotlb_entry->read_flags",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "reads",
+      "code": "reads",
+      "typeFullName": "bool",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 111,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "iotlb_entry->read_flags",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 112,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "iotlb_entry",
+      "code": "iotlb_entry",
+      "typeFullName": "VTDIOTLBEntry*",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "read_flags",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "read_flags",
+      "lineNumber": 91,
+      "id": 114
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "writes = iotlb_entry->write_flags",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 115,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "writes",
+      "code": "writes",
+      "typeFullName": "bool",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 93,
+      "id": 116,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "iotlb_entry->write_flags",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 117,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "iotlb_entry",
+      "code": "iotlb_entry",
+      "typeFullName": "VTDIOTLBEntry*",
+      "columnNumber": 18,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 93,
+      "id": 118,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "write_flags",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "write_flags",
+      "lineNumber": 93,
+      "id": 119
+    },
+    {
+      "parserTypeName": "CASTGotoStatement",
+      "code": "goto out;",
+      "columnNumber": 9,
+      "order": 5,
+      "controlStructureType": "GOTO",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 95,
+      "id": 120
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (cc_entry->context_cache_gen == s->context_cache_gen)",
+      "columnNumber": 5,
+      "order": 21,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 101,
+      "id": 121
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "cc_entry->context_cache_gen == s->context_cache_gen",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 101,
+      "id": 122,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cc_entry->context_cache_gen",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 101,
+      "id": 123,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cc_entry",
+      "code": "cc_entry",
+      "typeFullName": "VTDContextCacheEntry*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 101,
+      "id": 124,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "context_cache_gen",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "context_cache_gen",
+      "lineNumber": 101,
+      "id": 125
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->context_cache_gen",
+      "typeFullName": "<empty>",
+      "columnNumber": 40,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 101,
+      "id": 126,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 40,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 101,
+      "id": 127,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "context_cache_gen",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "context_cache_gen",
+      "lineNumber": 101,
+      "id": 128
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        VTD_DPRINTF(CACHE, \"hit context-cache bus %d devfn %d \"\n\n                    \"(hi %\"PRIx64 \" lo %\"PRIx64 \" gen %\"PRIu32 \")\",\n\n                    bus_num, devfn, cc_entry->context_entry.hi,\n\n                    cc_entry->context_entry.lo, cc_entry->context_cache_gen);\n\n        ce = cc_entry->context_entry;\n\n        is_fpd_set = ce.lo & VTD_CONTEXT_ENTRY_FPD;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 62,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 101,
+      "id": 129,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemStatement",
+      "code": "VTD_DPRINTF(CACHE, \"hit context-cache bus %d devfn %d \"\n\n                    \"(hi %\"PRIx64 \" lo %\"PRIx64 \" gen %\"PRIu32 \")\",\n\n                    bus_num, devfn, cc_entry->context_entry.hi,\n\n                    cc_entry->context_entry.lo, cc_entry->context_cache_gen);",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 103,
+      "id": 130,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ce = cc_entry->context_entry",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 131,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "code": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 132,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cc_entry->context_entry",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 133,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cc_entry",
+      "code": "cc_entry",
+      "typeFullName": "VTDContextCacheEntry*",
+      "columnNumber": 14,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 134,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "context_entry",
+      "columnNumber": 14,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "context_entry",
+      "lineNumber": 111,
+      "id": 135
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "is_fpd_set = ce.lo & VTD_CONTEXT_ENTRY_FPD",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 113,
+      "id": 136,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_fpd_set",
+      "code": "is_fpd_set",
+      "typeFullName": "bool",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 113,
+      "id": 137,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "ce.lo & VTD_CONTEXT_ENTRY_FPD",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 113,
+      "id": 138,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "ce.lo",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 113,
+      "id": 139,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "code": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 113,
+      "id": 140,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "lo",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "lo",
+      "lineNumber": 113,
+      "id": 141
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_CONTEXT_ENTRY_FPD",
+      "code": "VTD_CONTEXT_ENTRY_FPD",
+      "typeFullName": "ANY",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 113,
+      "id": 142,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 12,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 115,
+      "id": 143
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        ret_fr = vtd_dev_to_context_entry(s, bus_num, devfn, &ce);\n\n        is_fpd_set = ce.lo & VTD_CONTEXT_ENTRY_FPD;\n\n        if (ret_fr) {\n\n            ret_fr = -ret_fr;\n\n            if (is_fpd_set && vtd_is_qualified_fault(ret_fr)) {\n\n                VTD_DPRINTF(FLOG, \"fault processing is disabled for DMA \"\n\n                            \"requests through this context-entry \"\n\n                            \"(with FPD Set)\");\n\n            } else {\n\n                vtd_report_dmar_fault(s, source_id, addr, ret_fr, is_write);\n\n            }\n\n            return;\n\n        }\n\n        /* Update context-cache */\n\n        VTD_DPRINTF(CACHE, \"update context-cache bus %d devfn %d \"\n\n                    \"(hi %\"PRIx64 \" lo %\"PRIx64 \" gen %\"PRIu32 \"->%\"PRIu32 \")\",\n\n                    bus_num, devfn, ce.hi, ce.lo,\n\n                    cc_entry->context_cache_gen, s->context_cache_gen);\n\n        cc_entry->context_entry = ce;\n\n        cc_entry->context_cache_gen = s->context_cache_gen;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 115,
+      "id": 144,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ret_fr = vtd_dev_to_context_entry(s, bus_num, devfn, &ce)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 117,
+      "id": 145,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 117,
+      "id": 146,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "vtd_dev_to_context_entry",
+      "signature": "",
+      "code": "vtd_dev_to_context_entry(s, bus_num, devfn, &ce)",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "vtd_dev_to_context_entry",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 117,
+      "id": 147,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 43,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 117,
+      "id": 148,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus_num",
+      "code": "bus_num",
+      "typeFullName": "uint8_t",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 117,
+      "id": 149,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "devfn",
+      "code": "devfn",
+      "typeFullName": "uint8_t",
+      "columnNumber": 55,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 117,
+      "id": 150,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&ce",
+      "typeFullName": "<empty>",
+      "columnNumber": 62,
+      "order": 4,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 117,
+      "id": 151,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "code": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 63,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 117,
+      "id": 152,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "is_fpd_set = ce.lo & VTD_CONTEXT_ENTRY_FPD",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 119,
+      "id": 153,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_fpd_set",
+      "code": "is_fpd_set",
+      "typeFullName": "bool",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 119,
+      "id": 154,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "ce.lo & VTD_CONTEXT_ENTRY_FPD",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 119,
+      "id": 155,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "ce.lo",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 119,
+      "id": 156,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "code": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 119,
+      "id": 157,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "lo",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "lo",
+      "lineNumber": 119,
+      "id": 158
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_CONTEXT_ENTRY_FPD",
+      "code": "VTD_CONTEXT_ENTRY_FPD",
+      "typeFullName": "ANY",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 119,
+      "id": 159,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (ret_fr)",
+      "columnNumber": 9,
+      "order": 3,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 121,
+      "id": 160
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 121,
+      "id": 161,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            ret_fr = -ret_fr;\n\n            if (is_fpd_set && vtd_is_qualified_fault(ret_fr)) {\n\n                VTD_DPRINTF(FLOG, \"fault processing is disabled for DMA \"\n\n                            \"requests through this context-entry \"\n\n                            \"(with FPD Set)\");\n\n            } else {\n\n                vtd_report_dmar_fault(s, source_id, addr, ret_fr, is_write);\n\n            }\n\n            return;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 121,
+      "id": 162,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ret_fr = -ret_fr",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 123,
+      "id": 163,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 123,
+      "id": 164,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-ret_fr",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 123,
+      "id": 165,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 123,
+      "id": 166,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (is_fpd_set && vtd_is_qualified_fault(ret_fr))",
+      "columnNumber": 13,
+      "order": 2,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 125,
+      "id": 167
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "is_fpd_set && vtd_is_qualified_fault(ret_fr)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 125,
+      "id": 168,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_fpd_set",
+      "code": "is_fpd_set",
+      "typeFullName": "bool",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 125,
+      "id": 169,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "vtd_is_qualified_fault",
+      "signature": "",
+      "code": "vtd_is_qualified_fault(ret_fr)",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 2,
+      "methodFullName": "vtd_is_qualified_fault",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 125,
+      "id": 170,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 54,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 125,
+      "id": 171,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n                VTD_DPRINTF(FLOG, \"fault processing is disabled for DMA \"\n\n                            \"requests through this context-entry \"\n\n                            \"(with FPD Set)\");\n\n            }",
+      "typeFullName": "void",
+      "columnNumber": 63,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 125,
+      "id": 172,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "VTD_DPRINTF",
+      "signature": "",
+      "code": "VTD_DPRINTF(FLOG, \"fault processing is disabled for DMA \"\n\n                            \"requests through this context-entry \"\n\n                            \"(with FPD Set)\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "VTD_DPRINTF",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 127,
+      "id": 173,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "FLOG",
+      "code": "FLOG",
+      "typeFullName": "ANY",
+      "columnNumber": 29,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 127,
+      "id": 174,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"fault processing is disabled for DMA \"\n\n                            \"requests through this context-entry \"\n\n                            \"(with FPD Set)\"",
+      "typeFullName": "char",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 127,
+      "id": 175,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 20,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 133,
+      "id": 176
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n                vtd_report_dmar_fault(s, source_id, addr, ret_fr, is_write);\n\n            }",
+      "typeFullName": "void",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 133,
+      "id": 177,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "vtd_report_dmar_fault",
+      "signature": "",
+      "code": "vtd_report_dmar_fault(s, source_id, addr, ret_fr, is_write)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "vtd_report_dmar_fault",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 135,
+      "id": 178,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 135,
+      "id": 179,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "source_id",
+      "code": "source_id",
+      "typeFullName": "uint16_t",
+      "columnNumber": 42,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 135,
+      "id": 180,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 53,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 135,
+      "id": 181,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 59,
+      "order": 4,
+      "_label": "IDENTIFIER",
+      "lineNumber": 135,
+      "id": 182,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_write",
+      "code": "is_write",
+      "typeFullName": "bool",
+      "columnNumber": 67,
+      "order": 5,
+      "_label": "IDENTIFIER",
+      "lineNumber": 135,
+      "id": 183,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 5
+    },
+    {
+      "code": "return;",
+      "columnNumber": 13,
+      "order": 3,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 139,
+      "id": 184
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemStatement",
+      "code": "VTD_DPRINTF(CACHE, \"update context-cache bus %d devfn %d \"\n\n                    \"(hi %\"PRIx64 \" lo %\"PRIx64 \" gen %\"PRIu32 \"->%\"PRIu32 \")\",\n\n                    bus_num, devfn, ce.hi, ce.lo,\n\n                    cc_entry->context_cache_gen, s->context_cache_gen);",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 4,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 145,
+      "id": 185,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "cc_entry->context_entry = ce",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 5,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 153,
+      "id": 186,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cc_entry->context_entry",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 153,
+      "id": 187,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cc_entry",
+      "code": "cc_entry",
+      "typeFullName": "VTDContextCacheEntry*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 153,
+      "id": 188,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "context_entry",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "context_entry",
+      "lineNumber": 153,
+      "id": 189
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "code": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 153,
+      "id": 190,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "cc_entry->context_cache_gen = s->context_cache_gen",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 6,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 155,
+      "id": 191,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cc_entry->context_cache_gen",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 155,
+      "id": 192,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cc_entry",
+      "code": "cc_entry",
+      "typeFullName": "VTDContextCacheEntry*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 155,
+      "id": 193,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "context_cache_gen",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "context_cache_gen",
+      "lineNumber": 155,
+      "id": 194
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->context_cache_gen",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 155,
+      "id": 195,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 155,
+      "id": 196,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "context_cache_gen",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "context_cache_gen",
+      "lineNumber": 155,
+      "id": 197
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ret_fr = vtd_gpa_to_slpte(&ce, addr, is_write, &slpte, &level,\n\n                              &reads, &writes)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 22,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 161,
+      "id": 198,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 161,
+      "id": 199,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "vtd_gpa_to_slpte",
+      "signature": "",
+      "code": "vtd_gpa_to_slpte(&ce, addr, is_write, &slpte, &level,\n\n                              &reads, &writes)",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 2,
+      "methodFullName": "vtd_gpa_to_slpte",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 161,
+      "id": 200,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&ce",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 161,
+      "id": 201,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "code": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 32,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 161,
+      "id": 202,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 36,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 161,
+      "id": 203,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_write",
+      "code": "is_write",
+      "typeFullName": "bool",
+      "columnNumber": 42,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 161,
+      "id": 204,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&slpte",
+      "typeFullName": "<empty>",
+      "columnNumber": 52,
+      "order": 4,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 161,
+      "id": 205,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "slpte",
+      "code": "slpte",
+      "typeFullName": "uint64_t",
+      "columnNumber": 53,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 161,
+      "id": 206,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&level",
+      "typeFullName": "<empty>",
+      "columnNumber": 60,
+      "order": 5,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 161,
+      "id": 207,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 5
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "level",
+      "code": "level",
+      "typeFullName": "uint32_t",
+      "columnNumber": 61,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 161,
+      "id": 208,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&reads",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 6,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 163,
+      "id": 209,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 6
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "reads",
+      "code": "reads",
+      "typeFullName": "bool",
+      "columnNumber": 32,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 163,
+      "id": 210,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&writes",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 7,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 163,
+      "id": 211,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 7
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "writes",
+      "code": "writes",
+      "typeFullName": "bool",
+      "columnNumber": 40,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 163,
+      "id": 212,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (ret_fr)",
+      "columnNumber": 5,
+      "order": 23,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 165,
+      "id": 213
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 165,
+      "id": 214,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        ret_fr = -ret_fr;\n\n        if (is_fpd_set && vtd_is_qualified_fault(ret_fr)) {\n\n            VTD_DPRINTF(FLOG, \"fault processing is disabled for DMA requests \"\n\n                        \"through this context-entry (with FPD Set)\");\n\n        } else {\n\n            vtd_report_dmar_fault(s, source_id, addr, ret_fr, is_write);\n\n        }\n\n        return;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 165,
+      "id": 215,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ret_fr = -ret_fr",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 167,
+      "id": 216,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 167,
+      "id": 217,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-ret_fr",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 167,
+      "id": 218,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 167,
+      "id": 219,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (is_fpd_set && vtd_is_qualified_fault(ret_fr))",
+      "columnNumber": 9,
+      "order": 2,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 169,
+      "id": 220
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "is_fpd_set && vtd_is_qualified_fault(ret_fr)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 169,
+      "id": 221,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_fpd_set",
+      "code": "is_fpd_set",
+      "typeFullName": "bool",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 169,
+      "id": 222,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "vtd_is_qualified_fault",
+      "signature": "",
+      "code": "vtd_is_qualified_fault(ret_fr)",
+      "typeFullName": "<empty>",
+      "columnNumber": 27,
+      "order": 2,
+      "methodFullName": "vtd_is_qualified_fault",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 169,
+      "id": 223,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 50,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 169,
+      "id": 224,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            VTD_DPRINTF(FLOG, \"fault processing is disabled for DMA requests \"\n\n                        \"through this context-entry (with FPD Set)\");\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 59,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 169,
+      "id": 225,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "VTD_DPRINTF",
+      "signature": "",
+      "code": "VTD_DPRINTF(FLOG, \"fault processing is disabled for DMA requests \"\n\n                        \"through this context-entry (with FPD Set)\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "VTD_DPRINTF",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 171,
+      "id": 226,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "FLOG",
+      "code": "FLOG",
+      "typeFullName": "ANY",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 171,
+      "id": 227,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"fault processing is disabled for DMA requests \"\n\n                        \"through this context-entry (with FPD Set)\"",
+      "typeFullName": "char",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 171,
+      "id": 228,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 16,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 175,
+      "id": 229
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            vtd_report_dmar_fault(s, source_id, addr, ret_fr, is_write);\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 175,
+      "id": 230,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "vtd_report_dmar_fault",
+      "signature": "",
+      "code": "vtd_report_dmar_fault(s, source_id, addr, ret_fr, is_write)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "vtd_report_dmar_fault",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 177,
+      "id": 231,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 177,
+      "id": 232,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "source_id",
+      "code": "source_id",
+      "typeFullName": "uint16_t",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 177,
+      "id": 233,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 49,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 177,
+      "id": 234,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret_fr",
+      "code": "ret_fr",
+      "typeFullName": "int",
+      "columnNumber": 55,
+      "order": 4,
+      "_label": "IDENTIFIER",
+      "lineNumber": 177,
+      "id": 235,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_write",
+      "code": "is_write",
+      "typeFullName": "bool",
+      "columnNumber": 63,
+      "order": 5,
+      "_label": "IDENTIFIER",
+      "lineNumber": 177,
+      "id": 236,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 5
+    },
+    {
+      "code": "return;",
+      "columnNumber": 9,
+      "order": 3,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 181,
+      "id": 237
+    },
+    {
+      "name": "vtd_update_iotlb",
+      "signature": "",
+      "code": "vtd_update_iotlb(s, source_id, VTD_CONTEXT_ENTRY_DID(ce.hi), addr, slpte,\n\n                     reads, writes)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 24,
+      "methodFullName": "vtd_update_iotlb",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 187,
+      "id": 238,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "IntelIOMMUState*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 187,
+      "id": 239,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "source_id",
+      "code": "source_id",
+      "typeFullName": "uint16_t",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 187,
+      "id": 240,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "VTD_CONTEXT_ENTRY_DID",
+      "signature": "",
+      "code": "VTD_CONTEXT_ENTRY_DID(ce.hi)",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 3,
+      "methodFullName": "VTD_CONTEXT_ENTRY_DID",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 187,
+      "id": 241,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "ce.hi",
+      "typeFullName": "<empty>",
+      "columnNumber": 58,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 187,
+      "id": 242,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ce",
+      "code": "ce",
+      "typeFullName": "VTDContextEntry",
+      "columnNumber": 58,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 187,
+      "id": 243,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "hi",
+      "columnNumber": 58,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "hi",
+      "lineNumber": 187,
+      "id": 244
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 66,
+      "order": 4,
+      "_label": "IDENTIFIER",
+      "lineNumber": 187,
+      "id": 245,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "slpte",
+      "code": "slpte",
+      "typeFullName": "uint64_t",
+      "columnNumber": 72,
+      "order": 5,
+      "_label": "IDENTIFIER",
+      "lineNumber": 187,
+      "id": 246,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 5
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "reads",
+      "code": "reads",
+      "typeFullName": "bool",
+      "columnNumber": 22,
+      "order": 6,
+      "_label": "IDENTIFIER",
+      "lineNumber": 189,
+      "id": 247,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 6
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "writes",
+      "code": "writes",
+      "typeFullName": "bool",
+      "columnNumber": 29,
+      "order": 7,
+      "_label": "IDENTIFIER",
+      "lineNumber": 189,
+      "id": 248,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 7
+    },
+    {
+      "name": "out",
+      "parserTypeName": "CASTLabelStatement",
+      "code": "out:\n\n    entry->iova = addr & VTD_PAGE_MASK_4K;",
+      "columnNumber": 1,
+      "order": 25,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 191,
+      "id": 249
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->iova = addr & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 26,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 193,
+      "id": 250,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->iova",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 193,
+      "id": 251,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 193,
+      "id": 252,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "iova",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "iova",
+      "lineNumber": 193,
+      "id": 253
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "addr & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 193,
+      "id": 254,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "addr",
+      "code": "addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 193,
+      "id": 255,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_PAGE_MASK_4K",
+      "code": "VTD_PAGE_MASK_4K",
+      "typeFullName": "ANY",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 193,
+      "id": 256,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->translated_addr = vtd_get_slpte_addr(slpte) & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 27,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 195,
+      "id": 257,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->translated_addr",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 195,
+      "id": 258,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 195,
+      "id": 259,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "translated_addr",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "translated_addr",
+      "lineNumber": 195,
+      "id": 260
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "vtd_get_slpte_addr(slpte) & VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 195,
+      "id": 261,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "vtd_get_slpte_addr",
+      "signature": "",
+      "code": "vtd_get_slpte_addr(slpte)",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "vtd_get_slpte_addr",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 195,
+      "id": 262,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "slpte",
+      "code": "slpte",
+      "typeFullName": "uint64_t",
+      "columnNumber": 49,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 195,
+      "id": 263,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_PAGE_MASK_4K",
+      "code": "VTD_PAGE_MASK_4K",
+      "typeFullName": "ANY",
+      "columnNumber": 58,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 195,
+      "id": 264,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->addr_mask = ~VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 28,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 197,
+      "id": 265,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->addr_mask",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 197,
+      "id": 266,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 197,
+      "id": 267,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "addr_mask",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "addr_mask",
+      "lineNumber": 197,
+      "id": 268
+    },
+    {
+      "name": "<operator>.not",
+      "signature": "",
+      "code": "~VTD_PAGE_MASK_4K",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "<operator>.not",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 197,
+      "id": 269,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "VTD_PAGE_MASK_4K",
+      "code": "VTD_PAGE_MASK_4K",
+      "typeFullName": "ANY",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 197,
+      "id": 270,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "entry->perm = (writes ? 2 : 0) + (reads ? 1 : 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 29,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 199,
+      "id": 271,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "entry->perm",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 199,
+      "id": 272,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "entry",
+      "code": "entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 199,
+      "id": 273,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "perm",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "perm",
+      "lineNumber": 199,
+      "id": 274
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "(writes ? 2 : 0) + (reads ? 1 : 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 199,
+      "id": 275,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.conditional",
+      "signature": "",
+      "code": "writes ? 2 : 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 1,
+      "methodFullName": "<operator>.conditional",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 199,
+      "id": 276,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "writes",
+      "code": "writes",
+      "typeFullName": "bool",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 199,
+      "id": 277,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "2",
+      "typeFullName": "int",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 199,
+      "id": 278,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 33,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 199,
+      "id": 279,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.conditional",
+      "signature": "",
+      "code": "reads ? 1 : 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 2,
+      "methodFullName": "<operator>.conditional",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 199,
+      "id": 280,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "reads",
+      "code": "reads",
+      "typeFullName": "bool",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 199,
+      "id": 281,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 199,
+      "id": 282,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 51,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 199,
+      "id": 283,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 8,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 284
+    },
+    {
+      "name": "vtd_as",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "VTDAddressSpace *vtd_as",
+      "typeFullName": "VTDAddressSpace*",
+      "columnNumber": 36,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 448
+    },
+    {
+      "name": "bus_num",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t bus_num",
+      "typeFullName": "uint8_t",
+      "columnNumber": 61,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 449
+    },
+    {
+      "name": "devfn",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t devfn",
+      "typeFullName": "uint8_t",
+      "columnNumber": 36,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 3,
+      "id": 450
+    },
+    {
+      "name": "addr",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "hwaddr addr",
+      "typeFullName": "hwaddr",
+      "columnNumber": 51,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 4,
+      "lineNumber": 3,
+      "id": 451
+    },
+    {
+      "name": "is_write",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "bool is_write",
+      "typeFullName": "bool",
+      "columnNumber": 64,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 5,
+      "lineNumber": 3,
+      "id": 452
+    },
+    {
+      "name": "entry",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "IOMMUTLBEntry *entry",
+      "typeFullName": "IOMMUTLBEntry*",
+      "columnNumber": 36,
+      "order": 6,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 6,
+      "lineNumber": 5,
+      "id": 453
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 286
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      286
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      7,
+      284
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      14,
+      22
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      14,
+      29
+    ],
+    [
+      14,
+      30
+    ],
+    [
+      14,
+      31
+    ],
+    [
+      14,
+      32
+    ],
+    [
+      14,
+      37
+    ],
+    [
+      14,
+      38
+    ],
+    [
+      14,
+      39
+    ],
+    [
+      14,
+      42
+    ],
+    [
+      14,
+      43
+    ],
+    [
+      14,
+      46
+    ],
+    [
+      14,
+      47
+    ],
+    [
+      14,
+      50
+    ],
+    [
+      14,
+      51
+    ],
+    [
+      14,
+      95
+    ],
+    [
+      14,
+      101
+    ],
+    [
+      14,
+      121
+    ],
+    [
+      14,
+      198
+    ],
+    [
+      14,
+      213
+    ],
+    [
+      14,
+      238
+    ],
+    [
+      14,
+      249
+    ],
+    [
+      14,
+      250
+    ],
+    [
+      14,
+      257
+    ],
+    [
+      14,
+      265
+    ],
+    [
+      14,
+      271
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      18,
+      20
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      25
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      32,
+      34
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      34,
+      36
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      39,
+      41
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      45
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      49
+    ],
+    [
+      51,
+      52
+    ],
+    [
+      51,
+      54
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      57
+    ],
+    [
+      55,
+      85
+    ],
+    [
+      57,
+      58
+    ],
+    [
+      57,
+      59
+    ],
+    [
+      57,
+      66
+    ],
+    [
+      57,
+      73
+    ],
+    [
+      57,
+      79
+    ],
+    [
+      57,
+      84
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      59,
+      63
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      60,
+      62
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      63,
+      65
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      66,
+      70
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      67,
+      69
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      70,
+      72
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      73,
+      77
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      74,
+      76
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      79,
+      83
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      80,
+      82
+    ],
+    [
+      85,
+      86
+    ],
+    [
+      86,
+      87
+    ],
+    [
+      86,
+      88
+    ],
+    [
+      86,
+      94
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      88,
+      90
+    ],
+    [
+      88,
+      91
+    ],
+    [
+      88,
+      92
+    ],
+    [
+      88,
+      93
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      95,
+      97
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      97,
+      99
+    ],
+    [
+      97,
+      100
+    ],
+    [
+      101,
+      102
+    ],
+    [
+      101,
+      103
+    ],
+    [
+      103,
+      104
+    ],
+    [
+      103,
+      105
+    ],
+    [
+      103,
+      110
+    ],
+    [
+      103,
+      115
+    ],
+    [
+      103,
+      120
+    ],
+    [
+      105,
+      106
+    ],
+    [
+      105,
+      107
+    ],
+    [
+      107,
+      108
+    ],
+    [
+      107,
+      109
+    ],
+    [
+      110,
+      111
+    ],
+    [
+      110,
+      112
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      112,
+      114
+    ],
+    [
+      115,
+      116
+    ],
+    [
+      115,
+      117
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      117,
+      119
+    ],
+    [
+      121,
+      122
+    ],
+    [
+      121,
+      129
+    ],
+    [
+      121,
+      143
+    ],
+    [
+      122,
+      123
+    ],
+    [
+      122,
+      126
+    ],
+    [
+      123,
+      124
+    ],
+    [
+      123,
+      125
+    ],
+    [
+      126,
+      127
+    ],
+    [
+      126,
+      128
+    ],
+    [
+      129,
+      130
+    ],
+    [
+      129,
+      131
+    ],
+    [
+      129,
+      136
+    ],
+    [
+      131,
+      132
+    ],
+    [
+      131,
+      133
+    ],
+    [
+      133,
+      134
+    ],
+    [
+      133,
+      135
+    ],
+    [
+      136,
+      137
+    ],
+    [
+      136,
+      138
+    ],
+    [
+      138,
+      139
+    ],
+    [
+      138,
+      142
+    ],
+    [
+      139,
+      140
+    ],
+    [
+      139,
+      141
+    ],
+    [
+      143,
+      144
+    ],
+    [
+      144,
+      145
+    ],
+    [
+      144,
+      153
+    ],
+    [
+      144,
+      160
+    ],
+    [
+      144,
+      185
+    ],
+    [
+      144,
+      186
+    ],
+    [
+      144,
+      191
+    ],
+    [
+      145,
+      146
+    ],
+    [
+      145,
+      147
+    ],
+    [
+      147,
+      148
+    ],
+    [
+      147,
+      149
+    ],
+    [
+      147,
+      150
+    ],
+    [
+      147,
+      151
+    ],
+    [
+      151,
+      152
+    ],
+    [
+      153,
+      154
+    ],
+    [
+      153,
+      155
+    ],
+    [
+      155,
+      156
+    ],
+    [
+      155,
+      159
+    ],
+    [
+      156,
+      157
+    ],
+    [
+      156,
+      158
+    ],
+    [
+      160,
+      161
+    ],
+    [
+      160,
+      162
+    ],
+    [
+      162,
+      163
+    ],
+    [
+      162,
+      167
+    ],
+    [
+      162,
+      184
+    ],
+    [
+      163,
+      164
+    ],
+    [
+      163,
+      165
+    ],
+    [
+      165,
+      166
+    ],
+    [
+      167,
+      168
+    ],
+    [
+      167,
+      172
+    ],
+    [
+      167,
+      176
+    ],
+    [
+      168,
+      169
+    ],
+    [
+      168,
+      170
+    ],
+    [
+      170,
+      171
+    ],
+    [
+      172,
+      173
+    ],
+    [
+      173,
+      174
+    ],
+    [
+      173,
+      175
+    ],
+    [
+      176,
+      177
+    ],
+    [
+      177,
+      178
+    ],
+    [
+      178,
+      179
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      178,
+      181
+    ],
+    [
+      178,
+      182
+    ],
+    [
+      178,
+      183
+    ],
+    [
+      186,
+      187
+    ],
+    [
+      186,
+      190
+    ],
+    [
+      187,
+      188
+    ],
+    [
+      187,
+      189
+    ],
+    [
+      191,
+      192
+    ],
+    [
+      191,
+      195
+    ],
+    [
+      192,
+      193
+    ],
+    [
+      192,
+      194
+    ],
+    [
+      195,
+      196
+    ],
+    [
+      195,
+      197
+    ],
+    [
+      198,
+      199
+    ],
+    [
+      198,
+      200
+    ],
+    [
+      200,
+      201
+    ],
+    [
+      200,
+      203
+    ],
+    [
+      200,
+      204
+    ],
+    [
+      200,
+      205
+    ],
+    [
+      200,
+      207
+    ],
+    [
+      200,
+      209
+    ],
+    [
+      200,
+      211
+    ],
+    [
+      201,
+      202
+    ],
+    [
+      205,
+      206
+    ],
+    [
+      207,
+      208
+    ],
+    [
+      209,
+      210
+    ],
+    [
+      211,
+      212
+    ],
+    [
+      213,
+      214
+    ],
+    [
+      213,
+      215
+    ],
+    [
+      215,
+      216
+    ],
+    [
+      215,
+      220
+    ],
+    [
+      215,
+      237
+    ],
+    [
+      216,
+      217
+    ],
+    [
+      216,
+      218
+    ],
+    [
+      218,
+      219
+    ],
+    [
+      220,
+      221
+    ],
+    [
+      220,
+      225
+    ],
+    [
+      220,
+      229
+    ],
+    [
+      221,
+      222
+    ],
+    [
+      221,
+      223
+    ],
+    [
+      223,
+      224
+    ],
+    [
+      225,
+      226
+    ],
+    [
+      226,
+      227
+    ],
+    [
+      226,
+      228
+    ],
+    [
+      229,
+      230
+    ],
+    [
+      230,
+      231
+    ],
+    [
+      231,
+      232
+    ],
+    [
+      231,
+      233
+    ],
+    [
+      231,
+      234
+    ],
+    [
+      231,
+      235
+    ],
+    [
+      231,
+      236
+    ],
+    [
+      238,
+      239
+    ],
+    [
+      238,
+      240
+    ],
+    [
+      238,
+      241
+    ],
+    [
+      238,
+      245
+    ],
+    [
+      238,
+      246
+    ],
+    [
+      238,
+      247
+    ],
+    [
+      238,
+      248
+    ],
+    [
+      241,
+      242
+    ],
+    [
+      242,
+      243
+    ],
+    [
+      242,
+      244
+    ],
+    [
+      250,
+      251
+    ],
+    [
+      250,
+      254
+    ],
+    [
+      251,
+      252
+    ],
+    [
+      251,
+      253
+    ],
+    [
+      254,
+      255
+    ],
+    [
+      254,
+      256
+    ],
+    [
+      257,
+      258
+    ],
+    [
+      257,
+      261
+    ],
+    [
+      258,
+      259
+    ],
+    [
+      258,
+      260
+    ],
+    [
+      261,
+      262
+    ],
+    [
+      261,
+      264
+    ],
+    [
+      262,
+      263
+    ],
+    [
+      265,
+      266
+    ],
+    [
+      265,
+      269
+    ],
+    [
+      266,
+      267
+    ],
+    [
+      266,
+      268
+    ],
+    [
+      269,
+      270
+    ],
+    [
+      271,
+      272
+    ],
+    [
+      271,
+      275
+    ],
+    [
+      272,
+      273
+    ],
+    [
+      272,
+      274
+    ],
+    [
+      275,
+      276
+    ],
+    [
+      275,
+      280
+    ],
+    [
+      276,
+      277
+    ],
+    [
+      276,
+      278
+    ],
+    [
+      276,
+      279
+    ],
+    [
+      280,
+      281
+    ],
+    [
+      280,
+      282
+    ],
+    [
+      280,
+      283
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      16,
+      28
+    ],
+    [
+      23,
+      34
+    ],
+    [
+      32,
+      39
+    ],
+    [
+      39,
+      43
+    ],
+    [
+      43,
+      47
+    ],
+    [
+      47,
+      52
+    ],
+    [
+      95,
+      102
+    ],
+    [
+      198,
+      214
+    ],
+    [
+      238,
+      253
+    ],
+    [
+      250,
+      260
+    ],
+    [
+      257,
+      268
+    ],
+    [
+      265,
+      274
+    ],
+    [
+      271,
+      284
+    ],
+    [
+      18,
+      16
+    ],
+    [
+      25,
+      23
+    ],
+    [
+      34,
+      32
+    ],
+    [
+      52,
+      56
+    ],
+    [
+      52,
+      97
+    ],
+    [
+      97,
+      95
+    ],
+    [
+      102,
+      104
+    ],
+    [
+      102,
+      125
+    ],
+    [
+      122,
+      130
+    ],
+    [
+      122,
+      151
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      214,
+      218
+    ],
+    [
+      214,
+      244
+    ],
+    [
+      241,
+      238
+    ],
+    [
+      251,
+      254
+    ],
+    [
+      254,
+      250
+    ],
+    [
+      258,
+      262
+    ],
+    [
+      261,
+      257
+    ],
+    [
+      266,
+      269
+    ],
+    [
+      269,
+      265
+    ],
+    [
+      272,
+      276
+    ],
+    [
+      275,
+      271
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      26,
+      25
+    ],
+    [
+      104,
+      109
+    ],
+    [
+      105,
+      114
+    ],
+    [
+      110,
+      119
+    ],
+    [
+      115,
+      253
+    ],
+    [
+      123,
+      128
+    ],
+    [
+      126,
+      122
+    ],
+    [
+      130,
+      135
+    ],
+    [
+      131,
+      141
+    ],
+    [
+      136,
+      201
+    ],
+    [
+      201,
+      205
+    ],
+    [
+      205,
+      207
+    ],
+    [
+      207,
+      209
+    ],
+    [
+      209,
+      211
+    ],
+    [
+      211,
+      200
+    ],
+    [
+      216,
+      221
+    ],
+    [
+      216,
+      223
+    ],
+    [
+      237,
+      284
+    ],
+    [
+      242,
+      241
+    ],
+    [
+      253,
+      251
+    ],
+    [
+      260,
+      258
+    ],
+    [
+      262,
+      261
+    ],
+    [
+      268,
+      266
+    ],
+    [
+      274,
+      272
+    ],
+    [
+      276,
+      280
+    ],
+    [
+      280,
+      275
+    ],
+    [
+      28,
+      26
+    ],
+    [
+      56,
+      58
+    ],
+    [
+      56,
+      87
+    ],
+    [
+      107,
+      105
+    ],
+    [
+      112,
+      110
+    ],
+    [
+      117,
+      115
+    ],
+    [
+      125,
+      123
+    ],
+    [
+      128,
+      126
+    ],
+    [
+      133,
+      131
+    ],
+    [
+      138,
+      136
+    ],
+    [
+      145,
+      158
+    ],
+    [
+      153,
+      161
+    ],
+    [
+      185,
+      189
+    ],
+    [
+      186,
+      194
+    ],
+    [
+      191,
+      201
+    ],
+    [
+      218,
+      216
+    ],
+    [
+      221,
+      226
+    ],
+    [
+      221,
+      231
+    ],
+    [
+      244,
+      242
+    ],
+    [
+      58,
+      62
+    ],
+    [
+      59,
+      69
+    ],
+    [
+      66,
+      76
+    ],
+    [
+      73,
+      82
+    ],
+    [
+      79,
+      84
+    ],
+    [
+      84,
+      284
+    ],
+    [
+      109,
+      107
+    ],
+    [
+      114,
+      112
+    ],
+    [
+      119,
+      117
+    ],
+    [
+      135,
+      133
+    ],
+    [
+      139,
+      138
+    ],
+    [
+      147,
+      145
+    ],
+    [
+      155,
+      153
+    ],
+    [
+      161,
+      185
+    ],
+    [
+      161,
+      165
+    ],
+    [
+      187,
+      186
+    ],
+    [
+      192,
+      197
+    ],
+    [
+      195,
+      191
+    ],
+    [
+      223,
+      221
+    ],
+    [
+      226,
+      237
+    ],
+    [
+      60,
+      63
+    ],
+    [
+      63,
+      59
+    ],
+    [
+      67,
+      70
+    ],
+    [
+      70,
+      66
+    ],
+    [
+      74,
+      77
+    ],
+    [
+      77,
+      73
+    ],
+    [
+      80,
+      79
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      88,
+      94
+    ],
+    [
+      94,
+      284
+    ],
+    [
+      141,
+      139
+    ],
+    [
+      151,
+      147
+    ],
+    [
+      156,
+      155
+    ],
+    [
+      163,
+      168
+    ],
+    [
+      163,
+      170
+    ],
+    [
+      184,
+      284
+    ],
+    [
+      189,
+      187
+    ],
+    [
+      194,
+      192
+    ],
+    [
+      197,
+      195
+    ],
+    [
+      231,
+      237
+    ],
+    [
+      62,
+      60
+    ],
+    [
+      69,
+      67
+    ],
+    [
+      76,
+      74
+    ],
+    [
+      82,
+      80
+    ],
+    [
+      158,
+      156
+    ],
+    [
+      165,
+      163
+    ],
+    [
+      168,
+      173
+    ],
+    [
+      168,
+      178
+    ],
+    [
+      170,
+      168
+    ],
+    [
+      173,
+      184
+    ],
+    [
+      178,
+      184
+    ],
+    [
+      7,
+      20
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      52,
+      102
+    ],
+    [
+      52,
+      95
+    ],
+    [
+      52,
+      56
+    ],
+    [
+      52,
+      97
+    ],
+    [
+      102,
+      128
+    ],
+    [
+      102,
+      114
+    ],
+    [
+      102,
+      272
+    ],
+    [
+      102,
+      104
+    ],
+    [
+      102,
+      262
+    ],
+    [
+      102,
+      112
+    ],
+    [
+      102,
+      258
+    ],
+    [
+      102,
+      268
+    ],
+    [
+      102,
+      276
+    ],
+    [
+      102,
+      274
+    ],
+    [
+      102,
+      122
+    ],
+    [
+      102,
+      260
+    ],
+    [
+      102,
+      123
+    ],
+    [
+      102,
+      253
+    ],
+    [
+      102,
+      254
+    ],
+    [
+      102,
+      117
+    ],
+    [
+      102,
+      269
+    ],
+    [
+      102,
+      109
+    ],
+    [
+      102,
+      107
+    ],
+    [
+      102,
+      115
+    ],
+    [
+      102,
+      257
+    ],
+    [
+      102,
+      261
+    ],
+    [
+      102,
+      275
+    ],
+    [
+      102,
+      119
+    ],
+    [
+      102,
+      280
+    ],
+    [
+      102,
+      265
+    ],
+    [
+      102,
+      251
+    ],
+    [
+      102,
+      126
+    ],
+    [
+      102,
+      105
+    ],
+    [
+      102,
+      110
+    ],
+    [
+      102,
+      271
+    ],
+    [
+      102,
+      250
+    ],
+    [
+      102,
+      125
+    ],
+    [
+      102,
+      266
+    ],
+    [
+      122,
+      214
+    ],
+    [
+      122,
+      136
+    ],
+    [
+      122,
+      161
+    ],
+    [
+      122,
+      209
+    ],
+    [
+      122,
+      138
+    ],
+    [
+      122,
+      201
+    ],
+    [
+      122,
+      158
+    ],
+    [
+      122,
+      141
+    ],
+    [
+      122,
+      200
+    ],
+    [
+      122,
+      147
+    ],
+    [
+      122,
+      135
+    ],
+    [
+      122,
+      133
+    ],
+    [
+      122,
+      145
+    ],
+    [
+      122,
+      131
+    ],
+    [
+      122,
+      151
+    ],
+    [
+      122,
+      198
+    ],
+    [
+      122,
+      153
+    ],
+    [
+      122,
+      207
+    ],
+    [
+      122,
+      130
+    ],
+    [
+      122,
+      155
+    ],
+    [
+      122,
+      139
+    ],
+    [
+      122,
+      205
+    ],
+    [
+      122,
+      211
+    ],
+    [
+      122,
+      156
+    ],
+    [
+      214,
+      272
+    ],
+    [
+      214,
+      262
+    ],
+    [
+      214,
+      242
+    ],
+    [
+      214,
+      238
+    ],
+    [
+      214,
+      258
+    ],
+    [
+      214,
+      268
+    ],
+    [
+      214,
+      276
+    ],
+    [
+      214,
+      274
+    ],
+    [
+      214,
+      260
+    ],
+    [
+      214,
+      237
+    ],
+    [
+      214,
+      253
+    ],
+    [
+      214,
+      254
+    ],
+    [
+      214,
+      241
+    ],
+    [
+      214,
+      216
+    ],
+    [
+      214,
+      269
+    ],
+    [
+      214,
+      257
+    ],
+    [
+      214,
+      244
+    ],
+    [
+      214,
+      261
+    ],
+    [
+      214,
+      275
+    ],
+    [
+      214,
+      221
+    ],
+    [
+      214,
+      280
+    ],
+    [
+      214,
+      265
+    ],
+    [
+      214,
+      251
+    ],
+    [
+      214,
+      271
+    ],
+    [
+      214,
+      250
+    ],
+    [
+      214,
+      218
+    ],
+    [
+      214,
+      266
+    ],
+    [
+      214,
+      223
+    ],
+    [
+      56,
+      60
+    ],
+    [
+      56,
+      84
+    ],
+    [
+      56,
+      74
+    ],
+    [
+      56,
+      76
+    ],
+    [
+      56,
+      59
+    ],
+    [
+      56,
+      80
+    ],
+    [
+      56,
+      88
+    ],
+    [
+      56,
+      70
+    ],
+    [
+      56,
+      66
+    ],
+    [
+      56,
+      94
+    ],
+    [
+      56,
+      73
+    ],
+    [
+      56,
+      77
+    ],
+    [
+      56,
+      69
+    ],
+    [
+      56,
+      67
+    ],
+    [
+      56,
+      87
+    ],
+    [
+      56,
+      79
+    ],
+    [
+      56,
+      58
+    ],
+    [
+      56,
+      82
+    ],
+    [
+      56,
+      63
+    ],
+    [
+      56,
+      62
+    ],
+    [
+      221,
+      226
+    ],
+    [
+      221,
+      231
+    ],
+    [
+      161,
+      214
+    ],
+    [
+      161,
+      192
+    ],
+    [
+      161,
+      163
+    ],
+    [
+      161,
+      209
+    ],
+    [
+      161,
+      168
+    ],
+    [
+      161,
+      195
+    ],
+    [
+      161,
+      184
+    ],
+    [
+      161,
+      194
+    ],
+    [
+      161,
+      186
+    ],
+    [
+      161,
+      201
+    ],
+    [
+      161,
+      200
+    ],
+    [
+      161,
+      185
+    ],
+    [
+      161,
+      197
+    ],
+    [
+      161,
+      198
+    ],
+    [
+      161,
+      189
+    ],
+    [
+      161,
+      191
+    ],
+    [
+      161,
+      187
+    ],
+    [
+      161,
+      207
+    ],
+    [
+      161,
+      205
+    ],
+    [
+      161,
+      165
+    ],
+    [
+      161,
+      211
+    ],
+    [
+      161,
+      170
+    ],
+    [
+      168,
+      178
+    ],
+    [
+      168,
+      173
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      237,
+      284
+    ],
+    [
+      84,
+      284
+    ],
+    [
+      94,
+      284
+    ],
+    [
+      184,
+      284
+    ],
+    [
+      8,
+      284
+    ],
+    [
+      12,
+      284
+    ],
+    [
+      13,
+      284
+    ],
+    [
+      16,
+      284
+    ],
+    [
+      16,
+      284
+    ],
+    [
+      16,
+      284
+    ],
+    [
+      23,
+      284
+    ],
+    [
+      23,
+      284
+    ],
+    [
+      23,
+      284
+    ],
+    [
+      32,
+      284
+    ],
+    [
+      34,
+      284
+    ],
+    [
+      34,
+      284
+    ],
+    [
+      32,
+      284
+    ],
+    [
+      32,
+      284
+    ],
+    [
+      39,
+      284
+    ],
+    [
+      39,
+      284
+    ],
+    [
+      43,
+      284
+    ],
+    [
+      43,
+      284
+    ],
+    [
+      47,
+      284
+    ],
+    [
+      47,
+      284
+    ],
+    [
+      47,
+      284
+    ],
+    [
+      52,
+      284
+    ],
+    [
+      59,
+      284
+    ],
+    [
+      59,
+      284
+    ],
+    [
+      66,
+      284
+    ],
+    [
+      70,
+      284
+    ],
+    [
+      66,
+      284
+    ],
+    [
+      66,
+      284
+    ],
+    [
+      73,
+      284
+    ],
+    [
+      77,
+      284
+    ],
+    [
+      73,
+      284
+    ],
+    [
+      73,
+      284
+    ],
+    [
+      79,
+      284
+    ],
+    [
+      79,
+      284
+    ],
+    [
+      39,
+      284
+    ],
+    [
+      88,
+      284
+    ],
+    [
+      79,
+      284
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      23
+    ],
+    [
+      34,
+      32
+    ],
+    [
+      34,
+      32
+    ],
+    [
+      7,
+      39
+    ],
+    [
+      7,
+      43
+    ],
+    [
+      7,
+      47
+    ],
+    [
+      97,
+      95
+    ],
+    [
+      97,
+      95
+    ],
+    [
+      97,
+      95
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      200,
+      198
+    ],
+    [
+      254,
+      250
+    ],
+    [
+      254,
+      250
+    ],
+    [
+      261,
+      257
+    ],
+    [
+      261,
+      257
+    ],
+    [
+      269,
+      265
+    ],
+    [
+      7,
+      271
+    ],
+    [
+      7,
+      102
+    ],
+    [
+      7,
+      214
+    ],
+    [
+      97,
+      238
+    ],
+    [
+      122,
+      238
+    ],
+    [
+      147,
+      238
+    ],
+    [
+      7,
+      238
+    ],
+    [
+      97,
+      238
+    ],
+    [
+      241,
+      238
+    ],
+    [
+      200,
+      238
+    ],
+    [
+      200,
+      238
+    ],
+    [
+      43,
+      238
+    ],
+    [
+      200,
+      238
+    ],
+    [
+      47,
+      238
+    ],
+    [
+      200,
+      238
+    ],
+    [
+      9,
+      34
+    ],
+    [
+      7,
+      34
+    ],
+    [
+      10,
+      34
+    ],
+    [
+      11,
+      52
+    ],
+    [
+      7,
+      52
+    ],
+    [
+      16,
+      97
+    ],
+    [
+      7,
+      97
+    ],
+    [
+      32,
+      97
+    ],
+    [
+      52,
+      97
+    ],
+    [
+      95,
+      105
+    ],
+    [
+      95,
+      110
+    ],
+    [
+      95,
+      115
+    ],
+    [
+      23,
+      122
+    ],
+    [
+      97,
+      122
+    ],
+    [
+      23,
+      131
+    ],
+    [
+      138,
+      136
+    ],
+    [
+      138,
+      136
+    ],
+    [
+      147,
+      200
+    ],
+    [
+      131,
+      200
+    ],
+    [
+      138,
+      200
+    ],
+    [
+      7,
+      200
+    ],
+    [
+      155,
+      200
+    ],
+    [
+      97,
+      200
+    ],
+    [
+      12,
+      200
+    ],
+    [
+      43,
+      200
+    ],
+    [
+      47,
+      200
+    ],
+    [
+      218,
+      216
+    ],
+    [
+      7,
+      237
+    ],
+    [
+      131,
+      241
+    ],
+    [
+      147,
+      241
+    ],
+    [
+      155,
+      241
+    ],
+    [
+      7,
+      241
+    ],
+    [
+      138,
+      241
+    ],
+    [
+      97,
+      254
+    ],
+    [
+      238,
+      254
+    ],
+    [
+      7,
+      254
+    ],
+    [
+      262,
+      261
+    ],
+    [
+      254,
+      261
+    ],
+    [
+      7,
+      261
+    ],
+    [
+      261,
+      269
+    ],
+    [
+      7,
+      269
+    ],
+    [
+      7,
+      275
+    ],
+    [
+      7,
+      56
+    ],
+    [
+      147,
+      145
+    ],
+    [
+      147,
+      145
+    ],
+    [
+      147,
+      145
+    ],
+    [
+      147,
+      145
+    ],
+    [
+      155,
+      153
+    ],
+    [
+      155,
+      153
+    ],
+    [
+      147,
+      186
+    ],
+    [
+      155,
+      186
+    ],
+    [
+      7,
+      186
+    ],
+    [
+      122,
+      191
+    ],
+    [
+      147,
+      191
+    ],
+    [
+      200,
+      262
+    ],
+    [
+      238,
+      262
+    ],
+    [
+      105,
+      262
+    ],
+    [
+      7,
+      262
+    ],
+    [
+      7,
+      276
+    ],
+    [
+      7,
+      280
+    ],
+    [
+      63,
+      59
+    ],
+    [
+      63,
+      59
+    ],
+    [
+      70,
+      66
+    ],
+    [
+      70,
+      66
+    ],
+    [
+      77,
+      73
+    ],
+    [
+      7,
+      79
+    ],
+    [
+      7,
+      84
+    ],
+    [
+      131,
+      138
+    ],
+    [
+      7,
+      138
+    ],
+    [
+      7,
+      161
+    ],
+    [
+      198,
+      218
+    ],
+    [
+      7,
+      218
+    ],
+    [
+      153,
+      221
+    ],
+    [
+      136,
+      221
+    ],
+    [
+      7,
+      221
+    ],
+    [
+      223,
+      221
+    ],
+    [
+      7,
+      94
+    ],
+    [
+      97,
+      147
+    ],
+    [
+      122,
+      147
+    ],
+    [
+      7,
+      147
+    ],
+    [
+      34,
+      147
+    ],
+    [
+      34,
+      147
+    ],
+    [
+      7,
+      155
+    ],
+    [
+      165,
+      163
+    ],
+    [
+      7,
+      184
+    ],
+    [
+      216,
+      223
+    ],
+    [
+      7,
+      223
+    ],
+    [
+      7,
+      226
+    ],
+    [
+      52,
+      63
+    ],
+    [
+      7,
+      63
+    ],
+    [
+      63,
+      70
+    ],
+    [
+      7,
+      70
+    ],
+    [
+      63,
+      70
+    ],
+    [
+      70,
+      77
+    ],
+    [
+      7,
+      77
+    ],
+    [
+      16,
+      88
+    ],
+    [
+      7,
+      88
+    ],
+    [
+      32,
+      88
+    ],
+    [
+      52,
+      88
+    ],
+    [
+      12,
+      88
+    ],
+    [
+      97,
+      231
+    ],
+    [
+      122,
+      231
+    ],
+    [
+      147,
+      231
+    ],
+    [
+      7,
+      231
+    ],
+    [
+      97,
+      231
+    ],
+    [
+      200,
+      231
+    ],
+    [
+      216,
+      231
+    ],
+    [
+      223,
+      231
+    ],
+    [
+      200,
+      231
+    ],
+    [
+      145,
+      165
+    ],
+    [
+      7,
+      165
+    ],
+    [
+      153,
+      168
+    ],
+    [
+      7,
+      168
+    ],
+    [
+      170,
+      168
+    ],
+    [
+      163,
+      170
+    ],
+    [
+      7,
+      170
+    ],
+    [
+      7,
+      173
+    ],
+    [
+      122,
+      178
+    ],
+    [
+      147,
+      178
+    ],
+    [
+      7,
+      178
+    ],
+    [
+      97,
+      178
+    ],
+    [
+      97,
+      178
+    ],
+    [
+      163,
+      178
+    ],
+    [
+      170,
+      178
+    ],
+    [
+      12,
+      178
+    ]
+  ]
+
+}

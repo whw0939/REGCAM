@@ -1,0 +1,457 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 11,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "qmp_input_end_struct",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "qmp_input_end_struct",
+      "signature": "void qmp_input_end_struct (Visitor*,Error**)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 11,
+      "_label": "METHOD",
+      "code": "static void qmp_input_end_struct(Visitor *v, Error **errp)\n\n{\n\n    QmpInputVisitor *qiv = to_qiv(v);\n\n\n\n    qmp_input_pop(qiv, errp);\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "v",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Visitor *v",
+      "typeFullName": "Visitor*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Error **errp",
+      "typeFullName": "Error**",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    QmpInputVisitor *qiv = to_qiv(v);\n\n\n\n    qmp_input_pop(qiv, errp);\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 10,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "qiv",
+      "typeFullName": "QmpInputVisitor*",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "QmpInputVisitor* qiv",
+      "lineNumber": 5,
+      "id": 11
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*qiv = to_qiv(v)",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "qiv",
+      "code": "qiv",
+      "typeFullName": "QmpInputVisitor*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "to_qiv",
+      "signature": "",
+      "code": "to_qiv(v)",
+      "typeFullName": "<empty>",
+      "columnNumber": 28,
+      "order": 2,
+      "methodFullName": "to_qiv",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "v",
+      "code": "v",
+      "typeFullName": "Visitor*",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "qmp_input_pop",
+      "signature": "",
+      "code": "qmp_input_pop(qiv, errp)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 3,
+      "methodFullName": "qmp_input_pop",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "qiv",
+      "code": "qiv",
+      "typeFullName": "QmpInputVisitor*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 19
+    },
+    {
+      "name": "v",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Visitor *v",
+      "typeFullName": "Visitor*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 55
+    },
+    {
+      "name": "errp",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Error **errp",
+      "typeFullName": "Error**",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 56
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 21
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      21
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      16
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      12,
+      16
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      7,
+      14
+    ]
+  ],
+  
+  "cdg_edges":  [
+    
+  ],
+  
+  "ddg_edges":  [
+    [
+      14,
+      19
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      7,
+      14
+    ]
+  ]
+
+}

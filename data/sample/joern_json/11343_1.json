@@ -1,0 +1,3704 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 65,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "scsi_get_configuration",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "scsi_get_configuration",
+      "signature": "int scsi_get_configuration (SCSIDiskState*,uint8_t*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 65,
+      "_label": "METHOD",
+      "code": "static int scsi_get_configuration(SCSIDiskState *s, uint8_t *outbuf)\n\n{\n\n    int current;\n\n\n\n    if (s->qdev.type != TYPE_ROM) {\n\n        return -1;\n\n    }\n\n    current = media_is_dvd(s) ? MMC_PROFILE_DVD_ROM : MMC_PROFILE_CD_ROM;\n\n    memset(outbuf, 0, 40);\n\n    stl_be_p(&outbuf[0], 36); /* Bytes after the data length field */\n\n    stw_be_p(&outbuf[6], current);\n\n    /* outbuf[8] - outbuf[19]: Feature 0 - Profile list */\n\n    outbuf[10] = 0x03; /* persistent, current */\n\n    outbuf[11] = 8; /* two profiles */\n\n    stw_be_p(&outbuf[12], MMC_PROFILE_DVD_ROM);\n\n    outbuf[14] = (current == MMC_PROFILE_DVD_ROM);\n\n    stw_be_p(&outbuf[16], MMC_PROFILE_CD_ROM);\n\n    outbuf[18] = (current == MMC_PROFILE_CD_ROM);\n\n    /* outbuf[20] - outbuf[31]: Feature 1 - Core feature */\n\n    stw_be_p(&outbuf[20], 1);\n\n    outbuf[22] = 0x08 | 0x03; /* version 2, persistent, current */\n\n    outbuf[23] = 8;\n\n    stl_be_p(&outbuf[24], 1); /* SCSI */\n\n    outbuf[28] = 1; /* DBE = 1, mandatory */\n\n    /* outb...",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "SCSIDiskState *s",
+      "typeFullName": "SCSIDiskState*",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t *outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 53,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    int current;\n\n\n\n    if (s->qdev.type != TYPE_ROM) {\n\n        return -1;\n\n    }\n\n    current = media_is_dvd(s) ? MMC_PROFILE_DVD_ROM : MMC_PROFILE_CD_ROM;\n\n    memset(outbuf, 0, 40);\n\n    stl_be_p(&outbuf[0], 36); /* Bytes after the data length field */\n\n    stw_be_p(&outbuf[6], current);\n\n    /* outbuf[8] - outbuf[19]: Feature 0 - Profile list */\n\n    outbuf[10] = 0x03; /* persistent, current */\n\n    outbuf[11] = 8; /* two profiles */\n\n    stw_be_p(&outbuf[12], MMC_PROFILE_DVD_ROM);\n\n    outbuf[14] = (current == MMC_PROFILE_DVD_ROM);\n\n    stw_be_p(&outbuf[16], MMC_PROFILE_CD_ROM);\n\n    outbuf[18] = (current == MMC_PROFILE_CD_ROM);\n\n    /* outbuf[20] - outbuf[31]: Feature 1 - Core feature */\n\n    stw_be_p(&outbuf[20], 1);\n\n    outbuf[22] = 0x08 | 0x03; /* version 2, persistent, current */\n\n    outbuf[23] = 8;\n\n    stl_be_p(&outbuf[24], 1); /* SCSI */\n\n    outbuf[28] = 1; /* DBE = 1, mandatory */\n\n    /* outbuf[32] - outbuf[39]: Feature 3 - Removable media feature */\n\n    stw_b...",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 10,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "current",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int current",
+      "lineNumber": 5,
+      "id": 11
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (s->qdev.type != TYPE_ROM)",
+      "columnNumber": 5,
+      "order": 2,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 9,
+      "id": 12
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "s->qdev.type != TYPE_ROM",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "s->qdev.type",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "s->qdev",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "SCSIDiskState*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "qdev",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "qdev",
+      "lineNumber": 9,
+      "id": 17
+    },
+    {
+      "code": "type",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "type",
+      "lineNumber": 9,
+      "id": 18
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "TYPE_ROM",
+      "code": "TYPE_ROM",
+      "typeFullName": "ANY",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        return -1;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 9,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 11,
+      "id": 21
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 11,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "current = media_is_dvd(s) ? MMC_PROFILE_DVD_ROM : MMC_PROFILE_CD_ROM",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "current",
+      "code": "current",
+      "typeFullName": "int",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.conditional",
+      "signature": "",
+      "code": "media_is_dvd(s) ? MMC_PROFILE_DVD_ROM : MMC_PROFILE_CD_ROM",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 2,
+      "methodFullName": "<operator>.conditional",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "media_is_dvd",
+      "signature": "",
+      "code": "media_is_dvd(s)",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "media_is_dvd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "s",
+      "code": "s",
+      "typeFullName": "SCSIDiskState*",
+      "columnNumber": 28,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "MMC_PROFILE_DVD_ROM",
+      "code": "MMC_PROFILE_DVD_ROM",
+      "typeFullName": "ANY",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "MMC_PROFILE_CD_ROM",
+      "code": "MMC_PROFILE_CD_ROM",
+      "typeFullName": "ANY",
+      "columnNumber": 55,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "memset",
+      "signature": "",
+      "code": "memset(outbuf, 0, 40)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 4,
+      "methodFullName": "memset",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 20,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 17,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "40",
+      "typeFullName": "int",
+      "columnNumber": 23,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 17,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "stl_be_p",
+      "signature": "",
+      "code": "stl_be_p(&outbuf[0], 36)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 5,
+      "methodFullName": "stl_be_p",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&outbuf[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 19,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "36",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 19,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "stw_be_p",
+      "signature": "",
+      "code": "stw_be_p(&outbuf[6], current)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 6,
+      "methodFullName": "stw_be_p",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&outbuf[6]",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[6]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "6",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 21,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "current",
+      "code": "current",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[10] = 0x03",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[10]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "10",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 25,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0x03",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 25,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[11] = 8",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 8,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[11]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "11",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "8",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "stw_be_p",
+      "signature": "",
+      "code": "stw_be_p(&outbuf[12], MMC_PROFILE_DVD_ROM)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 9,
+      "methodFullName": "stw_be_p",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&outbuf[12]",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[12]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "12",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 29,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "MMC_PROFILE_DVD_ROM",
+      "code": "MMC_PROFILE_DVD_ROM",
+      "typeFullName": "ANY",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[14] = (current == MMC_PROFILE_DVD_ROM)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 10,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[14]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "14",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 31,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "current == MMC_PROFILE_DVD_ROM",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "current",
+      "code": "current",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "MMC_PROFILE_DVD_ROM",
+      "code": "MMC_PROFILE_DVD_ROM",
+      "typeFullName": "ANY",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "stw_be_p",
+      "signature": "",
+      "code": "stw_be_p(&outbuf[16], MMC_PROFILE_CD_ROM)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 11,
+      "methodFullName": "stw_be_p",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&outbuf[16]",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[16]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "16",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 33,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "MMC_PROFILE_CD_ROM",
+      "code": "MMC_PROFILE_CD_ROM",
+      "typeFullName": "ANY",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[18] = (current == MMC_PROFILE_CD_ROM)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 12,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 76,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[18]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "18",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 35,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "current == MMC_PROFILE_CD_ROM",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 80,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "current",
+      "code": "current",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 81,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "MMC_PROFILE_CD_ROM",
+      "code": "MMC_PROFILE_CD_ROM",
+      "typeFullName": "ANY",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "stw_be_p",
+      "signature": "",
+      "code": "stw_be_p(&outbuf[20], 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 13,
+      "methodFullName": "stw_be_p",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 83,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&outbuf[20]",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[20]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 85,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 86,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "20",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 39,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 39,
+      "id": 88,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[22] = 0x08 | 0x03",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 14,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[22]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 90,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "22",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 41,
+      "id": 92,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.or",
+      "signature": "",
+      "code": "0x08 | 0x03",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "<operator>.or",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 93,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0x08",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 41,
+      "id": 94,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0x03",
+      "typeFullName": "int",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 41,
+      "id": 95,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[23] = 8",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 15,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[23]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 98,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "23",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 43,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "8",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 43,
+      "id": 100,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "stl_be_p",
+      "signature": "",
+      "code": "stl_be_p(&outbuf[24], 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 16,
+      "methodFullName": "stl_be_p",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 101,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&outbuf[24]",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 102,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[24]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 103,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 104,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "24",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 45,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 45,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[28] = 1",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 17,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 107,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[28]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 108,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 109,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "28",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 47,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 47,
+      "id": 111,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "stw_be_p",
+      "signature": "",
+      "code": "stw_be_p(&outbuf[32], 3)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 18,
+      "methodFullName": "stw_be_p",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 112,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&outbuf[32]",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[32]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 114,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 51,
+      "id": 115,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "32",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 51,
+      "id": 116,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "3",
+      "typeFullName": "int",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 51,
+      "id": 117,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[34] = 0x08 | 0x03",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 19,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 118,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[34]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 119,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 120,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "34",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 53,
+      "id": 121,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.or",
+      "signature": "",
+      "code": "0x08 | 0x03",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "<operator>.or",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 122,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0x08",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 53,
+      "id": 123,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0x03",
+      "typeFullName": "int",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 53,
+      "id": 124,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[35] = 4",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 20,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 125,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[35]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 126,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 127,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "35",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 55,
+      "id": 128,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "4",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 55,
+      "id": 129,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "outbuf[36] = 0x39",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 21,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 130,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "outbuf[36]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 131,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "outbuf",
+      "code": "outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 57,
+      "id": 132,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "36",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 57,
+      "id": 133,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0x39",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 57,
+      "id": 134,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "return 40;",
+      "columnNumber": 5,
+      "order": 22,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 63,
+      "id": 135
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "40",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 63,
+      "id": 136,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "int",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 137
+    },
+    {
+      "name": "s",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "SCSIDiskState *s",
+      "typeFullName": "SCSIDiskState*",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 228
+    },
+    {
+      "name": "outbuf",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint8_t *outbuf",
+      "typeFullName": "uint8_t*",
+      "columnNumber": 53,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 229
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 139
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      139
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      137
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      24
+    ],
+    [
+      10,
+      31
+    ],
+    [
+      10,
+      35
+    ],
+    [
+      10,
+      41
+    ],
+    [
+      10,
+      47
+    ],
+    [
+      10,
+      52
+    ],
+    [
+      10,
+      57
+    ],
+    [
+      10,
+      63
+    ],
+    [
+      10,
+      70
+    ],
+    [
+      10,
+      76
+    ],
+    [
+      10,
+      83
+    ],
+    [
+      10,
+      89
+    ],
+    [
+      10,
+      96
+    ],
+    [
+      10,
+      101
+    ],
+    [
+      10,
+      107
+    ],
+    [
+      10,
+      112
+    ],
+    [
+      10,
+      118
+    ],
+    [
+      10,
+      125
+    ],
+    [
+      10,
+      130
+    ],
+    [
+      10,
+      135
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      20
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      19
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      18
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      26
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      29
+    ],
+    [
+      26,
+      30
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      31,
+      33
+    ],
+    [
+      31,
+      34
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      35,
+      40
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      41,
+      46
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      45
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      51
+    ],
+    [
+      48,
+      49
+    ],
+    [
+      48,
+      50
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      52,
+      56
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      53,
+      55
+    ],
+    [
+      57,
+      58
+    ],
+    [
+      57,
+      62
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      63,
+      67
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      64,
+      66
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      67,
+      69
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      70,
+      75
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      74
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      76,
+      80
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      77,
+      79
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      80,
+      82
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      83,
+      88
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      85,
+      86
+    ],
+    [
+      85,
+      87
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      89,
+      93
+    ],
+    [
+      90,
+      91
+    ],
+    [
+      90,
+      92
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      93,
+      95
+    ],
+    [
+      96,
+      97
+    ],
+    [
+      96,
+      100
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      97,
+      99
+    ],
+    [
+      101,
+      102
+    ],
+    [
+      101,
+      106
+    ],
+    [
+      102,
+      103
+    ],
+    [
+      103,
+      104
+    ],
+    [
+      103,
+      105
+    ],
+    [
+      107,
+      108
+    ],
+    [
+      107,
+      111
+    ],
+    [
+      108,
+      109
+    ],
+    [
+      108,
+      110
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      112,
+      117
+    ],
+    [
+      113,
+      114
+    ],
+    [
+      114,
+      115
+    ],
+    [
+      114,
+      116
+    ],
+    [
+      118,
+      119
+    ],
+    [
+      118,
+      122
+    ],
+    [
+      119,
+      120
+    ],
+    [
+      119,
+      121
+    ],
+    [
+      122,
+      123
+    ],
+    [
+      122,
+      124
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      125,
+      129
+    ],
+    [
+      126,
+      127
+    ],
+    [
+      126,
+      128
+    ],
+    [
+      130,
+      131
+    ],
+    [
+      130,
+      134
+    ],
+    [
+      131,
+      132
+    ],
+    [
+      131,
+      133
+    ],
+    [
+      135,
+      136
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      24,
+      31
+    ],
+    [
+      31,
+      37
+    ],
+    [
+      35,
+      43
+    ],
+    [
+      41,
+      48
+    ],
+    [
+      47,
+      53
+    ],
+    [
+      52,
+      59
+    ],
+    [
+      57,
+      64
+    ],
+    [
+      63,
+      72
+    ],
+    [
+      70,
+      77
+    ],
+    [
+      76,
+      85
+    ],
+    [
+      83,
+      90
+    ],
+    [
+      89,
+      97
+    ],
+    [
+      96,
+      103
+    ],
+    [
+      101,
+      108
+    ],
+    [
+      107,
+      114
+    ],
+    [
+      112,
+      119
+    ],
+    [
+      118,
+      126
+    ],
+    [
+      125,
+      131
+    ],
+    [
+      130,
+      135
+    ],
+    [
+      135,
+      137
+    ],
+    [
+      13,
+      22
+    ],
+    [
+      13,
+      27
+    ],
+    [
+      26,
+      24
+    ],
+    [
+      36,
+      35
+    ],
+    [
+      42,
+      41
+    ],
+    [
+      48,
+      47
+    ],
+    [
+      53,
+      52
+    ],
+    [
+      58,
+      57
+    ],
+    [
+      64,
+      67
+    ],
+    [
+      67,
+      63
+    ],
+    [
+      71,
+      70
+    ],
+    [
+      77,
+      80
+    ],
+    [
+      80,
+      76
+    ],
+    [
+      84,
+      83
+    ],
+    [
+      90,
+      93
+    ],
+    [
+      93,
+      89
+    ],
+    [
+      97,
+      96
+    ],
+    [
+      102,
+      101
+    ],
+    [
+      108,
+      107
+    ],
+    [
+      113,
+      112
+    ],
+    [
+      119,
+      122
+    ],
+    [
+      122,
+      118
+    ],
+    [
+      126,
+      125
+    ],
+    [
+      131,
+      130
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      21,
+      137
+    ],
+    [
+      27,
+      26
+    ],
+    [
+      37,
+      36
+    ],
+    [
+      43,
+      42
+    ],
+    [
+      59,
+      58
+    ],
+    [
+      72,
+      71
+    ],
+    [
+      85,
+      84
+    ],
+    [
+      103,
+      102
+    ],
+    [
+      114,
+      113
+    ],
+    [
+      15,
+      18
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      22,
+      21
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      7,
+      17
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      13,
+      107
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      13,
+      26
+    ],
+    [
+      13,
+      96
+    ],
+    [
+      13,
+      77
+    ],
+    [
+      13,
+      64
+    ],
+    [
+      13,
+      42
+    ],
+    [
+      13,
+      57
+    ],
+    [
+      13,
+      113
+    ],
+    [
+      13,
+      52
+    ],
+    [
+      13,
+      37
+    ],
+    [
+      13,
+      84
+    ],
+    [
+      13,
+      102
+    ],
+    [
+      13,
+      114
+    ],
+    [
+      13,
+      131
+    ],
+    [
+      13,
+      85
+    ],
+    [
+      13,
+      103
+    ],
+    [
+      13,
+      67
+    ],
+    [
+      13,
+      119
+    ],
+    [
+      13,
+      27
+    ],
+    [
+      13,
+      76
+    ],
+    [
+      13,
+      59
+    ],
+    [
+      13,
+      97
+    ],
+    [
+      13,
+      112
+    ],
+    [
+      13,
+      35
+    ],
+    [
+      13,
+      93
+    ],
+    [
+      13,
+      101
+    ],
+    [
+      13,
+      90
+    ],
+    [
+      13,
+      43
+    ],
+    [
+      13,
+      24
+    ],
+    [
+      13,
+      80
+    ],
+    [
+      13,
+      58
+    ],
+    [
+      13,
+      36
+    ],
+    [
+      13,
+      130
+    ],
+    [
+      13,
+      118
+    ],
+    [
+      13,
+      70
+    ],
+    [
+      13,
+      108
+    ],
+    [
+      13,
+      47
+    ],
+    [
+      13,
+      48
+    ],
+    [
+      13,
+      89
+    ],
+    [
+      13,
+      122
+    ],
+    [
+      13,
+      72
+    ],
+    [
+      13,
+      22
+    ],
+    [
+      13,
+      126
+    ],
+    [
+      13,
+      83
+    ],
+    [
+      13,
+      71
+    ],
+    [
+      13,
+      53
+    ],
+    [
+      13,
+      135
+    ],
+    [
+      13,
+      41
+    ],
+    [
+      13,
+      63
+    ],
+    [
+      13,
+      125
+    ],
+    [
+      13,
+      31
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      135,
+      137
+    ],
+    [
+      21,
+      137
+    ],
+    [
+      8,
+      137
+    ],
+    [
+      9,
+      137
+    ],
+    [
+      13,
+      137
+    ],
+    [
+      13,
+      137
+    ],
+    [
+      22,
+      137
+    ],
+    [
+      13,
+      137
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      7,
+      47
+    ],
+    [
+      7,
+      52
+    ],
+    [
+      67,
+      63
+    ],
+    [
+      67,
+      63
+    ],
+    [
+      80,
+      76
+    ],
+    [
+      80,
+      76
+    ],
+    [
+      93,
+      89
+    ],
+    [
+      93,
+      89
+    ],
+    [
+      7,
+      96
+    ],
+    [
+      7,
+      107
+    ],
+    [
+      122,
+      118
+    ],
+    [
+      122,
+      118
+    ],
+    [
+      7,
+      125
+    ],
+    [
+      7,
+      130
+    ],
+    [
+      136,
+      135
+    ],
+    [
+      7,
+      135
+    ],
+    [
+      9,
+      31
+    ],
+    [
+      7,
+      31
+    ],
+    [
+      31,
+      35
+    ],
+    [
+      7,
+      35
+    ],
+    [
+      35,
+      41
+    ],
+    [
+      31,
+      41
+    ],
+    [
+      24,
+      41
+    ],
+    [
+      7,
+      41
+    ],
+    [
+      35,
+      57
+    ],
+    [
+      41,
+      57
+    ],
+    [
+      31,
+      57
+    ],
+    [
+      7,
+      57
+    ],
+    [
+      35,
+      70
+    ],
+    [
+      41,
+      70
+    ],
+    [
+      57,
+      70
+    ],
+    [
+      31,
+      70
+    ],
+    [
+      7,
+      70
+    ],
+    [
+      35,
+      83
+    ],
+    [
+      41,
+      83
+    ],
+    [
+      57,
+      83
+    ],
+    [
+      70,
+      83
+    ],
+    [
+      31,
+      83
+    ],
+    [
+      7,
+      83
+    ],
+    [
+      35,
+      101
+    ],
+    [
+      41,
+      101
+    ],
+    [
+      57,
+      101
+    ],
+    [
+      70,
+      101
+    ],
+    [
+      83,
+      101
+    ],
+    [
+      31,
+      101
+    ],
+    [
+      7,
+      101
+    ],
+    [
+      35,
+      112
+    ],
+    [
+      41,
+      112
+    ],
+    [
+      57,
+      112
+    ],
+    [
+      70,
+      112
+    ],
+    [
+      83,
+      112
+    ],
+    [
+      101,
+      112
+    ],
+    [
+      31,
+      112
+    ],
+    [
+      7,
+      112
+    ],
+    [
+      7,
+      136
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      22,
+      21
+    ],
+    [
+      7,
+      26
+    ],
+    [
+      41,
+      67
+    ],
+    [
+      7,
+      67
+    ],
+    [
+      57,
+      67
+    ],
+    [
+      67,
+      80
+    ],
+    [
+      7,
+      80
+    ],
+    [
+      70,
+      80
+    ],
+    [
+      7,
+      93
+    ],
+    [
+      7,
+      122
+    ],
+    [
+      8,
+      27
+    ],
+    [
+      7,
+      27
+    ],
+    [
+      7,
+      22
+    ]
+  ]
+
+}

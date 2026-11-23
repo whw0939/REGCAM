@@ -1,0 +1,227 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 13,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "FUNC",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 41,
+      "fullName": "FUNC",
+      "signature": "void FUNC (ANY)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 13,
+      "lineNumberEnd": 1,
+      "_label": "METHOD",
+      "code": "static void FUNC(hevc_h_loop_filter_luma)",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "hevc_h_loop_filter_luma",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "hevc_h_loop_filter_luma",
+      "typeFullName": "ANY",
+      "columnNumber": 18,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "<empty>",
+      "order": 2,
+      "_label": "BLOCK",
+      "id": 9,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 13,
+      "order": 3,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 10
+    },
+    {
+      "name": "hevc_h_loop_filter_luma",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "hevc_h_loop_filter_luma",
+      "typeFullName": "ANY",
+      "columnNumber": 18,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 28
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemDeclaration",
+      "code": ")",
+      "typeFullName": "<empty>",
+      "columnNumber": 41,
+      "order": 2,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 1,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemDeclaration",
+      "code": "(uint8_t *pix, ptrdiff_t stride,\n\n                                          int *beta, int *tc, uint8_t *no_p,\n\n                                          uint8_t *no_q)\n\n{\n\n    FUNC(hevc_loop_filter_luma)(pix, stride, sizeof(pixel),\n\n                                beta, tc, no_p, no_q);\n\n}",
+      "typeFullName": "<empty>",
+      "columnNumber": 42,
+      "order": 3,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 1,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 14
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      7,
+      10
+    ]
+  ],
+  
+  "cdg_edges":  [
+    
+  ],
+  
+  "ddg_edges":  [
+    [
+      8,
+      10
+    ],
+    [
+      7,
+      8
+    ]
+  ]
+
+}

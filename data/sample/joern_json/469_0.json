@@ -1,0 +1,1892 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 43,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "ide_bus_reset",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "ide_bus_reset",
+      "signature": "void ide_bus_reset (IDEBus*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 43,
+      "_label": "METHOD",
+      "code": "void ide_bus_reset(IDEBus *bus)\n\n{\n\n    bus->unit = 0;\n\n    bus->cmd = 0;\n\n    ide_reset(&bus->ifs[0]);\n\n    ide_reset(&bus->ifs[1]);\n\n    ide_clear_hob(bus);\n\n\n\n    /* pending async DMA */\n\n    if (bus->dma->aiocb) {\n\n#ifdef DEBUG_AIO\n\n        printf(\"aio_cancel\\n\");\n\n#endif\n\n        bdrv_aio_cancel(bus->dma->aiocb);\n\n        bus->dma->aiocb = NULL;\n\n    }\n\n\n\n    /* reset dma provider too */\n\n    if (bus->dma->ops->reset) {\n\n        bus->dma->ops->reset(bus->dma);\n\n    }\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "IDEBus *bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    bus->unit = 0;\n\n    bus->cmd = 0;\n\n    ide_reset(&bus->ifs[0]);\n\n    ide_reset(&bus->ifs[1]);\n\n    ide_clear_hob(bus);\n\n\n\n    /* pending async DMA */\n\n    if (bus->dma->aiocb) {\n\n#ifdef DEBUG_AIO\n\n        printf(\"aio_cancel\\n\");\n\n#endif\n\n        bdrv_aio_cancel(bus->dma->aiocb);\n\n        bus->dma->aiocb = NULL;\n\n    }\n\n\n\n    /* reset dma provider too */\n\n    if (bus->dma->ops->reset) {\n\n        bus->dma->ops->reset(bus->dma);\n\n    }\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 9,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "bus->unit = 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 10,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->unit",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 11,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "unit",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "unit",
+      "lineNumber": 5,
+      "id": 13
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "bus->cmd = 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->cmd",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "cmd",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "cmd",
+      "lineNumber": 7,
+      "id": 18
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 7,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "ide_reset",
+      "signature": "",
+      "code": "ide_reset(&bus->ifs[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 3,
+      "methodFullName": "ide_reset",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&bus->ifs[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "bus->ifs[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->ifs",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ifs",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ifs",
+      "lineNumber": 9,
+      "id": 25
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 9,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "ide_reset",
+      "signature": "",
+      "code": "ide_reset(&bus->ifs[1])",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 4,
+      "methodFullName": "ide_reset",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&bus->ifs[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "bus->ifs[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->ifs",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ifs",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ifs",
+      "lineNumber": 11,
+      "id": 32
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 11,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "ide_clear_hob",
+      "signature": "",
+      "code": "ide_clear_hob(bus)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 5,
+      "methodFullName": "ide_clear_hob",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (bus->dma->aiocb)",
+      "columnNumber": 5,
+      "order": 6,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 19,
+      "id": 36
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma->aiocb",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "dma",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "dma",
+      "lineNumber": 19,
+      "id": 40
+    },
+    {
+      "code": "aiocb",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "aiocb",
+      "lineNumber": 19,
+      "id": 41
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n#ifdef DEBUG_AIO\n\n        printf(\"aio_cancel\\n\");\n\n#endif\n\n        bdrv_aio_cancel(bus->dma->aiocb);\n\n        bus->dma->aiocb = NULL;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 19,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "bdrv_aio_cancel",
+      "signature": "",
+      "code": "bdrv_aio_cancel(bus->dma->aiocb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "bdrv_aio_cancel",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma->aiocb",
+      "typeFullName": "<empty>",
+      "columnNumber": 25,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma",
+      "typeFullName": "<empty>",
+      "columnNumber": 25,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "dma",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "dma",
+      "lineNumber": 27,
+      "id": 47
+    },
+    {
+      "code": "aiocb",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "aiocb",
+      "lineNumber": 27,
+      "id": 48
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "bus->dma->aiocb = NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma->aiocb",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "dma",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "dma",
+      "lineNumber": 29,
+      "id": 53
+    },
+    {
+      "code": "aiocb",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "aiocb",
+      "lineNumber": 29,
+      "id": 54
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (bus->dma->ops->reset)",
+      "columnNumber": 5,
+      "order": 7,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 37,
+      "id": 56
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma->ops->reset",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma->ops",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "dma",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "dma",
+      "lineNumber": 37,
+      "id": 61
+    },
+    {
+      "code": "ops",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ops",
+      "lineNumber": 37,
+      "id": 62
+    },
+    {
+      "code": "reset",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "reset",
+      "lineNumber": 37,
+      "id": 63
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        bus->dma->ops->reset(bus->dma);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 37,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "reset",
+      "signature": "",
+      "code": "bus->dma->ops->reset(bus->dma)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "reset",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma->ops->reset",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 0
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma->ops",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "dma",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "dma",
+      "lineNumber": 39,
+      "id": 70
+    },
+    {
+      "code": "ops",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ops",
+      "lineNumber": 39,
+      "id": 71
+    },
+    {
+      "code": "reset",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "reset",
+      "lineNumber": 39,
+      "id": 72
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "bus->dma",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bus",
+      "code": "bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 30,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "dma",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "dma",
+      "lineNumber": 39,
+      "id": 75
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 76
+    },
+    {
+      "name": "bus",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "IDEBus *bus",
+      "typeFullName": "IDEBus*",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 132
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 78
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      78
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      76
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      9,
+      20
+    ],
+    [
+      9,
+      27
+    ],
+    [
+      9,
+      34
+    ],
+    [
+      9,
+      36
+    ],
+    [
+      9,
+      56
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      19
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      26
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      25
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      33
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      30,
+      32
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      42
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      41
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      38,
+      40
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      42,
+      49
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      44,
+      48
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      45,
+      47
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      49,
+      55
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      54
+    ],
+    [
+      51,
+      52
+    ],
+    [
+      51,
+      53
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      64
+    ],
+    [
+      57,
+      58
+    ],
+    [
+      57,
+      63
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      58,
+      62
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      65,
+      73
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      66,
+      72
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      67,
+      71
+    ],
+    [
+      68,
+      69
+    ],
+    [
+      68,
+      70
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      73,
+      75
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      10,
+      18
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      20,
+      32
+    ],
+    [
+      27,
+      34
+    ],
+    [
+      34,
+      40
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      21,
+      20
+    ],
+    [
+      28,
+      27
+    ],
+    [
+      37,
+      47
+    ],
+    [
+      37,
+      61
+    ],
+    [
+      57,
+      76
+    ],
+    [
+      57,
+      70
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      18,
+      16
+    ],
+    [
+      22,
+      21
+    ],
+    [
+      29,
+      28
+    ],
+    [
+      38,
+      41
+    ],
+    [
+      41,
+      37
+    ],
+    [
+      43,
+      53
+    ],
+    [
+      49,
+      61
+    ],
+    [
+      58,
+      63
+    ],
+    [
+      63,
+      57
+    ],
+    [
+      65,
+      76
+    ],
+    [
+      23,
+      22
+    ],
+    [
+      30,
+      29
+    ],
+    [
+      40,
+      38
+    ],
+    [
+      44,
+      43
+    ],
+    [
+      50,
+      49
+    ],
+    [
+      59,
+      62
+    ],
+    [
+      62,
+      58
+    ],
+    [
+      66,
+      75
+    ],
+    [
+      73,
+      65
+    ],
+    [
+      25,
+      23
+    ],
+    [
+      32,
+      30
+    ],
+    [
+      45,
+      48
+    ],
+    [
+      48,
+      44
+    ],
+    [
+      51,
+      54
+    ],
+    [
+      54,
+      50
+    ],
+    [
+      61,
+      59
+    ],
+    [
+      67,
+      72
+    ],
+    [
+      72,
+      66
+    ],
+    [
+      75,
+      73
+    ],
+    [
+      47,
+      45
+    ],
+    [
+      53,
+      51
+    ],
+    [
+      68,
+      71
+    ],
+    [
+      71,
+      67
+    ],
+    [
+      70,
+      68
+    ],
+    [
+      7,
+      13
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      37,
+      47
+    ],
+    [
+      37,
+      48
+    ],
+    [
+      37,
+      49
+    ],
+    [
+      37,
+      51
+    ],
+    [
+      37,
+      53
+    ],
+    [
+      37,
+      45
+    ],
+    [
+      37,
+      50
+    ],
+    [
+      37,
+      44
+    ],
+    [
+      37,
+      54
+    ],
+    [
+      37,
+      43
+    ],
+    [
+      57,
+      68
+    ],
+    [
+      57,
+      73
+    ],
+    [
+      57,
+      66
+    ],
+    [
+      57,
+      71
+    ],
+    [
+      57,
+      75
+    ],
+    [
+      57,
+      72
+    ],
+    [
+      57,
+      67
+    ],
+    [
+      57,
+      70
+    ],
+    [
+      57,
+      65
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      10,
+      76
+    ],
+    [
+      10,
+      76
+    ],
+    [
+      15,
+      76
+    ],
+    [
+      15,
+      76
+    ],
+    [
+      20,
+      76
+    ],
+    [
+      20,
+      76
+    ],
+    [
+      27,
+      76
+    ],
+    [
+      27,
+      76
+    ],
+    [
+      34,
+      76
+    ],
+    [
+      34,
+      76
+    ],
+    [
+      43,
+      76
+    ],
+    [
+      49,
+      76
+    ],
+    [
+      49,
+      76
+    ],
+    [
+      65,
+      76
+    ],
+    [
+      65,
+      76
+    ],
+    [
+      65,
+      76
+    ],
+    [
+      49,
+      76
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      20,
+      27
+    ],
+    [
+      8,
+      34
+    ],
+    [
+      10,
+      34
+    ],
+    [
+      15,
+      34
+    ],
+    [
+      7,
+      34
+    ],
+    [
+      7,
+      49
+    ],
+    [
+      34,
+      65
+    ],
+    [
+      49,
+      65
+    ]
+  ]
+
+}

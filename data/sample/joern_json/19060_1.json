@@ -1,0 +1,6284 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 169,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "net_client_init",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "net_client_init",
+      "signature": "int net_client_init (QemuOpts*,int,Error**)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 169,
+      "_label": "METHOD",
+      "code": "int net_client_init(QemuOpts *opts, int is_netdev, Error **errp)\n\n{\n\n    const char *name;\n\n    const char *type;\n\n    int i;\n\n\n\n    type = qemu_opt_get(opts, \"type\");\n\n    if (!type) {\n\n        error_set(errp, QERR_MISSING_PARAMETER, \"type\");\n\n        return -1;\n\n    }\n\n\n\n    if (is_netdev) {\n\n        if (strcmp(type, \"tap\") != 0 &&\n\n#ifdef CONFIG_NET_BRIDGE\n\n            strcmp(type, \"bridge\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_SLIRP\n\n            strcmp(type, \"user\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_VDE\n\n            strcmp(type, \"vde\") != 0 &&\n\n#endif\n\n            strcmp(type, \"socket\") != 0) {\n\n            error_set(errp, QERR_INVALID_PARAMETER_VALUE, \"type\",\n\n                      \"a netdev backend type\");\n\n            return -1;\n\n        }\n\n\n\n        if (qemu_opt_get(opts, \"vlan\")) {\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"vlan\");\n\n            return -1;\n\n        }\n\n        if (qemu_opt_get(opts, \"name\")) {\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"name\");\n\n ...",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "QemuOpts *opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_netdev",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int is_netdev",
+      "typeFullName": "int",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Error **errp",
+      "typeFullName": "Error**",
+      "columnNumber": 52,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 1,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    const char *name;\n\n    const char *type;\n\n    int i;\n\n\n\n    type = qemu_opt_get(opts, \"type\");\n\n    if (!type) {\n\n        error_set(errp, QERR_MISSING_PARAMETER, \"type\");\n\n        return -1;\n\n    }\n\n\n\n    if (is_netdev) {\n\n        if (strcmp(type, \"tap\") != 0 &&\n\n#ifdef CONFIG_NET_BRIDGE\n\n            strcmp(type, \"bridge\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_SLIRP\n\n            strcmp(type, \"user\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_VDE\n\n            strcmp(type, \"vde\") != 0 &&\n\n#endif\n\n            strcmp(type, \"socket\") != 0) {\n\n            error_set(errp, QERR_INVALID_PARAMETER_VALUE, \"type\",\n\n                      \"a netdev backend type\");\n\n            return -1;\n\n        }\n\n\n\n        if (qemu_opt_get(opts, \"vlan\")) {\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"vlan\");\n\n            return -1;\n\n        }\n\n        if (qemu_opt_get(opts, \"name\")) {\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"name\");\n\n            return -1;\n\n        }\n\n        if (!qemu_opts_id(opts))...",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 11,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "name",
+      "typeFullName": "char*",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "const char* name",
+      "lineNumber": 5,
+      "id": 12
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "typeFullName": "char*",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "const char* type",
+      "lineNumber": 7,
+      "id": 13
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 3,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int i",
+      "lineNumber": 9,
+      "id": 14
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "type = qemu_opt_get(opts, \"type\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "char*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "qemu_opt_get",
+      "signature": "",
+      "code": "qemu_opt_get(opts, \"type\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 2,
+      "methodFullName": "qemu_opt_get",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"type\"",
+      "typeFullName": "char",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 13,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!type)",
+      "columnNumber": 5,
+      "order": 5,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 15,
+      "id": 20
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!type",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "char*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        error_set(errp, QERR_MISSING_PARAMETER, \"type\");\n\n        return -1;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 15,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_set",
+      "signature": "",
+      "code": "error_set(errp, QERR_MISSING_PARAMETER, \"type\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "error_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "QERR_MISSING_PARAMETER",
+      "code": "QERR_MISSING_PARAMETER",
+      "typeFullName": "ANY",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"type\"",
+      "typeFullName": "char",
+      "columnNumber": 49,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 17,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 19,
+      "id": 28
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 19,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (is_netdev)",
+      "columnNumber": 5,
+      "order": 6,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 25,
+      "id": 31
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_netdev",
+      "code": "is_netdev",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        if (strcmp(type, \"tap\") != 0 &&\n\n#ifdef CONFIG_NET_BRIDGE\n\n            strcmp(type, \"bridge\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_SLIRP\n\n            strcmp(type, \"user\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_VDE\n\n            strcmp(type, \"vde\") != 0 &&\n\n#endif\n\n            strcmp(type, \"socket\") != 0) {\n\n            error_set(errp, QERR_INVALID_PARAMETER_VALUE, \"type\",\n\n                      \"a netdev backend type\");\n\n            return -1;\n\n        }\n\n\n\n        if (qemu_opt_get(opts, \"vlan\")) {\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"vlan\");\n\n            return -1;\n\n        }\n\n        if (qemu_opt_get(opts, \"name\")) {\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"name\");\n\n            return -1;\n\n        }\n\n        if (!qemu_opts_id(opts)) {\n\n            error_set(errp, QERR_MISSING_PARAMETER, \"id\");\n\n            return -1;\n\n        }\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 20,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 25,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (strcmp(type, \"tap\") != 0 &&\n\n#ifdef CONFIG_NET_BRIDGE\n\n            strcmp(type, \"bridge\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_SLIRP\n\n            strcmp(type, \"user\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_VDE\n\n            strcmp(type, \"vde\") != 0 &&\n\n#endif\n\n            strcmp(type, \"socket\") != 0)",
+      "columnNumber": 9,
+      "order": 1,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 27,
+      "id": 34
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "strcmp(type, \"tap\") != 0 &&\n\n#ifdef CONFIG_NET_BRIDGE\n\n            strcmp(type, \"bridge\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_SLIRP\n\n            strcmp(type, \"user\") != 0 &&\n\n#endif\n\n#ifdef CONFIG_VDE\n\n            strcmp(type, \"vde\") != 0 &&\n\n#endif\n\n            strcmp(type, \"socket\") != 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "strcmp(type, \"tap\") != 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "strcmp",
+      "signature": "",
+      "code": "strcmp(type, \"tap\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "strcmp",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "char*",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"tap\"",
+      "typeFullName": "char",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 36,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "strcmp(type, \"socket\") != 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "strcmp",
+      "signature": "",
+      "code": "strcmp(type, \"socket\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "strcmp",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "char*",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"socket\"",
+      "typeFullName": "char",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 47,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 47,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            error_set(errp, QERR_INVALID_PARAMETER_VALUE, \"type\",\n\n                      \"a netdev backend type\");\n\n            return -1;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 42,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 47,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_set",
+      "signature": "",
+      "code": "error_set(errp, QERR_INVALID_PARAMETER_VALUE, \"type\",\n\n                      \"a netdev backend type\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "error_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "QERR_INVALID_PARAMETER_VALUE",
+      "code": "QERR_INVALID_PARAMETER_VALUE",
+      "typeFullName": "ANY",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"type\"",
+      "typeFullName": "char",
+      "columnNumber": 59,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 49,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"a netdev backend type\"",
+      "typeFullName": "char",
+      "columnNumber": 23,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 51,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 53,
+      "id": 52
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 53,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (qemu_opt_get(opts, \"vlan\"))",
+      "columnNumber": 9,
+      "order": 2,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 59,
+      "id": 55
+    },
+    {
+      "name": "qemu_opt_get",
+      "signature": "",
+      "code": "qemu_opt_get(opts, \"vlan\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "qemu_opt_get",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 59,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 59,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"vlan\"",
+      "typeFullName": "char",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 59,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"vlan\");\n\n            return -1;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 41,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 59,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_set",
+      "signature": "",
+      "code": "error_set(errp, QERR_INVALID_PARAMETER, \"vlan\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "error_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 61,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 61,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "QERR_INVALID_PARAMETER",
+      "code": "QERR_INVALID_PARAMETER",
+      "typeFullName": "ANY",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 61,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"vlan\"",
+      "typeFullName": "char",
+      "columnNumber": 53,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 61,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 63,
+      "id": 64
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 63,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 63,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (qemu_opt_get(opts, \"name\"))",
+      "columnNumber": 9,
+      "order": 3,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 67,
+      "id": 67
+    },
+    {
+      "name": "qemu_opt_get",
+      "signature": "",
+      "code": "qemu_opt_get(opts, \"name\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "qemu_opt_get",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 67,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 67,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"name\"",
+      "typeFullName": "char",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 67,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            error_set(errp, QERR_INVALID_PARAMETER, \"name\");\n\n            return -1;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 41,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 67,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_set",
+      "signature": "",
+      "code": "error_set(errp, QERR_INVALID_PARAMETER, \"name\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "error_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "QERR_INVALID_PARAMETER",
+      "code": "QERR_INVALID_PARAMETER",
+      "typeFullName": "ANY",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"name\"",
+      "typeFullName": "char",
+      "columnNumber": 53,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 69,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 71,
+      "id": 76
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 71,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 71,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!qemu_opts_id(opts))",
+      "columnNumber": 9,
+      "order": 4,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 75,
+      "id": 79
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!qemu_opts_id(opts)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 75,
+      "id": 80,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "qemu_opts_id",
+      "signature": "",
+      "code": "qemu_opts_id(opts)",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "qemu_opts_id",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 75,
+      "id": 81,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 75,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            error_set(errp, QERR_MISSING_PARAMETER, \"id\");\n\n            return -1;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 75,
+      "id": 83,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_set",
+      "signature": "",
+      "code": "error_set(errp, QERR_MISSING_PARAMETER, \"id\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "error_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 77,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 77,
+      "id": 85,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "QERR_MISSING_PARAMETER",
+      "code": "QERR_MISSING_PARAMETER",
+      "typeFullName": "ANY",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 77,
+      "id": 86,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"id\"",
+      "typeFullName": "char",
+      "columnNumber": 53,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 77,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 79,
+      "id": 88
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 79,
+      "id": 90,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "name = qemu_opts_id(opts)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 87,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "name",
+      "code": "name",
+      "typeFullName": "char*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 87,
+      "id": 92,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "qemu_opts_id",
+      "signature": "",
+      "code": "qemu_opts_id(opts)",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 2,
+      "methodFullName": "qemu_opts_id",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 87,
+      "id": 93,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 87,
+      "id": 94,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!name)",
+      "columnNumber": 5,
+      "order": 8,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 89,
+      "id": 95
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!name",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 89,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "name",
+      "code": "name",
+      "typeFullName": "char*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 89,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        name = qemu_opt_get(opts, \"name\");\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 89,
+      "id": 98,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "name = qemu_opt_get(opts, \"name\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "name",
+      "code": "name",
+      "typeFullName": "char*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 100,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "qemu_opt_get",
+      "signature": "",
+      "code": "qemu_opt_get(opts, \"name\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 2,
+      "methodFullName": "qemu_opt_get",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 101,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 29,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 102,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"name\"",
+      "typeFullName": "char",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 91,
+      "id": 103,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTForStatement",
+      "code": "for (i = 0;i < NET_CLIENT_OPTIONS_KIND_MAX;i++)",
+      "columnNumber": 5,
+      "order": 9,
+      "controlStructureType": "FOR",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 97,
+      "id": 104
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 97,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "i = 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 97,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 97,
+      "id": 107,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 14,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 97,
+      "id": 108,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.lessThan",
+      "signature": "",
+      "code": "i < NET_CLIENT_OPTIONS_KIND_MAX",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "<operator>.lessThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 97,
+      "id": 109,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 97,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NET_CLIENT_OPTIONS_KIND_MAX",
+      "code": "NET_CLIENT_OPTIONS_KIND_MAX",
+      "typeFullName": "ANY",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 97,
+      "id": 111,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.postIncrement",
+      "signature": "",
+      "code": "i++",
+      "typeFullName": "<empty>",
+      "columnNumber": 50,
+      "order": 3,
+      "methodFullName": "<operator>.postIncrement",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 97,
+      "id": 112,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 50,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 97,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        if (net_client_types[i].type != NULL &&\n\n            !strcmp(net_client_types[i].type, type)) {\n\n            Error *local_err = NULL;\n\n            VLANState *vlan = NULL;\n\n            int ret;\n\n\n\n            qemu_opts_validate(opts, &net_client_types[i].desc[0], &local_err);\n\n            if (error_is_set(&local_err)) {\n\n                error_propagate(errp, local_err);\n\n                return -1;\n\n            }\n\n\n\n            /* Do not add to a vlan if it's a -netdev or a nic with a\n\n             * netdev= parameter. */\n\n            if (!(is_netdev ||\n\n                  (strcmp(type, \"nic\") == 0 && qemu_opt_get(opts, \"netdev\")))) {\n\n                vlan = qemu_find_vlan(qemu_opt_get_number(opts, \"vlan\", 0), 1);\n\n            }\n\n\n\n            ret = 0;\n\n            if (net_client_types[i].init) {\n\n                ret = net_client_types[i].init(opts, name, vlan);\n\n                if (ret < 0) {\n\n                    /* TODO push error reporting into init() methods */\n\n        ...",
+      "typeFullName": "void",
+      "columnNumber": 55,
+      "order": 4,
+      "_label": "BLOCK",
+      "lineNumber": 97,
+      "id": 114,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (net_client_types[i].type != NULL &&\n\n            !strcmp(net_client_types[i].type, type))",
+      "columnNumber": 9,
+      "order": 1,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 99,
+      "id": 115
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "net_client_types[i].type != NULL &&\n\n            !strcmp(net_client_types[i].type, type)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 116,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "net_client_types[i].type != NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 117,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "net_client_types[i].type",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 118,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "net_client_types[i]",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 119,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "net_client_types",
+      "code": "net_client_types",
+      "typeFullName": "ANY",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 120,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 121,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "type",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "type",
+      "lineNumber": 99,
+      "id": 122
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 41,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 123,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!strcmp(net_client_types[i].type, type)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 101,
+      "id": 124,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "strcmp",
+      "signature": "",
+      "code": "strcmp(net_client_types[i].type, type)",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "methodFullName": "strcmp",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 101,
+      "id": 125,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "net_client_types[i].type",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 101,
+      "id": 126,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "net_client_types[i]",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 101,
+      "id": 127,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "net_client_types",
+      "code": "net_client_types",
+      "typeFullName": "ANY",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 101,
+      "id": 128,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 101,
+      "id": 129,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "type",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "type",
+      "lineNumber": 101,
+      "id": 130
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "char*",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 101,
+      "id": 131,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            Error *local_err = NULL;\n\n            VLANState *vlan = NULL;\n\n            int ret;\n\n\n\n            qemu_opts_validate(opts, &net_client_types[i].desc[0], &local_err);\n\n            if (error_is_set(&local_err)) {\n\n                error_propagate(errp, local_err);\n\n                return -1;\n\n            }\n\n\n\n            /* Do not add to a vlan if it's a -netdev or a nic with a\n\n             * netdev= parameter. */\n\n            if (!(is_netdev ||\n\n                  (strcmp(type, \"nic\") == 0 && qemu_opt_get(opts, \"netdev\")))) {\n\n                vlan = qemu_find_vlan(qemu_opt_get_number(opts, \"vlan\", 0), 1);\n\n            }\n\n\n\n            ret = 0;\n\n            if (net_client_types[i].init) {\n\n                ret = net_client_types[i].init(opts, name, vlan);\n\n                if (ret < 0) {\n\n                    /* TODO push error reporting into init() methods */\n\n                    error_set(errp, QERR_DEVICE_INIT_FAILED, type);\n\n                    return -1;\n\n            ...",
+      "typeFullName": "void",
+      "columnNumber": 54,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 101,
+      "id": 132,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "local_err",
+      "typeFullName": "Error*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "Error* local_err",
+      "lineNumber": 103,
+      "id": 133
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*local_err = NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 103,
+      "id": 134,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "local_err",
+      "code": "local_err",
+      "typeFullName": "Error*",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 103,
+      "id": 135,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 103,
+      "id": 136,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "vlan",
+      "typeFullName": "VLANState*",
+      "columnNumber": 23,
+      "order": 3,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "VLANState* vlan",
+      "lineNumber": 105,
+      "id": 137
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*vlan = NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 105,
+      "id": 138,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "vlan",
+      "code": "vlan",
+      "typeFullName": "VLANState*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 105,
+      "id": 139,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 105,
+      "id": 140,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "typeFullName": "int",
+      "columnNumber": 17,
+      "order": 5,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int ret",
+      "lineNumber": 107,
+      "id": 141
+    },
+    {
+      "name": "qemu_opts_validate",
+      "signature": "",
+      "code": "qemu_opts_validate(opts, &net_client_types[i].desc[0], &local_err)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 6,
+      "methodFullName": "qemu_opts_validate",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 142,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 32,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 143,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&net_client_types[i].desc[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 2,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 144,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "net_client_types[i].desc[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 145,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "net_client_types[i].desc",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 146,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "net_client_types[i]",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 147,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "net_client_types",
+      "code": "net_client_types",
+      "typeFullName": "ANY",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 148,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 56,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 149,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "desc",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "desc",
+      "lineNumber": 111,
+      "id": 150
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 64,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 111,
+      "id": 151,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&local_err",
+      "typeFullName": "<empty>",
+      "columnNumber": 68,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 152,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "local_err",
+      "code": "local_err",
+      "typeFullName": "Error*",
+      "columnNumber": 69,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 153,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (error_is_set(&local_err))",
+      "columnNumber": 13,
+      "order": 7,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 113,
+      "id": 154
+    },
+    {
+      "name": "error_is_set",
+      "signature": "",
+      "code": "error_is_set(&local_err)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "error_is_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 113,
+      "id": 155,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&local_err",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 113,
+      "id": 156,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "local_err",
+      "code": "local_err",
+      "typeFullName": "Error*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 113,
+      "id": 157,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n                error_propagate(errp, local_err);\n\n                return -1;\n\n            }",
+      "typeFullName": "void",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 113,
+      "id": 158,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_propagate",
+      "signature": "",
+      "code": "error_propagate(errp, local_err)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "error_propagate",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 115,
+      "id": 159,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 115,
+      "id": 160,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "local_err",
+      "code": "local_err",
+      "typeFullName": "Error*",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 115,
+      "id": 161,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 117,
+      "id": 162
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 117,
+      "id": 163,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 117,
+      "id": 164,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!(is_netdev ||\n\n                  (strcmp(type, \"nic\") == 0 && qemu_opt_get(opts, \"netdev\"))))",
+      "columnNumber": 13,
+      "order": 8,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 127,
+      "id": 165
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!(is_netdev ||\n\n                  (strcmp(type, \"nic\") == 0 && qemu_opt_get(opts, \"netdev\")))",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 127,
+      "id": 166,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.logicalOr",
+      "signature": "",
+      "code": "is_netdev ||\n\n                  (strcmp(type, \"nic\") == 0 && qemu_opt_get(opts, \"netdev\"))",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 1,
+      "methodFullName": "<operator>.logicalOr",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 127,
+      "id": 167,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_netdev",
+      "code": "is_netdev",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 127,
+      "id": 168,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "strcmp(type, \"nic\") == 0 && qemu_opt_get(opts, \"netdev\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 2,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 129,
+      "id": 169,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "strcmp(type, \"nic\") == 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 1,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 129,
+      "id": 170,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "strcmp",
+      "signature": "",
+      "code": "strcmp(type, \"nic\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 1,
+      "methodFullName": "strcmp",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 129,
+      "id": 171,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "char*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 129,
+      "id": 172,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"nic\"",
+      "typeFullName": "char",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 129,
+      "id": 173,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 129,
+      "id": 174,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "qemu_opt_get",
+      "signature": "",
+      "code": "qemu_opt_get(opts, \"netdev\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 48,
+      "order": 2,
+      "methodFullName": "qemu_opt_get",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 129,
+      "id": 175,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 61,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 129,
+      "id": 176,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"netdev\"",
+      "typeFullName": "char",
+      "columnNumber": 67,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 129,
+      "id": 177,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n                vlan = qemu_find_vlan(qemu_opt_get_number(opts, \"vlan\", 0), 1);\n\n            }",
+      "typeFullName": "void",
+      "columnNumber": 80,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 129,
+      "id": 178,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "vlan = qemu_find_vlan(qemu_opt_get_number(opts, \"vlan\", 0), 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 131,
+      "id": 179,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "vlan",
+      "code": "vlan",
+      "typeFullName": "VLANState*",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 131,
+      "id": 180,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "qemu_find_vlan",
+      "signature": "",
+      "code": "qemu_find_vlan(qemu_opt_get_number(opts, \"vlan\", 0), 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "qemu_find_vlan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 131,
+      "id": 181,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "qemu_opt_get_number",
+      "signature": "",
+      "code": "qemu_opt_get_number(opts, \"vlan\", 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "qemu_opt_get_number",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 131,
+      "id": 182,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 59,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 131,
+      "id": 183,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"vlan\"",
+      "typeFullName": "char",
+      "columnNumber": 65,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 131,
+      "id": 184,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 73,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 131,
+      "id": 185,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 77,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 131,
+      "id": 186,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ret = 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 9,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 137,
+      "id": 187,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "int",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 137,
+      "id": 188,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 137,
+      "id": 189,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (net_client_types[i].init)",
+      "columnNumber": 13,
+      "order": 10,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 139,
+      "id": 190
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "net_client_types[i].init",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 139,
+      "id": 191,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "net_client_types[i]",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 139,
+      "id": 192,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "net_client_types",
+      "code": "net_client_types",
+      "typeFullName": "ANY",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 139,
+      "id": 193,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 139,
+      "id": 194,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "init",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "init",
+      "lineNumber": 139,
+      "id": 195
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n                ret = net_client_types[i].init(opts, name, vlan);\n\n                if (ret < 0) {\n\n                    /* TODO push error reporting into init() methods */\n\n                    error_set(errp, QERR_DEVICE_INIT_FAILED, type);\n\n                    return -1;\n\n                }\n\n            }",
+      "typeFullName": "void",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 139,
+      "id": 196,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ret = net_client_types[i].init(opts, name, vlan)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 141,
+      "id": 197,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "int",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 141,
+      "id": 198,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "init",
+      "signature": "",
+      "code": "net_client_types[i].init(opts, name, vlan)",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 2,
+      "methodFullName": "init",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 141,
+      "id": 199,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "net_client_types[i].init",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 141,
+      "id": 200,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 0
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "net_client_types[i]",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 141,
+      "id": 201,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "net_client_types",
+      "code": "net_client_types",
+      "typeFullName": "ANY",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 141,
+      "id": 202,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "i",
+      "code": "i",
+      "typeFullName": "int",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 141,
+      "id": 203,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "init",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "init",
+      "lineNumber": 141,
+      "id": 204
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "opts",
+      "code": "opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 48,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 141,
+      "id": 205,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "name",
+      "code": "name",
+      "typeFullName": "char*",
+      "columnNumber": 54,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 141,
+      "id": 206,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "vlan",
+      "code": "vlan",
+      "typeFullName": "VLANState*",
+      "columnNumber": 60,
+      "order": 4,
+      "_label": "IDENTIFIER",
+      "lineNumber": 141,
+      "id": 207,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (ret < 0)",
+      "columnNumber": 17,
+      "order": 2,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 143,
+      "id": 208
+    },
+    {
+      "name": "<operator>.lessThan",
+      "signature": "",
+      "code": "ret < 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 1,
+      "methodFullName": "<operator>.lessThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 143,
+      "id": 209,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "int",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 143,
+      "id": 210,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 143,
+      "id": 211,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n                    /* TODO push error reporting into init() methods */\n\n                    error_set(errp, QERR_DEVICE_INIT_FAILED, type);\n\n                    return -1;\n\n                }",
+      "typeFullName": "void",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 143,
+      "id": 212,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_set",
+      "signature": "",
+      "code": "error_set(errp, QERR_DEVICE_INIT_FAILED, type)",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 1,
+      "methodFullName": "error_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 147,
+      "id": 213,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 147,
+      "id": 214,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "QERR_DEVICE_INIT_FAILED",
+      "code": "QERR_DEVICE_INIT_FAILED",
+      "typeFullName": "ANY",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 147,
+      "id": 215,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "char*",
+      "columnNumber": 62,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 147,
+      "id": 216,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 149,
+      "id": 217
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 28,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 149,
+      "id": 218,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 29,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 149,
+      "id": 219,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "return ret;",
+      "columnNumber": 13,
+      "order": 11,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 155,
+      "id": 220
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "int",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 155,
+      "id": 221,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "error_set",
+      "signature": "",
+      "code": "error_set(errp, QERR_INVALID_PARAMETER_VALUE, \"type\",\n\n              \"a network client type\")",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 10,
+      "methodFullName": "error_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 163,
+      "id": 222,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "errp",
+      "code": "errp",
+      "typeFullName": "Error**",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 163,
+      "id": 223,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "QERR_INVALID_PARAMETER_VALUE",
+      "code": "QERR_INVALID_PARAMETER_VALUE",
+      "typeFullName": "ANY",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 163,
+      "id": 224,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"type\"",
+      "typeFullName": "char",
+      "columnNumber": 51,
+      "order": 3,
+      "_label": "LITERAL",
+      "lineNumber": 163,
+      "id": 225,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"a network client type\"",
+      "typeFullName": "char",
+      "columnNumber": 15,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 165,
+      "id": 226,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 5,
+      "order": 11,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 167,
+      "id": 227
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 167,
+      "id": 228,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 167,
+      "id": 229,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "int",
+      "columnNumber": 1,
+      "order": 5,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 230
+    },
+    {
+      "name": "opts",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "QemuOpts *opts",
+      "typeFullName": "QemuOpts*",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 370
+    },
+    {
+      "name": "is_netdev",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int is_netdev",
+      "typeFullName": "int",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 371
+    },
+    {
+      "name": "errp",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Error **errp",
+      "typeFullName": "Error**",
+      "columnNumber": 52,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 1,
+      "id": 372
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 232
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      232
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      230
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      11,
+      31
+    ],
+    [
+      11,
+      91
+    ],
+    [
+      11,
+      95
+    ],
+    [
+      11,
+      104
+    ],
+    [
+      11,
+      222
+    ],
+    [
+      11,
+      227
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      19
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      28
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      26
+    ],
+    [
+      24,
+      27
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      31,
+      33
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      55
+    ],
+    [
+      33,
+      67
+    ],
+    [
+      33,
+      79
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      34,
+      46
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      35,
+      41
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      40
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      41,
+      45
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      42,
+      44
+    ],
+    [
+      46,
+      47
+    ],
+    [
+      46,
+      52
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      49
+    ],
+    [
+      47,
+      50
+    ],
+    [
+      47,
+      51
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      59
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      58
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      59,
+      64
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      60,
+      62
+    ],
+    [
+      60,
+      63
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      67,
+      71
+    ],
+    [
+      68,
+      69
+    ],
+    [
+      68,
+      70
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      71,
+      76
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      74
+    ],
+    [
+      72,
+      75
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      79,
+      83
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      81,
+      82
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      83,
+      88
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      84,
+      86
+    ],
+    [
+      84,
+      87
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      91,
+      93
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      95,
+      98
+    ],
+    [
+      96,
+      97
+    ],
+    [
+      98,
+      99
+    ],
+    [
+      99,
+      100
+    ],
+    [
+      99,
+      101
+    ],
+    [
+      101,
+      102
+    ],
+    [
+      101,
+      103
+    ],
+    [
+      104,
+      105
+    ],
+    [
+      104,
+      109
+    ],
+    [
+      104,
+      112
+    ],
+    [
+      104,
+      114
+    ],
+    [
+      105,
+      106
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      106,
+      108
+    ],
+    [
+      109,
+      110
+    ],
+    [
+      109,
+      111
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      114,
+      115
+    ],
+    [
+      115,
+      116
+    ],
+    [
+      115,
+      132
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      116,
+      124
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      117,
+      123
+    ],
+    [
+      118,
+      119
+    ],
+    [
+      118,
+      122
+    ],
+    [
+      119,
+      120
+    ],
+    [
+      119,
+      121
+    ],
+    [
+      124,
+      125
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      125,
+      131
+    ],
+    [
+      126,
+      127
+    ],
+    [
+      126,
+      130
+    ],
+    [
+      127,
+      128
+    ],
+    [
+      127,
+      129
+    ],
+    [
+      132,
+      133
+    ],
+    [
+      132,
+      134
+    ],
+    [
+      132,
+      137
+    ],
+    [
+      132,
+      138
+    ],
+    [
+      132,
+      141
+    ],
+    [
+      132,
+      142
+    ],
+    [
+      132,
+      154
+    ],
+    [
+      132,
+      165
+    ],
+    [
+      132,
+      187
+    ],
+    [
+      132,
+      190
+    ],
+    [
+      132,
+      220
+    ],
+    [
+      134,
+      135
+    ],
+    [
+      134,
+      136
+    ],
+    [
+      138,
+      139
+    ],
+    [
+      138,
+      140
+    ],
+    [
+      142,
+      143
+    ],
+    [
+      142,
+      144
+    ],
+    [
+      142,
+      152
+    ],
+    [
+      144,
+      145
+    ],
+    [
+      145,
+      146
+    ],
+    [
+      145,
+      151
+    ],
+    [
+      146,
+      147
+    ],
+    [
+      146,
+      150
+    ],
+    [
+      147,
+      148
+    ],
+    [
+      147,
+      149
+    ],
+    [
+      152,
+      153
+    ],
+    [
+      154,
+      155
+    ],
+    [
+      154,
+      158
+    ],
+    [
+      155,
+      156
+    ],
+    [
+      156,
+      157
+    ],
+    [
+      158,
+      159
+    ],
+    [
+      158,
+      162
+    ],
+    [
+      159,
+      160
+    ],
+    [
+      159,
+      161
+    ],
+    [
+      162,
+      163
+    ],
+    [
+      163,
+      164
+    ],
+    [
+      165,
+      166
+    ],
+    [
+      165,
+      178
+    ],
+    [
+      166,
+      167
+    ],
+    [
+      167,
+      168
+    ],
+    [
+      167,
+      169
+    ],
+    [
+      169,
+      170
+    ],
+    [
+      169,
+      175
+    ],
+    [
+      170,
+      171
+    ],
+    [
+      170,
+      174
+    ],
+    [
+      171,
+      172
+    ],
+    [
+      171,
+      173
+    ],
+    [
+      175,
+      176
+    ],
+    [
+      175,
+      177
+    ],
+    [
+      178,
+      179
+    ],
+    [
+      179,
+      180
+    ],
+    [
+      179,
+      181
+    ],
+    [
+      181,
+      182
+    ],
+    [
+      181,
+      186
+    ],
+    [
+      182,
+      183
+    ],
+    [
+      182,
+      184
+    ],
+    [
+      182,
+      185
+    ],
+    [
+      187,
+      188
+    ],
+    [
+      187,
+      189
+    ],
+    [
+      190,
+      191
+    ],
+    [
+      190,
+      196
+    ],
+    [
+      191,
+      192
+    ],
+    [
+      191,
+      195
+    ],
+    [
+      192,
+      193
+    ],
+    [
+      192,
+      194
+    ],
+    [
+      196,
+      197
+    ],
+    [
+      196,
+      208
+    ],
+    [
+      197,
+      198
+    ],
+    [
+      197,
+      199
+    ],
+    [
+      199,
+      200
+    ],
+    [
+      199,
+      205
+    ],
+    [
+      199,
+      206
+    ],
+    [
+      199,
+      207
+    ],
+    [
+      200,
+      201
+    ],
+    [
+      200,
+      204
+    ],
+    [
+      201,
+      202
+    ],
+    [
+      201,
+      203
+    ],
+    [
+      208,
+      209
+    ],
+    [
+      208,
+      212
+    ],
+    [
+      209,
+      210
+    ],
+    [
+      209,
+      211
+    ],
+    [
+      212,
+      213
+    ],
+    [
+      212,
+      217
+    ],
+    [
+      213,
+      214
+    ],
+    [
+      213,
+      215
+    ],
+    [
+      213,
+      216
+    ],
+    [
+      217,
+      218
+    ],
+    [
+      218,
+      219
+    ],
+    [
+      220,
+      221
+    ],
+    [
+      222,
+      223
+    ],
+    [
+      222,
+      224
+    ],
+    [
+      222,
+      225
+    ],
+    [
+      222,
+      226
+    ],
+    [
+      227,
+      228
+    ],
+    [
+      228,
+      229
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      15,
+      21
+    ],
+    [
+      91,
+      96
+    ],
+    [
+      222,
+      228
+    ],
+    [
+      227,
+      230
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      21,
+      32
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      32,
+      37
+    ],
+    [
+      32,
+      93
+    ],
+    [
+      93,
+      91
+    ],
+    [
+      96,
+      101
+    ],
+    [
+      96,
+      106
+    ],
+    [
+      109,
+      119
+    ],
+    [
+      109,
+      222
+    ],
+    [
+      112,
+      109
+    ],
+    [
+      228,
+      227
+    ],
+    [
+      24,
+      29
+    ],
+    [
+      28,
+      230
+    ],
+    [
+      99,
+      106
+    ],
+    [
+      106,
+      109
+    ],
+    [
+      29,
+      28
+    ],
+    [
+      35,
+      47
+    ],
+    [
+      35,
+      56
+    ],
+    [
+      56,
+      60
+    ],
+    [
+      56,
+      68
+    ],
+    [
+      68,
+      72
+    ],
+    [
+      68,
+      81
+    ],
+    [
+      80,
+      84
+    ],
+    [
+      80,
+      93
+    ],
+    [
+      101,
+      99
+    ],
+    [
+      116,
+      134
+    ],
+    [
+      116,
+      112
+    ],
+    [
+      36,
+      35
+    ],
+    [
+      36,
+      42
+    ],
+    [
+      41,
+      35
+    ],
+    [
+      47,
+      53
+    ],
+    [
+      52,
+      230
+    ],
+    [
+      60,
+      65
+    ],
+    [
+      64,
+      230
+    ],
+    [
+      72,
+      77
+    ],
+    [
+      76,
+      230
+    ],
+    [
+      81,
+      80
+    ],
+    [
+      84,
+      89
+    ],
+    [
+      88,
+      230
+    ],
+    [
+      117,
+      116
+    ],
+    [
+      117,
+      127
+    ],
+    [
+      124,
+      116
+    ],
+    [
+      134,
+      138
+    ],
+    [
+      138,
+      147
+    ],
+    [
+      142,
+      156
+    ],
+    [
+      187,
+      192
+    ],
+    [
+      220,
+      230
+    ],
+    [
+      37,
+      36
+    ],
+    [
+      42,
+      41
+    ],
+    [
+      53,
+      52
+    ],
+    [
+      65,
+      64
+    ],
+    [
+      77,
+      76
+    ],
+    [
+      89,
+      88
+    ],
+    [
+      118,
+      117
+    ],
+    [
+      125,
+      124
+    ],
+    [
+      144,
+      152
+    ],
+    [
+      152,
+      142
+    ],
+    [
+      155,
+      159
+    ],
+    [
+      155,
+      167
+    ],
+    [
+      155,
+      171
+    ],
+    [
+      166,
+      182
+    ],
+    [
+      166,
+      187
+    ],
+    [
+      191,
+      201
+    ],
+    [
+      191,
+      220
+    ],
+    [
+      119,
+      122
+    ],
+    [
+      122,
+      118
+    ],
+    [
+      126,
+      125
+    ],
+    [
+      145,
+      144
+    ],
+    [
+      156,
+      155
+    ],
+    [
+      159,
+      163
+    ],
+    [
+      162,
+      230
+    ],
+    [
+      167,
+      166
+    ],
+    [
+      179,
+      187
+    ],
+    [
+      192,
+      195
+    ],
+    [
+      195,
+      191
+    ],
+    [
+      197,
+      209
+    ],
+    [
+      127,
+      130
+    ],
+    [
+      130,
+      126
+    ],
+    [
+      146,
+      145
+    ],
+    [
+      163,
+      162
+    ],
+    [
+      169,
+      167
+    ],
+    [
+      181,
+      179
+    ],
+    [
+      199,
+      197
+    ],
+    [
+      209,
+      213
+    ],
+    [
+      209,
+      220
+    ],
+    [
+      147,
+      150
+    ],
+    [
+      150,
+      146
+    ],
+    [
+      170,
+      169
+    ],
+    [
+      170,
+      175
+    ],
+    [
+      175,
+      169
+    ],
+    [
+      182,
+      181
+    ],
+    [
+      200,
+      199
+    ],
+    [
+      213,
+      218
+    ],
+    [
+      217,
+      230
+    ],
+    [
+      171,
+      170
+    ],
+    [
+      201,
+      204
+    ],
+    [
+      204,
+      200
+    ],
+    [
+      218,
+      217
+    ],
+    [
+      7,
+      17
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      21,
+      24
+    ],
+    [
+      21,
+      32
+    ],
+    [
+      21,
+      28
+    ],
+    [
+      21,
+      29
+    ],
+    [
+      32,
+      96
+    ],
+    [
+      32,
+      37
+    ],
+    [
+      32,
+      91
+    ],
+    [
+      32,
+      35
+    ],
+    [
+      32,
+      93
+    ],
+    [
+      32,
+      36
+    ],
+    [
+      32,
+      106
+    ],
+    [
+      32,
+      109
+    ],
+    [
+      96,
+      101
+    ],
+    [
+      96,
+      99
+    ],
+    [
+      109,
+      119
+    ],
+    [
+      109,
+      228
+    ],
+    [
+      109,
+      118
+    ],
+    [
+      109,
+      116
+    ],
+    [
+      109,
+      122
+    ],
+    [
+      109,
+      117
+    ],
+    [
+      109,
+      227
+    ],
+    [
+      109,
+      222
+    ],
+    [
+      35,
+      52
+    ],
+    [
+      35,
+      56
+    ],
+    [
+      35,
+      47
+    ],
+    [
+      35,
+      53
+    ],
+    [
+      56,
+      68
+    ],
+    [
+      56,
+      60
+    ],
+    [
+      56,
+      64
+    ],
+    [
+      56,
+      65
+    ],
+    [
+      68,
+      77
+    ],
+    [
+      68,
+      81
+    ],
+    [
+      68,
+      76
+    ],
+    [
+      68,
+      80
+    ],
+    [
+      68,
+      72
+    ],
+    [
+      80,
+      96
+    ],
+    [
+      80,
+      84
+    ],
+    [
+      80,
+      91
+    ],
+    [
+      80,
+      93
+    ],
+    [
+      80,
+      88
+    ],
+    [
+      80,
+      89
+    ],
+    [
+      80,
+      106
+    ],
+    [
+      80,
+      109
+    ],
+    [
+      116,
+      145
+    ],
+    [
+      116,
+      146
+    ],
+    [
+      116,
+      150
+    ],
+    [
+      116,
+      144
+    ],
+    [
+      116,
+      112
+    ],
+    [
+      116,
+      134
+    ],
+    [
+      116,
+      138
+    ],
+    [
+      116,
+      152
+    ],
+    [
+      116,
+      155
+    ],
+    [
+      116,
+      142
+    ],
+    [
+      116,
+      147
+    ],
+    [
+      116,
+      156
+    ],
+    [
+      116,
+      109
+    ],
+    [
+      36,
+      42
+    ],
+    [
+      36,
+      41
+    ],
+    [
+      117,
+      130
+    ],
+    [
+      117,
+      127
+    ],
+    [
+      117,
+      126
+    ],
+    [
+      117,
+      124
+    ],
+    [
+      117,
+      125
+    ],
+    [
+      155,
+      167
+    ],
+    [
+      155,
+      192
+    ],
+    [
+      155,
+      163
+    ],
+    [
+      155,
+      162
+    ],
+    [
+      155,
+      191
+    ],
+    [
+      155,
+      195
+    ],
+    [
+      155,
+      187
+    ],
+    [
+      155,
+      166
+    ],
+    [
+      155,
+      159
+    ],
+    [
+      155,
+      169
+    ],
+    [
+      155,
+      170
+    ],
+    [
+      155,
+      171
+    ],
+    [
+      166,
+      179
+    ],
+    [
+      166,
+      181
+    ],
+    [
+      166,
+      182
+    ],
+    [
+      191,
+      209
+    ],
+    [
+      191,
+      197
+    ],
+    [
+      191,
+      204
+    ],
+    [
+      191,
+      201
+    ],
+    [
+      191,
+      200
+    ],
+    [
+      191,
+      220
+    ],
+    [
+      191,
+      199
+    ],
+    [
+      209,
+      213
+    ],
+    [
+      209,
+      217
+    ],
+    [
+      209,
+      220
+    ],
+    [
+      209,
+      218
+    ],
+    [
+      170,
+      175
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      227,
+      230
+    ],
+    [
+      220,
+      230
+    ],
+    [
+      88,
+      230
+    ],
+    [
+      28,
+      230
+    ],
+    [
+      76,
+      230
+    ],
+    [
+      217,
+      230
+    ],
+    [
+      52,
+      230
+    ],
+    [
+      64,
+      230
+    ],
+    [
+      162,
+      230
+    ],
+    [
+      9,
+      230
+    ],
+    [
+      17,
+      230
+    ],
+    [
+      15,
+      230
+    ],
+    [
+      15,
+      230
+    ],
+    [
+      21,
+      230
+    ],
+    [
+      21,
+      230
+    ],
+    [
+      24,
+      230
+    ],
+    [
+      24,
+      230
+    ],
+    [
+      24,
+      230
+    ],
+    [
+      29,
+      230
+    ],
+    [
+      213,
+      230
+    ],
+    [
+      109,
+      230
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      93,
+      91
+    ],
+    [
+      228,
+      227
+    ],
+    [
+      7,
+      32
+    ],
+    [
+      10,
+      222
+    ],
+    [
+      7,
+      222
+    ],
+    [
+      8,
+      17
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      15,
+      21
+    ],
+    [
+      7,
+      21
+    ],
+    [
+      29,
+      28
+    ],
+    [
+      17,
+      93
+    ],
+    [
+      81,
+      93
+    ],
+    [
+      7,
+      93
+    ],
+    [
+      91,
+      96
+    ],
+    [
+      7,
+      96
+    ],
+    [
+      101,
+      99
+    ],
+    [
+      101,
+      99
+    ],
+    [
+      7,
+      106
+    ],
+    [
+      106,
+      109
+    ],
+    [
+      112,
+      109
+    ],
+    [
+      7,
+      109
+    ],
+    [
+      109,
+      112
+    ],
+    [
+      7,
+      112
+    ],
+    [
+      7,
+      228
+    ],
+    [
+      10,
+      24
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      7,
+      29
+    ],
+    [
+      36,
+      35
+    ],
+    [
+      36,
+      35
+    ],
+    [
+      41,
+      35
+    ],
+    [
+      41,
+      35
+    ],
+    [
+      53,
+      52
+    ],
+    [
+      17,
+      56
+    ],
+    [
+      7,
+      56
+    ],
+    [
+      65,
+      64
+    ],
+    [
+      56,
+      68
+    ],
+    [
+      7,
+      68
+    ],
+    [
+      77,
+      76
+    ],
+    [
+      81,
+      80
+    ],
+    [
+      89,
+      88
+    ],
+    [
+      93,
+      101
+    ],
+    [
+      7,
+      101
+    ],
+    [
+      117,
+      116
+    ],
+    [
+      117,
+      116
+    ],
+    [
+      124,
+      116
+    ],
+    [
+      117,
+      134
+    ],
+    [
+      7,
+      134
+    ],
+    [
+      7,
+      138
+    ],
+    [
+      117,
+      138
+    ],
+    [
+      7,
+      187
+    ],
+    [
+      221,
+      220
+    ],
+    [
+      37,
+      36
+    ],
+    [
+      37,
+      36
+    ],
+    [
+      7,
+      36
+    ],
+    [
+      42,
+      41
+    ],
+    [
+      42,
+      41
+    ],
+    [
+      7,
+      41
+    ],
+    [
+      10,
+      47
+    ],
+    [
+      7,
+      47
+    ],
+    [
+      10,
+      60
+    ],
+    [
+      7,
+      60
+    ],
+    [
+      10,
+      72
+    ],
+    [
+      7,
+      72
+    ],
+    [
+      68,
+      81
+    ],
+    [
+      7,
+      81
+    ],
+    [
+      10,
+      84
+    ],
+    [
+      7,
+      84
+    ],
+    [
+      7,
+      117
+    ],
+    [
+      125,
+      124
+    ],
+    [
+      125,
+      124
+    ],
+    [
+      93,
+      142
+    ],
+    [
+      101,
+      142
+    ],
+    [
+      7,
+      142
+    ],
+    [
+      134,
+      142
+    ],
+    [
+      209,
+      221
+    ],
+    [
+      187,
+      221
+    ],
+    [
+      7,
+      221
+    ],
+    [
+      21,
+      37
+    ],
+    [
+      7,
+      37
+    ],
+    [
+      37,
+      42
+    ],
+    [
+      7,
+      42
+    ],
+    [
+      7,
+      53
+    ],
+    [
+      7,
+      65
+    ],
+    [
+      7,
+      77
+    ],
+    [
+      7,
+      89
+    ],
+    [
+      117,
+      125
+    ],
+    [
+      21,
+      125
+    ],
+    [
+      37,
+      125
+    ],
+    [
+      42,
+      125
+    ],
+    [
+      7,
+      125
+    ],
+    [
+      142,
+      155
+    ],
+    [
+      134,
+      155
+    ],
+    [
+      7,
+      155
+    ],
+    [
+      163,
+      162
+    ],
+    [
+      167,
+      166
+    ],
+    [
+      167,
+      166
+    ],
+    [
+      181,
+      179
+    ],
+    [
+      181,
+      179
+    ],
+    [
+      199,
+      197
+    ],
+    [
+      199,
+      197
+    ],
+    [
+      199,
+      197
+    ],
+    [
+      199,
+      197
+    ],
+    [
+      10,
+      159
+    ],
+    [
+      7,
+      159
+    ],
+    [
+      134,
+      159
+    ],
+    [
+      155,
+      159
+    ],
+    [
+      142,
+      159
+    ],
+    [
+      9,
+      167
+    ],
+    [
+      7,
+      167
+    ],
+    [
+      169,
+      167
+    ],
+    [
+      169,
+      167
+    ],
+    [
+      7,
+      163
+    ],
+    [
+      170,
+      169
+    ],
+    [
+      170,
+      169
+    ],
+    [
+      175,
+      169
+    ],
+    [
+      175,
+      169
+    ],
+    [
+      182,
+      181
+    ],
+    [
+      182,
+      181
+    ],
+    [
+      182,
+      181
+    ],
+    [
+      7,
+      181
+    ],
+    [
+      142,
+      199
+    ],
+    [
+      175,
+      199
+    ],
+    [
+      182,
+      199
+    ],
+    [
+      7,
+      199
+    ],
+    [
+      96,
+      199
+    ],
+    [
+      99,
+      199
+    ],
+    [
+      138,
+      199
+    ],
+    [
+      179,
+      199
+    ],
+    [
+      197,
+      209
+    ],
+    [
+      7,
+      209
+    ],
+    [
+      218,
+      217
+    ],
+    [
+      171,
+      170
+    ],
+    [
+      171,
+      170
+    ],
+    [
+      7,
+      170
+    ],
+    [
+      142,
+      175
+    ],
+    [
+      7,
+      175
+    ],
+    [
+      142,
+      182
+    ],
+    [
+      175,
+      182
+    ],
+    [
+      7,
+      182
+    ],
+    [
+      10,
+      213
+    ],
+    [
+      7,
+      213
+    ],
+    [
+      21,
+      213
+    ],
+    [
+      37,
+      213
+    ],
+    [
+      42,
+      213
+    ],
+    [
+      125,
+      213
+    ],
+    [
+      171,
+      213
+    ],
+    [
+      21,
+      171
+    ],
+    [
+      37,
+      171
+    ],
+    [
+      42,
+      171
+    ],
+    [
+      125,
+      171
+    ],
+    [
+      7,
+      171
+    ],
+    [
+      7,
+      218
+    ]
+  ]
+
+}

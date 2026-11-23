@@ -1,0 +1,1583 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 275,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "cpu_ppc_register",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "cpu_ppc_register",
+      "signature": "int cpu_ppc_register (CPUPPCState*,ppc_def_t*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 275,
+      "_label": "METHOD",
+      "code": "int cpu_ppc_register (CPUPPCState *env, ppc_def_t *def)\n\n{\n\n    env->msr_mask = def->msr_mask;\n\n    env->mmu_model = def->mmu_model;\n\n    env->excp_model = def->excp_model;\n\n    env->bus_model = def->bus_model;\n\n    env->bfd_mach = def->bfd_mach;\n\n    if (create_ppc_opcodes(env, def) < 0)\n\n        return -1;\n\n    init_ppc_proc(env, def);\n\n#if defined(PPC_DUMP_CPU)\n\n    {\n\n        const unsigned char *mmu_model, *excp_model, *bus_model;\n\n        switch (env->mmu_model) {\n\n        case POWERPC_MMU_32B:\n\n            mmu_model = \"PowerPC 32\";\n\n            break;\n\n        case POWERPC_MMU_601:\n\n            mmu_model = \"PowerPC 601\";\n\n            break;\n\n        case POWERPC_MMU_SOFT_6xx:\n\n            mmu_model = \"PowerPC 6xx/7xx with software driven TLBs\";\n\n            break;\n\n        case POWERPC_MMU_SOFT_74xx:\n\n            mmu_model = \"PowerPC 74xx with software driven TLBs\";\n\n            break;\n\n        case POWERPC_MMU_SOFT_4xx:\n\n            mmu_model = \"PowerPC 4xx with software dri...",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "CPUPPCState *env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "ppc_def_t *def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 41,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    env->msr_mask = def->msr_mask;\n\n    env->mmu_model = def->mmu_model;\n\n    env->excp_model = def->excp_model;\n\n    env->bus_model = def->bus_model;\n\n    env->bfd_mach = def->bfd_mach;\n\n    if (create_ppc_opcodes(env, def) < 0)\n\n        return -1;\n\n    init_ppc_proc(env, def);\n\n#if defined(PPC_DUMP_CPU)\n\n    {\n\n        const unsigned char *mmu_model, *excp_model, *bus_model;\n\n        switch (env->mmu_model) {\n\n        case POWERPC_MMU_32B:\n\n            mmu_model = \"PowerPC 32\";\n\n            break;\n\n        case POWERPC_MMU_601:\n\n            mmu_model = \"PowerPC 601\";\n\n            break;\n\n        case POWERPC_MMU_SOFT_6xx:\n\n            mmu_model = \"PowerPC 6xx/7xx with software driven TLBs\";\n\n            break;\n\n        case POWERPC_MMU_SOFT_74xx:\n\n            mmu_model = \"PowerPC 74xx with software driven TLBs\";\n\n            break;\n\n        case POWERPC_MMU_SOFT_4xx:\n\n            mmu_model = \"PowerPC 4xx with software driven TLBs\";\n\n            break;\n\n        case POWERPC_MMU_...",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 10,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "env->msr_mask = def->msr_mask",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 11,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "env->msr_mask",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "code": "env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "msr_mask",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "msr_mask",
+      "lineNumber": 5,
+      "id": 14
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "def->msr_mask",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "code": "def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "msr_mask",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "msr_mask",
+      "lineNumber": 5,
+      "id": 17
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "env->mmu_model = def->mmu_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "env->mmu_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "code": "env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "mmu_model",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "mmu_model",
+      "lineNumber": 7,
+      "id": 21
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "def->mmu_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "code": "def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "mmu_model",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "mmu_model",
+      "lineNumber": 7,
+      "id": 24
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "env->excp_model = def->excp_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "env->excp_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "code": "env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "excp_model",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "excp_model",
+      "lineNumber": 9,
+      "id": 28
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "def->excp_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "code": "def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "excp_model",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "excp_model",
+      "lineNumber": 9,
+      "id": 31
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "env->bus_model = def->bus_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "env->bus_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "code": "env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "bus_model",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bus_model",
+      "lineNumber": 11,
+      "id": 35
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "def->bus_model",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "code": "def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "bus_model",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bus_model",
+      "lineNumber": 11,
+      "id": 38
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "env->bfd_mach = def->bfd_mach",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 5,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "env->bfd_mach",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "code": "env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "bfd_mach",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bfd_mach",
+      "lineNumber": 13,
+      "id": 42
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "def->bfd_mach",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "code": "def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "bfd_mach",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bfd_mach",
+      "lineNumber": 13,
+      "id": 45
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (create_ppc_opcodes(env, def) < 0)",
+      "columnNumber": 5,
+      "order": 6,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 15,
+      "id": 46
+    },
+    {
+      "name": "<operator>.lessThan",
+      "signature": "",
+      "code": "create_ppc_opcodes(env, def) < 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.lessThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "create_ppc_opcodes",
+      "signature": "",
+      "code": "create_ppc_opcodes(env, def)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "create_ppc_opcodes",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "code": "env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 28,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "code": "def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 15,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 17,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return -1;",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": 1,
+      "lineNumber": 17,
+      "id": 53
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 17,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "init_ppc_proc",
+      "signature": "",
+      "code": "init_ppc_proc(env, def)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "init_ppc_proc",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "env",
+      "code": "env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "def",
+      "code": "def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "return 0;",
+      "columnNumber": 5,
+      "order": 8,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 273,
+      "id": 59
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 273,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "int",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 61
+    },
+    {
+      "name": "env",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "CPUPPCState *env",
+      "typeFullName": "CPUPPCState*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 112
+    },
+    {
+      "name": "def",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "ppc_def_t *def",
+      "typeFullName": "ppc_def_t*",
+      "columnNumber": 41,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 113
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 63
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      63
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      61
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      18
+    ],
+    [
+      10,
+      25
+    ],
+    [
+      10,
+      32
+    ],
+    [
+      10,
+      39
+    ],
+    [
+      10,
+      46
+    ],
+    [
+      10,
+      56
+    ],
+    [
+      10,
+      59
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      21
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      24
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      25,
+      29
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      31
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      32,
+      36
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      35
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      38
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      39,
+      43
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      40,
+      42
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      45
+    ],
+    [
+      46,
+      47
+    ],
+    [
+      46,
+      52
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      51
+    ],
+    [
+      48,
+      49
+    ],
+    [
+      48,
+      50
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      58
+    ],
+    [
+      59,
+      60
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      11,
+      21
+    ],
+    [
+      18,
+      28
+    ],
+    [
+      25,
+      35
+    ],
+    [
+      32,
+      42
+    ],
+    [
+      39,
+      48
+    ],
+    [
+      56,
+      59
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      12,
+      17
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      19,
+      24
+    ],
+    [
+      22,
+      18
+    ],
+    [
+      26,
+      31
+    ],
+    [
+      29,
+      25
+    ],
+    [
+      33,
+      38
+    ],
+    [
+      36,
+      32
+    ],
+    [
+      40,
+      45
+    ],
+    [
+      43,
+      39
+    ],
+    [
+      47,
+      54
+    ],
+    [
+      47,
+      56
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      21,
+      19
+    ],
+    [
+      24,
+      22
+    ],
+    [
+      28,
+      26
+    ],
+    [
+      31,
+      29
+    ],
+    [
+      35,
+      33
+    ],
+    [
+      38,
+      36
+    ],
+    [
+      42,
+      40
+    ],
+    [
+      45,
+      43
+    ],
+    [
+      48,
+      47
+    ],
+    [
+      53,
+      61
+    ],
+    [
+      54,
+      53
+    ],
+    [
+      7,
+      14
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      47,
+      56
+    ],
+    [
+      47,
+      59
+    ],
+    [
+      47,
+      54
+    ],
+    [
+      47,
+      53
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      53,
+      61
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      11,
+      61
+    ],
+    [
+      11,
+      61
+    ],
+    [
+      11,
+      61
+    ],
+    [
+      18,
+      61
+    ],
+    [
+      18,
+      61
+    ],
+    [
+      18,
+      61
+    ],
+    [
+      25,
+      61
+    ],
+    [
+      25,
+      61
+    ],
+    [
+      25,
+      61
+    ],
+    [
+      32,
+      61
+    ],
+    [
+      32,
+      61
+    ],
+    [
+      32,
+      61
+    ],
+    [
+      39,
+      61
+    ],
+    [
+      39,
+      61
+    ],
+    [
+      39,
+      61
+    ],
+    [
+      48,
+      61
+    ],
+    [
+      48,
+      61
+    ],
+    [
+      47,
+      61
+    ],
+    [
+      47,
+      61
+    ],
+    [
+      54,
+      61
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      9,
+      18
+    ],
+    [
+      9,
+      25
+    ],
+    [
+      9,
+      32
+    ],
+    [
+      9,
+      39
+    ],
+    [
+      60,
+      59
+    ],
+    [
+      7,
+      59
+    ],
+    [
+      11,
+      56
+    ],
+    [
+      18,
+      56
+    ],
+    [
+      25,
+      56
+    ],
+    [
+      32,
+      56
+    ],
+    [
+      39,
+      56
+    ],
+    [
+      48,
+      56
+    ],
+    [
+      7,
+      56
+    ],
+    [
+      48,
+      56
+    ],
+    [
+      9,
+      56
+    ],
+    [
+      7,
+      60
+    ],
+    [
+      48,
+      47
+    ],
+    [
+      48,
+      47
+    ],
+    [
+      7,
+      47
+    ],
+    [
+      54,
+      53
+    ],
+    [
+      8,
+      48
+    ],
+    [
+      11,
+      48
+    ],
+    [
+      18,
+      48
+    ],
+    [
+      25,
+      48
+    ],
+    [
+      32,
+      48
+    ],
+    [
+      39,
+      48
+    ],
+    [
+      7,
+      48
+    ],
+    [
+      9,
+      48
+    ],
+    [
+      7,
+      54
+    ]
+  ]
+
+}

@@ -1,0 +1,3560 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 63,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "fp_port_alloc",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "fp_port_alloc",
+      "signature": "FpPort fp_port_alloc (Rocker*,char*,MACAddr*,unsigned int,NICPeers*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 63,
+      "_label": "METHOD",
+      "code": "FpPort *fp_port_alloc(Rocker *r, char *sw_name,\n\n                      MACAddr *start_mac, unsigned int index,\n\n                      NICPeers *peers)\n\n{\n\n    FpPort *port = g_malloc0(sizeof(FpPort));\n\n\n\n    if (!port) {\n\n        return NULL;\n\n    }\n\n\n\n    port->r = r;\n\n    port->index = index;\n\n    port->pport = index + 1;\n\n\n\n    /* front-panel switch port names are 1-based */\n\n\n\n    port->name = g_strdup_printf(\"%sp%d\", sw_name, port->pport);\n\n\n\n    memcpy(port->conf.macaddr.a, start_mac, sizeof(port->conf.macaddr.a));\n\n    port->conf.macaddr.a[5] += index;\n\n    port->conf.bootindex = -1;\n\n    port->conf.peers = *peers;\n\n\n\n    port->nic = qemu_new_nic(&fp_port_info, &port->conf,\n\n                             sw_name, NULL, port);\n\n    qemu_format_nic_info_str(qemu_get_queue(port->nic),\n\n                             port->conf.macaddr.a);\n\n\n\n    fp_port_reset(port);\n\n\n\n    return port;\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Rocker *r",
+      "typeFullName": "Rocker*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sw_name",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "char *sw_name",
+      "typeFullName": "char*",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "start_mac",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "MACAddr *start_mac",
+      "typeFullName": "MACAddr*",
+      "columnNumber": 23,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 3,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "unsigned int index",
+      "typeFullName": "unsigned int",
+      "columnNumber": 43,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 4,
+      "lineNumber": 3,
+      "id": 11
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "peers",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "NICPeers *peers",
+      "typeFullName": "NICPeers*",
+      "columnNumber": 23,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 5,
+      "lineNumber": 5,
+      "id": 12
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    FpPort *port = g_malloc0(sizeof(FpPort));\n\n\n\n    if (!port) {\n\n        return NULL;\n\n    }\n\n\n\n    port->r = r;\n\n    port->index = index;\n\n    port->pport = index + 1;\n\n\n\n    /* front-panel switch port names are 1-based */\n\n\n\n    port->name = g_strdup_printf(\"%sp%d\", sw_name, port->pport);\n\n\n\n    memcpy(port->conf.macaddr.a, start_mac, sizeof(port->conf.macaddr.a));\n\n    port->conf.macaddr.a[5] += index;\n\n    port->conf.bootindex = -1;\n\n    port->conf.peers = *peers;\n\n\n\n    port->nic = qemu_new_nic(&fp_port_info, &port->conf,\n\n                             sw_name, NULL, port);\n\n    qemu_format_nic_info_str(qemu_get_queue(port->nic),\n\n                             port->conf.macaddr.a);\n\n\n\n    fp_port_reset(port);\n\n\n\n    return port;\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 6,
+      "_label": "BLOCK",
+      "lineNumber": 7,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "FpPort* port",
+      "lineNumber": 9,
+      "id": 14
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*port = g_malloc0(sizeof(FpPort))",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "g_malloc0",
+      "signature": "",
+      "code": "g_malloc0(sizeof(FpPort))",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 2,
+      "methodFullName": "g_malloc0",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.sizeOf",
+      "signature": "",
+      "code": "sizeof(FpPort)",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.sizeOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "FpPort",
+      "code": "FpPort",
+      "typeFullName": "FpPort",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!port)",
+      "columnNumber": 5,
+      "order": 3,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 13,
+      "id": 20
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!port",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        return NULL;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 13,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return NULL;",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 15,
+      "id": 24
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "port->r = r",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->r",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "r",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "r",
+      "lineNumber": 21,
+      "id": 29
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "r",
+      "code": "r",
+      "typeFullName": "Rocker*",
+      "columnNumber": 15,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "port->index = index",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 5,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->index",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "index",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "index",
+      "lineNumber": 23,
+      "id": 34
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "unsigned int",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "port->pport = index + 1",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 6,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->pport",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "pport",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "pport",
+      "lineNumber": 25,
+      "id": 39
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "index + 1",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "unsigned int",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 25,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "port->name = g_strdup_printf(\"%sp%d\", sw_name, port->pport)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->name",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "name",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "name",
+      "lineNumber": 33,
+      "id": 46
+    },
+    {
+      "name": "g_strdup_printf",
+      "signature": "",
+      "code": "g_strdup_printf(\"%sp%d\", sw_name, port->pport)",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "g_strdup_printf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "\"%sp%d\"",
+      "typeFullName": "char",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 33,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sw_name",
+      "code": "sw_name",
+      "typeFullName": "char*",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->pport",
+      "typeFullName": "<empty>",
+      "columnNumber": 52,
+      "order": 3,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 52,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "pport",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "pport",
+      "lineNumber": 33,
+      "id": 52
+    },
+    {
+      "name": "memcpy",
+      "signature": "",
+      "code": "memcpy(port->conf.macaddr.a, start_mac, sizeof(port->conf.macaddr.a))",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 8,
+      "methodFullName": "memcpy",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr.a",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "conf",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 37,
+      "id": 58
+    },
+    {
+      "code": "macaddr",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "macaddr",
+      "lineNumber": 37,
+      "id": 59
+    },
+    {
+      "code": "a",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "a",
+      "lineNumber": 37,
+      "id": 60
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "start_mac",
+      "code": "start_mac",
+      "typeFullName": "MACAddr*",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.sizeOf",
+      "signature": "",
+      "code": "sizeof(port->conf.macaddr.a)",
+      "typeFullName": "<empty>",
+      "columnNumber": 45,
+      "order": 3,
+      "methodFullName": "<operator>.sizeOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr.a",
+      "typeFullName": "<empty>",
+      "columnNumber": 52,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr",
+      "typeFullName": "<empty>",
+      "columnNumber": 52,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 52,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 52,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "conf",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 37,
+      "id": 67
+    },
+    {
+      "code": "macaddr",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "macaddr",
+      "lineNumber": 37,
+      "id": 68
+    },
+    {
+      "code": "a",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "a",
+      "lineNumber": 37,
+      "id": 69
+    },
+    {
+      "name": "<operator>.assignmentPlus",
+      "signature": "",
+      "code": "port->conf.macaddr.a[5] += index",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 9,
+      "methodFullName": "<operator>.assignmentPlus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "port->conf.macaddr.a[5]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr.a",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "conf",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 39,
+      "id": 76
+    },
+    {
+      "code": "macaddr",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "macaddr",
+      "lineNumber": 39,
+      "id": 77
+    },
+    {
+      "code": "a",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "a",
+      "lineNumber": 39,
+      "id": 78
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "5",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 39,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "index",
+      "code": "index",
+      "typeFullName": "unsigned int",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 80,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "port->conf.bootindex = -1",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 10,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 81,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.bootindex",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 83,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "conf",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 41,
+      "id": 85
+    },
+    {
+      "code": "bootindex",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bootindex",
+      "lineNumber": 41,
+      "id": 86
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 28,
+      "order": 2,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 29,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 41,
+      "id": 88,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "port->conf.peers = *peers",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 11,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.peers",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 90,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 92,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "conf",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 43,
+      "id": 93
+    },
+    {
+      "code": "peers",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "peers",
+      "lineNumber": 43,
+      "id": 94
+    },
+    {
+      "name": "<operator>.indirection",
+      "signature": "",
+      "code": "*peers",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "<operator>.indirection",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 95,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "peers",
+      "code": "peers",
+      "typeFullName": "NICPeers*",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "port->nic = qemu_new_nic(&fp_port_info, &port->conf,\n\n                             sw_name, NULL, port)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 12,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->nic",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 98,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "nic",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "nic",
+      "lineNumber": 47,
+      "id": 100
+    },
+    {
+      "name": "qemu_new_nic",
+      "signature": "",
+      "code": "qemu_new_nic(&fp_port_info, &port->conf,\n\n                             sw_name, NULL, port)",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 2,
+      "methodFullName": "qemu_new_nic",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 101,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&fp_port_info",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 102,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "fp_port_info",
+      "code": "fp_port_info",
+      "typeFullName": "ANY",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 103,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 45,
+      "order": 2,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 104,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 46,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "conf",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 47,
+      "id": 107
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sw_name",
+      "code": "sw_name",
+      "typeFullName": "char*",
+      "columnNumber": 30,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 108,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 39,
+      "order": 4,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 109,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 45,
+      "order": 5,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 5
+    },
+    {
+      "name": "qemu_format_nic_info_str",
+      "signature": "",
+      "code": "qemu_format_nic_info_str(qemu_get_queue(port->nic),\n\n                             port->conf.macaddr.a)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 13,
+      "methodFullName": "qemu_format_nic_info_str",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 111,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "qemu_get_queue",
+      "signature": "",
+      "code": "qemu_get_queue(port->nic)",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "qemu_get_queue",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 112,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->nic",
+      "typeFullName": "<empty>",
+      "columnNumber": 45,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 45,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 51,
+      "id": 114,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "nic",
+      "columnNumber": 45,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "nic",
+      "lineNumber": 51,
+      "id": 115
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr.a",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 2,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 116,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "port->conf.macaddr",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 117,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "port->conf",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 118,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 30,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 119,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "conf",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "conf",
+      "lineNumber": 53,
+      "id": 120
+    },
+    {
+      "code": "macaddr",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "macaddr",
+      "lineNumber": 53,
+      "id": 121
+    },
+    {
+      "code": "a",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "a",
+      "lineNumber": 53,
+      "id": 122
+    },
+    {
+      "name": "fp_port_reset",
+      "signature": "",
+      "code": "fp_port_reset(port)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 14,
+      "methodFullName": "fp_port_reset",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 123,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 57,
+      "id": 124,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "return port;",
+      "columnNumber": 5,
+      "order": 15,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 61,
+      "id": 125
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "port",
+      "code": "port",
+      "typeFullName": "FpPort*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 61,
+      "id": 126,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "FpPort",
+      "columnNumber": 1,
+      "order": 7,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 127
+    },
+    {
+      "name": "r",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "Rocker *r",
+      "typeFullName": "Rocker*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 248
+    },
+    {
+      "name": "sw_name",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "char *sw_name",
+      "typeFullName": "char*",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 249
+    },
+    {
+      "name": "start_mac",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "MACAddr *start_mac",
+      "typeFullName": "MACAddr*",
+      "columnNumber": 23,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 3,
+      "id": 250
+    },
+    {
+      "name": "index",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "unsigned int index",
+      "typeFullName": "unsigned int",
+      "columnNumber": 43,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 4,
+      "lineNumber": 3,
+      "id": 251
+    },
+    {
+      "name": "peers",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "NICPeers *peers",
+      "typeFullName": "NICPeers*",
+      "columnNumber": 23,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 5,
+      "lineNumber": 5,
+      "id": 252
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 129
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      129
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      127
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      13,
+      20
+    ],
+    [
+      13,
+      26
+    ],
+    [
+      13,
+      31
+    ],
+    [
+      13,
+      36
+    ],
+    [
+      13,
+      43
+    ],
+    [
+      13,
+      53
+    ],
+    [
+      13,
+      70
+    ],
+    [
+      13,
+      81
+    ],
+    [
+      13,
+      89
+    ],
+    [
+      13,
+      97
+    ],
+    [
+      13,
+      111
+    ],
+    [
+      13,
+      123
+    ],
+    [
+      13,
+      125
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      30
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      29
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      31,
+      35
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      32,
+      34
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      40
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      40,
+      42
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      47
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      44,
+      46
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      49
+    ],
+    [
+      47,
+      50
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      52
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      53,
+      61
+    ],
+    [
+      53,
+      62
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      54,
+      60
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      59
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      58
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      63,
+      69
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      64,
+      68
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      65,
+      67
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      70,
+      80
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      71,
+      79
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      78
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      73,
+      77
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      74,
+      76
+    ],
+    [
+      81,
+      82
+    ],
+    [
+      81,
+      87
+    ],
+    [
+      82,
+      83
+    ],
+    [
+      82,
+      86
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      83,
+      85
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      89,
+      95
+    ],
+    [
+      90,
+      91
+    ],
+    [
+      90,
+      94
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      91,
+      93
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      97,
+      101
+    ],
+    [
+      98,
+      99
+    ],
+    [
+      98,
+      100
+    ],
+    [
+      101,
+      102
+    ],
+    [
+      101,
+      104
+    ],
+    [
+      101,
+      108
+    ],
+    [
+      101,
+      109
+    ],
+    [
+      101,
+      110
+    ],
+    [
+      102,
+      103
+    ],
+    [
+      104,
+      105
+    ],
+    [
+      105,
+      106
+    ],
+    [
+      105,
+      107
+    ],
+    [
+      111,
+      112
+    ],
+    [
+      111,
+      116
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      113,
+      114
+    ],
+    [
+      113,
+      115
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      116,
+      122
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      117,
+      121
+    ],
+    [
+      118,
+      119
+    ],
+    [
+      118,
+      120
+    ],
+    [
+      123,
+      124
+    ],
+    [
+      125,
+      126
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      15,
+      21
+    ],
+    [
+      26,
+      34
+    ],
+    [
+      31,
+      39
+    ],
+    [
+      36,
+      46
+    ],
+    [
+      43,
+      58
+    ],
+    [
+      53,
+      76
+    ],
+    [
+      70,
+      85
+    ],
+    [
+      81,
+      93
+    ],
+    [
+      89,
+      100
+    ],
+    [
+      97,
+      115
+    ],
+    [
+      111,
+      123
+    ],
+    [
+      123,
+      125
+    ],
+    [
+      125,
+      127
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      21,
+      29
+    ],
+    [
+      27,
+      26
+    ],
+    [
+      32,
+      31
+    ],
+    [
+      37,
+      40
+    ],
+    [
+      40,
+      36
+    ],
+    [
+      44,
+      52
+    ],
+    [
+      47,
+      43
+    ],
+    [
+      54,
+      67
+    ],
+    [
+      62,
+      53
+    ],
+    [
+      71,
+      70
+    ],
+    [
+      82,
+      87
+    ],
+    [
+      87,
+      81
+    ],
+    [
+      90,
+      95
+    ],
+    [
+      95,
+      89
+    ],
+    [
+      98,
+      102
+    ],
+    [
+      101,
+      97
+    ],
+    [
+      112,
+      120
+    ],
+    [
+      116,
+      111
+    ],
+    [
+      18,
+      17
+    ],
+    [
+      24,
+      127
+    ],
+    [
+      29,
+      27
+    ],
+    [
+      34,
+      32
+    ],
+    [
+      39,
+      37
+    ],
+    [
+      46,
+      44
+    ],
+    [
+      50,
+      47
+    ],
+    [
+      55,
+      60
+    ],
+    [
+      60,
+      54
+    ],
+    [
+      63,
+      62
+    ],
+    [
+      72,
+      71
+    ],
+    [
+      83,
+      86
+    ],
+    [
+      86,
+      82
+    ],
+    [
+      91,
+      94
+    ],
+    [
+      94,
+      90
+    ],
+    [
+      100,
+      98
+    ],
+    [
+      102,
+      107
+    ],
+    [
+      104,
+      101
+    ],
+    [
+      113,
+      112
+    ],
+    [
+      117,
+      122
+    ],
+    [
+      122,
+      116
+    ],
+    [
+      52,
+      50
+    ],
+    [
+      56,
+      59
+    ],
+    [
+      59,
+      55
+    ],
+    [
+      64,
+      69
+    ],
+    [
+      69,
+      63
+    ],
+    [
+      73,
+      78
+    ],
+    [
+      78,
+      72
+    ],
+    [
+      85,
+      83
+    ],
+    [
+      93,
+      91
+    ],
+    [
+      105,
+      104
+    ],
+    [
+      115,
+      113
+    ],
+    [
+      118,
+      121
+    ],
+    [
+      121,
+      117
+    ],
+    [
+      58,
+      56
+    ],
+    [
+      65,
+      68
+    ],
+    [
+      68,
+      64
+    ],
+    [
+      74,
+      77
+    ],
+    [
+      77,
+      73
+    ],
+    [
+      107,
+      105
+    ],
+    [
+      120,
+      118
+    ],
+    [
+      67,
+      65
+    ],
+    [
+      76,
+      74
+    ],
+    [
+      7,
+      18
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      21,
+      107
+    ],
+    [
+      21,
+      34
+    ],
+    [
+      21,
+      94
+    ],
+    [
+      21,
+      115
+    ],
+    [
+      21,
+      68
+    ],
+    [
+      21,
+      60
+    ],
+    [
+      21,
+      73
+    ],
+    [
+      21,
+      26
+    ],
+    [
+      21,
+      77
+    ],
+    [
+      21,
+      64
+    ],
+    [
+      21,
+      98
+    ],
+    [
+      21,
+      120
+    ],
+    [
+      21,
+      113
+    ],
+    [
+      21,
+      52
+    ],
+    [
+      21,
+      37
+    ],
+    [
+      21,
+      81
+    ],
+    [
+      21,
+      102
+    ],
+    [
+      21,
+      85
+    ],
+    [
+      21,
+      56
+    ],
+    [
+      21,
+      69
+    ],
+    [
+      21,
+      67
+    ],
+    [
+      21,
+      104
+    ],
+    [
+      21,
+      74
+    ],
+    [
+      21,
+      121
+    ],
+    [
+      21,
+      95
+    ],
+    [
+      21,
+      27
+    ],
+    [
+      21,
+      40
+    ],
+    [
+      21,
+      76
+    ],
+    [
+      21,
+      50
+    ],
+    [
+      21,
+      59
+    ],
+    [
+      21,
+      87
+    ],
+    [
+      21,
+      97
+    ],
+    [
+      21,
+      91
+    ],
+    [
+      21,
+      112
+    ],
+    [
+      21,
+      44
+    ],
+    [
+      21,
+      93
+    ],
+    [
+      21,
+      101
+    ],
+    [
+      21,
+      90
+    ],
+    [
+      21,
+      54
+    ],
+    [
+      21,
+      43
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      21,
+      58
+    ],
+    [
+      21,
+      36
+    ],
+    [
+      21,
+      118
+    ],
+    [
+      21,
+      100
+    ],
+    [
+      21,
+      70
+    ],
+    [
+      21,
+      111
+    ],
+    [
+      21,
+      86
+    ],
+    [
+      21,
+      47
+    ],
+    [
+      21,
+      32
+    ],
+    [
+      21,
+      89
+    ],
+    [
+      21,
+      116
+    ],
+    [
+      21,
+      122
+    ],
+    [
+      21,
+      46
+    ],
+    [
+      21,
+      72
+    ],
+    [
+      21,
+      123
+    ],
+    [
+      21,
+      29
+    ],
+    [
+      21,
+      65
+    ],
+    [
+      21,
+      82
+    ],
+    [
+      21,
+      83
+    ],
+    [
+      21,
+      71
+    ],
+    [
+      21,
+      105
+    ],
+    [
+      21,
+      53
+    ],
+    [
+      21,
+      117
+    ],
+    [
+      21,
+      63
+    ],
+    [
+      21,
+      55
+    ],
+    [
+      21,
+      125
+    ],
+    [
+      21,
+      78
+    ],
+    [
+      21,
+      62
+    ],
+    [
+      21,
+      39
+    ],
+    [
+      21,
+      31
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      24,
+      127
+    ],
+    [
+      125,
+      127
+    ],
+    [
+      8,
+      127
+    ],
+    [
+      9,
+      127
+    ],
+    [
+      10,
+      127
+    ],
+    [
+      11,
+      127
+    ],
+    [
+      12,
+      127
+    ],
+    [
+      15,
+      127
+    ],
+    [
+      15,
+      127
+    ],
+    [
+      21,
+      127
+    ],
+    [
+      21,
+      127
+    ],
+    [
+      18,
+      127
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      26
+    ],
+    [
+      7,
+      26
+    ],
+    [
+      11,
+      31
+    ],
+    [
+      7,
+      31
+    ],
+    [
+      7,
+      36
+    ],
+    [
+      11,
+      36
+    ],
+    [
+      47,
+      43
+    ],
+    [
+      47,
+      43
+    ],
+    [
+      47,
+      43
+    ],
+    [
+      7,
+      70
+    ],
+    [
+      11,
+      70
+    ],
+    [
+      87,
+      81
+    ],
+    [
+      101,
+      97
+    ],
+    [
+      101,
+      97
+    ],
+    [
+      101,
+      97
+    ],
+    [
+      101,
+      97
+    ],
+    [
+      101,
+      97
+    ],
+    [
+      126,
+      125
+    ],
+    [
+      10,
+      53
+    ],
+    [
+      7,
+      53
+    ],
+    [
+      112,
+      111
+    ],
+    [
+      70,
+      111
+    ],
+    [
+      26,
+      123
+    ],
+    [
+      31,
+      123
+    ],
+    [
+      43,
+      123
+    ],
+    [
+      47,
+      123
+    ],
+    [
+      101,
+      123
+    ],
+    [
+      112,
+      123
+    ],
+    [
+      7,
+      123
+    ],
+    [
+      21,
+      123
+    ],
+    [
+      81,
+      123
+    ],
+    [
+      89,
+      123
+    ],
+    [
+      31,
+      126
+    ],
+    [
+      47,
+      126
+    ],
+    [
+      123,
+      126
+    ],
+    [
+      112,
+      126
+    ],
+    [
+      43,
+      126
+    ],
+    [
+      26,
+      126
+    ],
+    [
+      7,
+      126
+    ],
+    [
+      21,
+      126
+    ],
+    [
+      81,
+      126
+    ],
+    [
+      89,
+      126
+    ],
+    [
+      15,
+      21
+    ],
+    [
+      7,
+      21
+    ],
+    [
+      25,
+      24
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      7,
+      40
+    ],
+    [
+      11,
+      40
+    ],
+    [
+      7,
+      47
+    ],
+    [
+      9,
+      47
+    ],
+    [
+      21,
+      47
+    ],
+    [
+      36,
+      47
+    ],
+    [
+      7,
+      87
+    ],
+    [
+      7,
+      101
+    ],
+    [
+      21,
+      101
+    ],
+    [
+      81,
+      101
+    ],
+    [
+      89,
+      101
+    ],
+    [
+      47,
+      101
+    ],
+    [
+      26,
+      101
+    ],
+    [
+      31,
+      101
+    ],
+    [
+      43,
+      101
+    ],
+    [
+      47,
+      101
+    ],
+    [
+      97,
+      112
+    ],
+    [
+      101,
+      112
+    ],
+    [
+      7,
+      25
+    ]
+  ]
+
+}

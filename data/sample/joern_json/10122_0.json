@@ -1,0 +1,2104 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 25,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "xics_assign_irq",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "xics_assign_irq",
+      "signature": "qemu_irq xics_assign_irq (icp_state*,int,xics_irq_type)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 25,
+      "_label": "METHOD",
+      "code": "qemu_irq xics_assign_irq(struct icp_state *icp, int irq,\n\n                         enum xics_irq_type type)\n\n{\n\n    if ((irq < icp->ics->offset)\n\n        || (irq >= (icp->ics->offset + icp->ics->nr_irqs))) {\n\n        return NULL;\n\n    }\n\n\n\n    assert((type == XICS_MSI) || (type == XICS_LSI));\n\n\n\n    icp->ics->irqs[irq - icp->ics->offset].type = type;\n\n    return icp->ics->qirqs[irq - icp->ics->offset];\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "struct icp_state *icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "irq",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int irq",
+      "typeFullName": "int",
+      "columnNumber": 49,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "enum xics_irq_type type",
+      "typeFullName": "xics_irq_type",
+      "columnNumber": 26,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 3,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    if ((irq < icp->ics->offset)\n\n        || (irq >= (icp->ics->offset + icp->ics->nr_irqs))) {\n\n        return NULL;\n\n    }\n\n\n\n    assert((type == XICS_MSI) || (type == XICS_LSI));\n\n\n\n    icp->ics->irqs[irq - icp->ics->offset].type = type;\n\n    return icp->ics->qirqs[irq - icp->ics->offset];\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "BLOCK",
+      "lineNumber": 5,
+      "id": 11,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if ((irq < icp->ics->offset)\n\n        || (irq >= (icp->ics->offset + icp->ics->nr_irqs)))",
+      "columnNumber": 5,
+      "order": 1,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 7,
+      "id": 12
+    },
+    {
+      "name": "<operator>.logicalOr",
+      "signature": "",
+      "code": "(irq < icp->ics->offset)\n\n        || (irq >= (icp->ics->offset + icp->ics->nr_irqs))",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalOr",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.lessThan",
+      "signature": "",
+      "code": "irq < icp->ics->offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.lessThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "irq",
+      "code": "irq",
+      "typeFullName": "int",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics->offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 7,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "code": "icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 7,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ics",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ics",
+      "lineNumber": 7,
+      "id": 19
+    },
+    {
+      "code": "offset",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "offset",
+      "lineNumber": 7,
+      "id": 20
+    },
+    {
+      "name": "<operator>.greaterEqualsThan",
+      "signature": "",
+      "code": "irq >= (icp->ics->offset + icp->ics->nr_irqs)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.greaterEqualsThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "irq",
+      "code": "irq",
+      "typeFullName": "int",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "icp->ics->offset + icp->ics->nr_irqs",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics->offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics",
+      "typeFullName": "<empty>",
+      "columnNumber": 21,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "code": "icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 21,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ics",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ics",
+      "lineNumber": 9,
+      "id": 27
+    },
+    {
+      "code": "offset",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "offset",
+      "lineNumber": 9,
+      "id": 28
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics->nr_irqs",
+      "typeFullName": "<empty>",
+      "columnNumber": 40,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics",
+      "typeFullName": "<empty>",
+      "columnNumber": 40,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "code": "icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 40,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ics",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ics",
+      "lineNumber": 9,
+      "id": 32
+    },
+    {
+      "code": "nr_irqs",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "nr_irqs",
+      "lineNumber": 9,
+      "id": 33
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        return NULL;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 61,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 9,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return NULL;",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 11,
+      "id": 35
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "assert",
+      "signature": "",
+      "code": "assert((type == XICS_MSI) || (type == XICS_LSI))",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 2,
+      "methodFullName": "assert",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.logicalOr",
+      "signature": "",
+      "code": "(type == XICS_MSI) || (type == XICS_LSI)",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.logicalOr",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "type == XICS_MSI",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "xics_irq_type",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "XICS_MSI",
+      "code": "XICS_MSI",
+      "typeFullName": "ANY",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "type == XICS_LSI",
+      "typeFullName": "<empty>",
+      "columnNumber": 35,
+      "order": 2,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "xics_irq_type",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "XICS_LSI",
+      "code": "XICS_LSI",
+      "typeFullName": "ANY",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "icp->ics->irqs[irq - icp->ics->offset].type = type",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "icp->ics->irqs[irq - icp->ics->offset].type",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "icp->ics->irqs[irq - icp->ics->offset]",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics->irqs",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "code": "icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ics",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ics",
+      "lineNumber": 21,
+      "id": 51
+    },
+    {
+      "code": "irqs",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "irqs",
+      "lineNumber": 21,
+      "id": 52
+    },
+    {
+      "name": "<operator>.subtraction",
+      "signature": "",
+      "code": "irq - icp->ics->offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 20,
+      "order": 2,
+      "methodFullName": "<operator>.subtraction",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "irq",
+      "code": "irq",
+      "typeFullName": "int",
+      "columnNumber": 20,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics->offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 26,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics",
+      "typeFullName": "<empty>",
+      "columnNumber": 26,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "code": "icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ics",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ics",
+      "lineNumber": 21,
+      "id": 58
+    },
+    {
+      "code": "offset",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "offset",
+      "lineNumber": 21,
+      "id": 59
+    },
+    {
+      "code": "type",
+      "columnNumber": 5,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "type",
+      "lineNumber": 21,
+      "id": 60
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "type",
+      "code": "type",
+      "typeFullName": "xics_irq_type",
+      "columnNumber": 51,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "return icp->ics->qirqs[irq - icp->ics->offset];",
+      "columnNumber": 5,
+      "order": 4,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 23,
+      "id": 62
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "icp->ics->qirqs[irq - icp->ics->offset]",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics->qirqs",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "code": "icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ics",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ics",
+      "lineNumber": 23,
+      "id": 67
+    },
+    {
+      "code": "qirqs",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "qirqs",
+      "lineNumber": 23,
+      "id": 68
+    },
+    {
+      "name": "<operator>.subtraction",
+      "signature": "",
+      "code": "irq - icp->ics->offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 28,
+      "order": 2,
+      "methodFullName": "<operator>.subtraction",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "irq",
+      "code": "irq",
+      "typeFullName": "int",
+      "columnNumber": 28,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics->offset",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "icp->ics",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "icp",
+      "code": "icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "ics",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "ics",
+      "lineNumber": 23,
+      "id": 74
+    },
+    {
+      "code": "offset",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "offset",
+      "lineNumber": 23,
+      "id": 75
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "qemu_irq",
+      "columnNumber": 1,
+      "order": 5,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 76
+    },
+    {
+      "name": "icp",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "struct icp_state *icp",
+      "typeFullName": "icp_state*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 154
+    },
+    {
+      "name": "irq",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int irq",
+      "typeFullName": "int",
+      "columnNumber": 49,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 155
+    },
+    {
+      "name": "type",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "enum xics_irq_type type",
+      "typeFullName": "xics_irq_type",
+      "columnNumber": 26,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 3,
+      "id": 156
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 78
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      78
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      76
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      37
+    ],
+    [
+      11,
+      45
+    ],
+    [
+      11,
+      62
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      34
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      20
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      19
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      21,
+      23
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      29
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      28
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      25,
+      27
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      33
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      30,
+      32
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      38,
+      42
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      39,
+      41
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      42,
+      44
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      45,
+      61
+    ],
+    [
+      46,
+      47
+    ],
+    [
+      46,
+      60
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      47,
+      53
+    ],
+    [
+      48,
+      49
+    ],
+    [
+      48,
+      52
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      49,
+      51
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      53,
+      55
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      59
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      58
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      63,
+      69
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      64,
+      68
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      65,
+      67
+    ],
+    [
+      69,
+      70
+    ],
+    [
+      69,
+      71
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      71,
+      75
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      74
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      37,
+      51
+    ],
+    [
+      45,
+      67
+    ],
+    [
+      62,
+      76
+    ],
+    [
+      13,
+      35
+    ],
+    [
+      13,
+      39
+    ],
+    [
+      38,
+      37
+    ],
+    [
+      46,
+      45
+    ],
+    [
+      63,
+      62
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      14,
+      27
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      35,
+      76
+    ],
+    [
+      39,
+      38
+    ],
+    [
+      39,
+      42
+    ],
+    [
+      42,
+      38
+    ],
+    [
+      47,
+      60
+    ],
+    [
+      60,
+      46
+    ],
+    [
+      64,
+      74
+    ],
+    [
+      69,
+      63
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      23,
+      21
+    ],
+    [
+      48,
+      58
+    ],
+    [
+      53,
+      47
+    ],
+    [
+      65,
+      68
+    ],
+    [
+      68,
+      64
+    ],
+    [
+      71,
+      69
+    ],
+    [
+      17,
+      20
+    ],
+    [
+      20,
+      16
+    ],
+    [
+      24,
+      32
+    ],
+    [
+      29,
+      23
+    ],
+    [
+      49,
+      52
+    ],
+    [
+      52,
+      48
+    ],
+    [
+      55,
+      53
+    ],
+    [
+      67,
+      65
+    ],
+    [
+      72,
+      75
+    ],
+    [
+      75,
+      71
+    ],
+    [
+      19,
+      17
+    ],
+    [
+      25,
+      28
+    ],
+    [
+      28,
+      24
+    ],
+    [
+      30,
+      33
+    ],
+    [
+      33,
+      29
+    ],
+    [
+      51,
+      49
+    ],
+    [
+      56,
+      59
+    ],
+    [
+      59,
+      55
+    ],
+    [
+      74,
+      72
+    ],
+    [
+      27,
+      25
+    ],
+    [
+      32,
+      30
+    ],
+    [
+      58,
+      56
+    ],
+    [
+      7,
+      19
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      13,
+      47
+    ],
+    [
+      13,
+      48
+    ],
+    [
+      13,
+      68
+    ],
+    [
+      13,
+      49
+    ],
+    [
+      13,
+      60
+    ],
+    [
+      13,
+      64
+    ],
+    [
+      13,
+      51
+    ],
+    [
+      13,
+      75
+    ],
+    [
+      13,
+      52
+    ],
+    [
+      13,
+      37
+    ],
+    [
+      13,
+      46
+    ],
+    [
+      13,
+      38
+    ],
+    [
+      13,
+      72
+    ],
+    [
+      13,
+      56
+    ],
+    [
+      13,
+      69
+    ],
+    [
+      13,
+      67
+    ],
+    [
+      13,
+      74
+    ],
+    [
+      13,
+      45
+    ],
+    [
+      13,
+      65
+    ],
+    [
+      13,
+      59
+    ],
+    [
+      13,
+      35
+    ],
+    [
+      13,
+      58
+    ],
+    [
+      13,
+      71
+    ],
+    [
+      13,
+      53
+    ],
+    [
+      13,
+      63
+    ],
+    [
+      13,
+      55
+    ],
+    [
+      13,
+      62
+    ],
+    [
+      13,
+      39
+    ],
+    [
+      14,
+      30
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      14,
+      32
+    ],
+    [
+      14,
+      28
+    ],
+    [
+      14,
+      25
+    ],
+    [
+      14,
+      27
+    ],
+    [
+      14,
+      29
+    ],
+    [
+      14,
+      24
+    ],
+    [
+      14,
+      33
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      39,
+      42
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      35,
+      76
+    ],
+    [
+      62,
+      76
+    ],
+    [
+      8,
+      76
+    ],
+    [
+      10,
+      76
+    ],
+    [
+      14,
+      76
+    ],
+    [
+      14,
+      76
+    ],
+    [
+      13,
+      76
+    ],
+    [
+      21,
+      76
+    ],
+    [
+      23,
+      76
+    ],
+    [
+      23,
+      76
+    ],
+    [
+      21,
+      76
+    ],
+    [
+      13,
+      76
+    ],
+    [
+      13,
+      76
+    ],
+    [
+      39,
+      76
+    ],
+    [
+      42,
+      76
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      39,
+      45
+    ],
+    [
+      42,
+      45
+    ],
+    [
+      7,
+      45
+    ],
+    [
+      7,
+      62
+    ],
+    [
+      38,
+      37
+    ],
+    [
+      38,
+      37
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      36,
+      35
+    ],
+    [
+      7,
+      35
+    ],
+    [
+      39,
+      38
+    ],
+    [
+      39,
+      38
+    ],
+    [
+      42,
+      38
+    ],
+    [
+      42,
+      38
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      7,
+      21
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      7,
+      36
+    ],
+    [
+      10,
+      39
+    ],
+    [
+      7,
+      39
+    ],
+    [
+      39,
+      42
+    ],
+    [
+      7,
+      42
+    ],
+    [
+      53,
+      69
+    ],
+    [
+      7,
+      69
+    ],
+    [
+      53,
+      69
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      14,
+      53
+    ],
+    [
+      21,
+      53
+    ],
+    [
+      7,
+      53
+    ],
+    [
+      14,
+      53
+    ]
+  ]
+
+}

@@ -1,0 +1,9004 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 73,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "read_sbr_channel_pair_element",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "read_sbr_channel_pair_element",
+      "signature": "void read_sbr_channel_pair_element (AACContext*,SpectralBandReplication*,GetBitContext*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 73,
+      "_label": "METHOD",
+      "code": "static void read_sbr_channel_pair_element(AACContext *ac,\n\n                                          SpectralBandReplication *sbr,\n\n                                          GetBitContext *gb)\n\n{\n\n    if (get_bits1(gb))    // bs_data_extra\n\n        skip_bits(gb, 8); // bs_reserved\n\n\n\n    if ((sbr->bs_coupling = get_bits1(gb))) {\n\n        read_sbr_grid(ac, sbr, gb, &sbr->data[0]);\n\n        copy_sbr_grid(&sbr->data[1], &sbr->data[0]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[0]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[1]);\n\n        read_sbr_invf(sbr, gb, &sbr->data[0]);\n\n        memcpy(sbr->data[1].bs_invf_mode[1], sbr->data[1].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]));\n\n        memcpy(sbr->data[1].bs_invf_mode[0], sbr->data[0].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]));\n\n        read_sbr_envelope(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_noise(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_envelope(sbr, gb, &sbr->data[1], 1);\n\n        read_sbr_noise(...",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ac",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "AACContext *ac",
+      "typeFullName": "AACContext*",
+      "columnNumber": 43,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "SpectralBandReplication *sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 3,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "GetBitContext *gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 43,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 5,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    if (get_bits1(gb))    // bs_data_extra\n\n        skip_bits(gb, 8); // bs_reserved\n\n\n\n    if ((sbr->bs_coupling = get_bits1(gb))) {\n\n        read_sbr_grid(ac, sbr, gb, &sbr->data[0]);\n\n        copy_sbr_grid(&sbr->data[1], &sbr->data[0]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[0]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[1]);\n\n        read_sbr_invf(sbr, gb, &sbr->data[0]);\n\n        memcpy(sbr->data[1].bs_invf_mode[1], sbr->data[1].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]));\n\n        memcpy(sbr->data[1].bs_invf_mode[0], sbr->data[0].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]));\n\n        read_sbr_envelope(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_noise(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_envelope(sbr, gb, &sbr->data[1], 1);\n\n        read_sbr_noise(sbr, gb, &sbr->data[1], 1);\n\n    } else {\n\n        read_sbr_grid(ac, sbr, gb, &sbr->data[0]);\n\n        read_sbr_grid(ac, sbr, gb, &sbr->data[1]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[0]);\n...",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "BLOCK",
+      "lineNumber": 7,
+      "id": 11,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (get_bits1(gb))",
+      "columnNumber": 5,
+      "order": 1,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 9,
+      "id": 12
+    },
+    {
+      "name": "get_bits1",
+      "signature": "",
+      "code": "get_bits1(gb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "get_bits1",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 11,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "skip_bits",
+      "signature": "",
+      "code": "skip_bits(gb, 8)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "skip_bits",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 11,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "8",
+      "typeFullName": "int",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 11,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if ((sbr->bs_coupling = get_bits1(gb)))",
+      "columnNumber": 5,
+      "order": 2,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 15,
+      "id": 19
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "sbr->bs_coupling = get_bits1(gb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->bs_coupling",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "bs_coupling",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_coupling",
+      "lineNumber": 15,
+      "id": 23
+    },
+    {
+      "name": "get_bits1",
+      "signature": "",
+      "code": "get_bits1(gb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 29,
+      "order": 2,
+      "methodFullName": "get_bits1",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        read_sbr_grid(ac, sbr, gb, &sbr->data[0]);\n\n        copy_sbr_grid(&sbr->data[1], &sbr->data[0]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[0]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[1]);\n\n        read_sbr_invf(sbr, gb, &sbr->data[0]);\n\n        memcpy(sbr->data[1].bs_invf_mode[1], sbr->data[1].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]));\n\n        memcpy(sbr->data[1].bs_invf_mode[0], sbr->data[0].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]));\n\n        read_sbr_envelope(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_noise(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_envelope(sbr, gb, &sbr->data[1], 1);\n\n        read_sbr_noise(sbr, gb, &sbr->data[1], 1);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 45,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 15,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "read_sbr_grid",
+      "signature": "",
+      "code": "read_sbr_grid(ac, sbr, gb, &sbr->data[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "read_sbr_grid",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ac",
+      "code": "ac",
+      "typeFullName": "AACContext*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 32,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 4,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 17,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 17,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 17,
+      "id": 35
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 17,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "copy_sbr_grid",
+      "signature": "",
+      "code": "copy_sbr_grid(&sbr->data[1], &sbr->data[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "copy_sbr_grid",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 19,
+      "id": 42
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 19,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 2,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 19,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 19,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 39,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 19,
+      "id": 48
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 49,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 19,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_dtdf",
+      "signature": "",
+      "code": "read_sbr_dtdf(sbr, gb, &sbr->data[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "read_sbr_dtdf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 21,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 21,
+      "id": 57
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 21,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_dtdf",
+      "signature": "",
+      "code": "read_sbr_dtdf(sbr, gb, &sbr->data[1])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 4,
+      "methodFullName": "read_sbr_dtdf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 23,
+      "id": 66
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 23,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_invf",
+      "signature": "",
+      "code": "read_sbr_invf(sbr, gb, &sbr->data[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 5,
+      "methodFullName": "read_sbr_invf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 25,
+      "id": 75
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 25,
+      "id": 76,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "memcpy",
+      "signature": "",
+      "code": "memcpy(sbr->data[1].bs_invf_mode[1], sbr->data[1].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]))",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 6,
+      "methodFullName": "memcpy",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 80,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 81,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 27,
+      "id": 83
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_invf_mode",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_invf_mode",
+      "lineNumber": 27,
+      "id": 85
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 42,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 86,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 2,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 88,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 90,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 46,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 27,
+      "id": 92
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 56,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 93,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_invf_mode",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_invf_mode",
+      "lineNumber": 27,
+      "id": 94
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 72,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 95,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.sizeOf",
+      "signature": "",
+      "code": "sizeof(sbr->data[1].bs_invf_mode[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 76,
+      "order": 3,
+      "methodFullName": "<operator>.sizeOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 98,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 100,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 83,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 101,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 83,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 27,
+      "id": 102
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 93,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 103,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_invf_mode",
+      "columnNumber": 83,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_invf_mode",
+      "lineNumber": 27,
+      "id": 104
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 109,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "memcpy",
+      "signature": "",
+      "code": "memcpy(sbr->data[1].bs_invf_mode[0], sbr->data[0].bs_invf_mode[0], sizeof(sbr->data[1].bs_invf_mode[0]))",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 7,
+      "methodFullName": "memcpy",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 107,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 108,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 109,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 111,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 29,
+      "id": 112
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 29,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_invf_mode",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_invf_mode",
+      "lineNumber": 29,
+      "id": 114
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 42,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 29,
+      "id": 115,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0].bs_invf_mode[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 2,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 116,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[0].bs_invf_mode",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 117,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 118,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 119,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 46,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 120,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 29,
+      "id": 121
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 56,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 29,
+      "id": 122,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_invf_mode",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_invf_mode",
+      "lineNumber": 29,
+      "id": 123
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 72,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 29,
+      "id": 124,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.sizeOf",
+      "signature": "",
+      "code": "sizeof(sbr->data[1].bs_invf_mode[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 76,
+      "order": 3,
+      "methodFullName": "<operator>.sizeOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 125,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 126,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_invf_mode",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 127,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 128,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 83,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 129,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 83,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 130,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 83,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 29,
+      "id": 131
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 93,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 29,
+      "id": 132,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_invf_mode",
+      "columnNumber": 83,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_invf_mode",
+      "lineNumber": 29,
+      "id": 133
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 109,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 29,
+      "id": 134,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_envelope",
+      "signature": "",
+      "code": "read_sbr_envelope(sbr, gb, &sbr->data[0], 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 8,
+      "methodFullName": "read_sbr_envelope",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 135,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 136,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 137,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 138,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 139,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 140,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 141,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 31,
+      "id": 142
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 31,
+      "id": 143,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 51,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 31,
+      "id": 144,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "read_sbr_noise",
+      "signature": "",
+      "code": "read_sbr_noise(sbr, gb, &sbr->data[0], 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 9,
+      "methodFullName": "read_sbr_noise",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 145,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 146,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 147,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 148,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 149,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 150,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 151,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 33,
+      "id": 152
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 33,
+      "id": 153,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 48,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 33,
+      "id": 154,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "read_sbr_envelope",
+      "signature": "",
+      "code": "read_sbr_envelope(sbr, gb, &sbr->data[1], 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 10,
+      "methodFullName": "read_sbr_envelope",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 155,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 156,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 157,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 158,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 159,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 160,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 161,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 35,
+      "id": 162
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 35,
+      "id": 163,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 51,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 35,
+      "id": 164,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "read_sbr_noise",
+      "signature": "",
+      "code": "read_sbr_noise(sbr, gb, &sbr->data[1], 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 11,
+      "methodFullName": "read_sbr_noise",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 165,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 166,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 167,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 168,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 169,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 37,
+      "id": 170,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 171,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 37,
+      "id": 172
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 37,
+      "id": 173,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 48,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 37,
+      "id": 174,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 12,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 39,
+      "id": 175
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        read_sbr_grid(ac, sbr, gb, &sbr->data[0]);\n\n        read_sbr_grid(ac, sbr, gb, &sbr->data[1]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[0]);\n\n        read_sbr_dtdf(sbr, gb, &sbr->data[1]);\n\n        read_sbr_invf(sbr, gb, &sbr->data[0]);\n\n        read_sbr_invf(sbr, gb, &sbr->data[1]);\n\n        read_sbr_envelope(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_envelope(sbr, gb, &sbr->data[1], 1);\n\n        read_sbr_noise(sbr, gb, &sbr->data[0], 0);\n\n        read_sbr_noise(sbr, gb, &sbr->data[1], 1);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 39,
+      "id": 176,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "read_sbr_grid",
+      "signature": "",
+      "code": "read_sbr_grid(ac, sbr, gb, &sbr->data[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "read_sbr_grid",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 177,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ac",
+      "code": "ac",
+      "typeFullName": "AACContext*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 178,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 179,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 32,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 180,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 4,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 181,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 182,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 183,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 184,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 41,
+      "id": 185
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 41,
+      "id": 186,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_grid",
+      "signature": "",
+      "code": "read_sbr_grid(ac, sbr, gb, &sbr->data[1])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "read_sbr_grid",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 187,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ac",
+      "code": "ac",
+      "typeFullName": "AACContext*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 188,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 189,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 32,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 190,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 4,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 191,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 192,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 193,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 194,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 43,
+      "id": 195
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 43,
+      "id": 196,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_dtdf",
+      "signature": "",
+      "code": "read_sbr_dtdf(sbr, gb, &sbr->data[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "read_sbr_dtdf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 197,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 198,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 199,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 200,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 201,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 202,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 203,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 45,
+      "id": 204
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 45,
+      "id": 205,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_dtdf",
+      "signature": "",
+      "code": "read_sbr_dtdf(sbr, gb, &sbr->data[1])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 4,
+      "methodFullName": "read_sbr_dtdf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 206,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 207,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 208,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 209,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 210,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 211,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 212,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 47,
+      "id": 213
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 47,
+      "id": 214,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_invf",
+      "signature": "",
+      "code": "read_sbr_invf(sbr, gb, &sbr->data[0])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 5,
+      "methodFullName": "read_sbr_invf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 215,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 216,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 217,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 218,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 219,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 220,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 221,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 49,
+      "id": 222
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 49,
+      "id": 223,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_invf",
+      "signature": "",
+      "code": "read_sbr_invf(sbr, gb, &sbr->data[1])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 6,
+      "methodFullName": "read_sbr_invf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 224,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 51,
+      "id": 225,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 51,
+      "id": 226,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 32,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 227,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 228,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 229,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 51,
+      "id": 230,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 51,
+      "id": 231
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 51,
+      "id": 232,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "read_sbr_envelope",
+      "signature": "",
+      "code": "read_sbr_envelope(sbr, gb, &sbr->data[0], 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 7,
+      "methodFullName": "read_sbr_envelope",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 233,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 234,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 235,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 236,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 237,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 238,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 239,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 53,
+      "id": 240
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 53,
+      "id": 241,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 51,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 53,
+      "id": 242,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "read_sbr_envelope",
+      "signature": "",
+      "code": "read_sbr_envelope(sbr, gb, &sbr->data[1], 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 8,
+      "methodFullName": "read_sbr_envelope",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 243,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 27,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 244,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 245,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 246,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 247,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 55,
+      "id": 248,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 55,
+      "id": 249,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 37,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 55,
+      "id": 250
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 47,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 55,
+      "id": 251,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 51,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 55,
+      "id": 252,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "read_sbr_noise",
+      "signature": "",
+      "code": "read_sbr_noise(sbr, gb, &sbr->data[0], 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 9,
+      "methodFullName": "read_sbr_noise",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 253,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 57,
+      "id": 254,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 57,
+      "id": 255,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 256,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 257,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 57,
+      "id": 258,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 57,
+      "id": 259,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 57,
+      "id": 260
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 57,
+      "id": 261,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 48,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 57,
+      "id": 262,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "read_sbr_noise",
+      "signature": "",
+      "code": "read_sbr_noise(sbr, gb, &sbr->data[1], 1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 10,
+      "methodFullName": "read_sbr_noise",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 59,
+      "id": 263,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 59,
+      "id": 264,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 59,
+      "id": 265,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 3,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 59,
+      "id": 266,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 59,
+      "id": 267,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 59,
+      "id": 268,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 59,
+      "id": 269,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 59,
+      "id": 270
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 59,
+      "id": 271,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 48,
+      "order": 4,
+      "_label": "LITERAL",
+      "lineNumber": 59,
+      "id": 272,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if ((sbr->data[0].bs_add_harmonic_flag = get_bits1(gb)))",
+      "columnNumber": 5,
+      "order": 3,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 65,
+      "id": 273
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "sbr->data[0].bs_add_harmonic_flag = get_bits1(gb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 65,
+      "id": 274,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[0].bs_add_harmonic_flag",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 65,
+      "id": 275,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 65,
+      "id": 276,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 65,
+      "id": 277,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 65,
+      "id": 278,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 65,
+      "id": 279
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 20,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 65,
+      "id": 280,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_add_harmonic_flag",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_add_harmonic_flag",
+      "lineNumber": 65,
+      "id": 281
+    },
+    {
+      "name": "get_bits1",
+      "signature": "",
+      "code": "get_bits1(gb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 2,
+      "methodFullName": "get_bits1",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 65,
+      "id": 282,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 56,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 65,
+      "id": 283,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 67,
+      "id": 284,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "get_bits1_vector",
+      "signature": "",
+      "code": "get_bits1_vector(gb, sbr->data[0].bs_add_harmonic, sbr->n[1])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "get_bits1_vector",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 67,
+      "id": 285,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 67,
+      "id": 286,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[0].bs_add_harmonic",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 2,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 67,
+      "id": 287,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 67,
+      "id": 288,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 67,
+      "id": 289,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 30,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 67,
+      "id": 290,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 67,
+      "id": 291
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 67,
+      "id": 292,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_add_harmonic",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_add_harmonic",
+      "lineNumber": 67,
+      "id": 293
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->n[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 60,
+      "order": 3,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 67,
+      "id": 294,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->n",
+      "typeFullName": "<empty>",
+      "columnNumber": 60,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 67,
+      "id": 295,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 60,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 67,
+      "id": 296,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "n",
+      "columnNumber": 60,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "n",
+      "lineNumber": 67,
+      "id": 297
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 67,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 67,
+      "id": 298,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if ((sbr->data[1].bs_add_harmonic_flag = get_bits1(gb)))",
+      "columnNumber": 5,
+      "order": 4,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 69,
+      "id": 299
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "sbr->data[1].bs_add_harmonic_flag = get_bits1(gb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 300,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_add_harmonic_flag",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 301,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 302,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 303,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 304,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 69,
+      "id": 305
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 20,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 69,
+      "id": 306,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_add_harmonic_flag",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_add_harmonic_flag",
+      "lineNumber": 69,
+      "id": 307
+    },
+    {
+      "name": "get_bits1",
+      "signature": "",
+      "code": "get_bits1(gb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 46,
+      "order": 2,
+      "methodFullName": "get_bits1",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 308,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 56,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 69,
+      "id": 309,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "void",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 71,
+      "id": 310,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "get_bits1_vector",
+      "signature": "",
+      "code": "get_bits1_vector(gb, sbr->data[1].bs_add_harmonic, sbr->n[1])",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "get_bits1_vector",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 71,
+      "id": 311,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "gb",
+      "code": "gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 71,
+      "id": 312,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "sbr->data[1].bs_add_harmonic",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 2,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 71,
+      "id": 313,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->data[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 71,
+      "id": 314,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->data",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 71,
+      "id": 315,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 30,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 71,
+      "id": 316,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "data",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "data",
+      "lineNumber": 71,
+      "id": 317
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 71,
+      "id": 318,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "bs_add_harmonic",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bs_add_harmonic",
+      "lineNumber": 71,
+      "id": 319
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "sbr->n[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 60,
+      "order": 3,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 71,
+      "id": 320,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "sbr->n",
+      "typeFullName": "<empty>",
+      "columnNumber": 60,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 71,
+      "id": 321,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sbr",
+      "code": "sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 60,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 71,
+      "id": 322,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "n",
+      "columnNumber": 60,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "n",
+      "lineNumber": 71,
+      "id": 323
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 67,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 71,
+      "id": 324,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 5,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 325
+    },
+    {
+      "name": "ac",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "AACContext *ac",
+      "typeFullName": "AACContext*",
+      "columnNumber": 43,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 436
+    },
+    {
+      "name": "sbr",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "SpectralBandReplication *sbr",
+      "typeFullName": "SpectralBandReplication*",
+      "columnNumber": 43,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 3,
+      "id": 437
+    },
+    {
+      "name": "gb",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "GetBitContext *gb",
+      "typeFullName": "GetBitContext*",
+      "columnNumber": 43,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 5,
+      "id": 438
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 327
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      327
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      325
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      19
+    ],
+    [
+      11,
+      273
+    ],
+    [
+      11,
+      299
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      15
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      26
+    ],
+    [
+      19,
+      175
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      24
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      21,
+      23
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      37
+    ],
+    [
+      26,
+      50
+    ],
+    [
+      26,
+      59
+    ],
+    [
+      26,
+      68
+    ],
+    [
+      26,
+      77
+    ],
+    [
+      26,
+      106
+    ],
+    [
+      26,
+      135
+    ],
+    [
+      26,
+      145
+    ],
+    [
+      26,
+      155
+    ],
+    [
+      26,
+      165
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      29
+    ],
+    [
+      27,
+      30
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      32,
+      36
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      35
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      44
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      39,
+      43
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      40,
+      42
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      45,
+      49
+    ],
+    [
+      46,
+      47
+    ],
+    [
+      46,
+      48
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      52
+    ],
+    [
+      50,
+      53
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      54,
+      58
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      57
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      59,
+      62
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      63,
+      67
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      64,
+      66
+    ],
+    [
+      68,
+      69
+    ],
+    [
+      68,
+      70
+    ],
+    [
+      68,
+      71
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      76
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      73,
+      75
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      77,
+      87
+    ],
+    [
+      77,
+      96
+    ],
+    [
+      78,
+      79
+    ],
+    [
+      78,
+      86
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      79,
+      85
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      80,
+      84
+    ],
+    [
+      81,
+      82
+    ],
+    [
+      81,
+      83
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      87,
+      95
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      88,
+      94
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      89,
+      93
+    ],
+    [
+      90,
+      91
+    ],
+    [
+      90,
+      92
+    ],
+    [
+      96,
+      97
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      97,
+      105
+    ],
+    [
+      98,
+      99
+    ],
+    [
+      98,
+      104
+    ],
+    [
+      99,
+      100
+    ],
+    [
+      99,
+      103
+    ],
+    [
+      100,
+      101
+    ],
+    [
+      100,
+      102
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      106,
+      116
+    ],
+    [
+      106,
+      125
+    ],
+    [
+      107,
+      108
+    ],
+    [
+      107,
+      115
+    ],
+    [
+      108,
+      109
+    ],
+    [
+      108,
+      114
+    ],
+    [
+      109,
+      110
+    ],
+    [
+      109,
+      113
+    ],
+    [
+      110,
+      111
+    ],
+    [
+      110,
+      112
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      116,
+      124
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      117,
+      123
+    ],
+    [
+      118,
+      119
+    ],
+    [
+      118,
+      122
+    ],
+    [
+      119,
+      120
+    ],
+    [
+      119,
+      121
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      126,
+      127
+    ],
+    [
+      126,
+      134
+    ],
+    [
+      127,
+      128
+    ],
+    [
+      127,
+      133
+    ],
+    [
+      128,
+      129
+    ],
+    [
+      128,
+      132
+    ],
+    [
+      129,
+      130
+    ],
+    [
+      129,
+      131
+    ],
+    [
+      135,
+      136
+    ],
+    [
+      135,
+      137
+    ],
+    [
+      135,
+      138
+    ],
+    [
+      135,
+      144
+    ],
+    [
+      138,
+      139
+    ],
+    [
+      139,
+      140
+    ],
+    [
+      139,
+      143
+    ],
+    [
+      140,
+      141
+    ],
+    [
+      140,
+      142
+    ],
+    [
+      145,
+      146
+    ],
+    [
+      145,
+      147
+    ],
+    [
+      145,
+      148
+    ],
+    [
+      145,
+      154
+    ],
+    [
+      148,
+      149
+    ],
+    [
+      149,
+      150
+    ],
+    [
+      149,
+      153
+    ],
+    [
+      150,
+      151
+    ],
+    [
+      150,
+      152
+    ],
+    [
+      155,
+      156
+    ],
+    [
+      155,
+      157
+    ],
+    [
+      155,
+      158
+    ],
+    [
+      155,
+      164
+    ],
+    [
+      158,
+      159
+    ],
+    [
+      159,
+      160
+    ],
+    [
+      159,
+      163
+    ],
+    [
+      160,
+      161
+    ],
+    [
+      160,
+      162
+    ],
+    [
+      165,
+      166
+    ],
+    [
+      165,
+      167
+    ],
+    [
+      165,
+      168
+    ],
+    [
+      165,
+      174
+    ],
+    [
+      168,
+      169
+    ],
+    [
+      169,
+      170
+    ],
+    [
+      169,
+      173
+    ],
+    [
+      170,
+      171
+    ],
+    [
+      170,
+      172
+    ],
+    [
+      175,
+      176
+    ],
+    [
+      176,
+      177
+    ],
+    [
+      176,
+      187
+    ],
+    [
+      176,
+      197
+    ],
+    [
+      176,
+      206
+    ],
+    [
+      176,
+      215
+    ],
+    [
+      176,
+      224
+    ],
+    [
+      176,
+      233
+    ],
+    [
+      176,
+      243
+    ],
+    [
+      176,
+      253
+    ],
+    [
+      176,
+      263
+    ],
+    [
+      177,
+      178
+    ],
+    [
+      177,
+      179
+    ],
+    [
+      177,
+      180
+    ],
+    [
+      177,
+      181
+    ],
+    [
+      181,
+      182
+    ],
+    [
+      182,
+      183
+    ],
+    [
+      182,
+      186
+    ],
+    [
+      183,
+      184
+    ],
+    [
+      183,
+      185
+    ],
+    [
+      187,
+      188
+    ],
+    [
+      187,
+      189
+    ],
+    [
+      187,
+      190
+    ],
+    [
+      187,
+      191
+    ],
+    [
+      191,
+      192
+    ],
+    [
+      192,
+      193
+    ],
+    [
+      192,
+      196
+    ],
+    [
+      193,
+      194
+    ],
+    [
+      193,
+      195
+    ],
+    [
+      197,
+      198
+    ],
+    [
+      197,
+      199
+    ],
+    [
+      197,
+      200
+    ],
+    [
+      200,
+      201
+    ],
+    [
+      201,
+      202
+    ],
+    [
+      201,
+      205
+    ],
+    [
+      202,
+      203
+    ],
+    [
+      202,
+      204
+    ],
+    [
+      206,
+      207
+    ],
+    [
+      206,
+      208
+    ],
+    [
+      206,
+      209
+    ],
+    [
+      209,
+      210
+    ],
+    [
+      210,
+      211
+    ],
+    [
+      210,
+      214
+    ],
+    [
+      211,
+      212
+    ],
+    [
+      211,
+      213
+    ],
+    [
+      215,
+      216
+    ],
+    [
+      215,
+      217
+    ],
+    [
+      215,
+      218
+    ],
+    [
+      218,
+      219
+    ],
+    [
+      219,
+      220
+    ],
+    [
+      219,
+      223
+    ],
+    [
+      220,
+      221
+    ],
+    [
+      220,
+      222
+    ],
+    [
+      224,
+      225
+    ],
+    [
+      224,
+      226
+    ],
+    [
+      224,
+      227
+    ],
+    [
+      227,
+      228
+    ],
+    [
+      228,
+      229
+    ],
+    [
+      228,
+      232
+    ],
+    [
+      229,
+      230
+    ],
+    [
+      229,
+      231
+    ],
+    [
+      233,
+      234
+    ],
+    [
+      233,
+      235
+    ],
+    [
+      233,
+      236
+    ],
+    [
+      233,
+      242
+    ],
+    [
+      236,
+      237
+    ],
+    [
+      237,
+      238
+    ],
+    [
+      237,
+      241
+    ],
+    [
+      238,
+      239
+    ],
+    [
+      238,
+      240
+    ],
+    [
+      243,
+      244
+    ],
+    [
+      243,
+      245
+    ],
+    [
+      243,
+      246
+    ],
+    [
+      243,
+      252
+    ],
+    [
+      246,
+      247
+    ],
+    [
+      247,
+      248
+    ],
+    [
+      247,
+      251
+    ],
+    [
+      248,
+      249
+    ],
+    [
+      248,
+      250
+    ],
+    [
+      253,
+      254
+    ],
+    [
+      253,
+      255
+    ],
+    [
+      253,
+      256
+    ],
+    [
+      253,
+      262
+    ],
+    [
+      256,
+      257
+    ],
+    [
+      257,
+      258
+    ],
+    [
+      257,
+      261
+    ],
+    [
+      258,
+      259
+    ],
+    [
+      258,
+      260
+    ],
+    [
+      263,
+      264
+    ],
+    [
+      263,
+      265
+    ],
+    [
+      263,
+      266
+    ],
+    [
+      263,
+      272
+    ],
+    [
+      266,
+      267
+    ],
+    [
+      267,
+      268
+    ],
+    [
+      267,
+      271
+    ],
+    [
+      268,
+      269
+    ],
+    [
+      268,
+      270
+    ],
+    [
+      273,
+      274
+    ],
+    [
+      273,
+      284
+    ],
+    [
+      274,
+      275
+    ],
+    [
+      274,
+      282
+    ],
+    [
+      275,
+      276
+    ],
+    [
+      275,
+      281
+    ],
+    [
+      276,
+      277
+    ],
+    [
+      276,
+      280
+    ],
+    [
+      277,
+      278
+    ],
+    [
+      277,
+      279
+    ],
+    [
+      282,
+      283
+    ],
+    [
+      284,
+      285
+    ],
+    [
+      285,
+      286
+    ],
+    [
+      285,
+      287
+    ],
+    [
+      285,
+      294
+    ],
+    [
+      287,
+      288
+    ],
+    [
+      287,
+      293
+    ],
+    [
+      288,
+      289
+    ],
+    [
+      288,
+      292
+    ],
+    [
+      289,
+      290
+    ],
+    [
+      289,
+      291
+    ],
+    [
+      294,
+      295
+    ],
+    [
+      294,
+      298
+    ],
+    [
+      295,
+      296
+    ],
+    [
+      295,
+      297
+    ],
+    [
+      299,
+      300
+    ],
+    [
+      299,
+      310
+    ],
+    [
+      300,
+      301
+    ],
+    [
+      300,
+      308
+    ],
+    [
+      301,
+      302
+    ],
+    [
+      301,
+      307
+    ],
+    [
+      302,
+      303
+    ],
+    [
+      302,
+      306
+    ],
+    [
+      303,
+      304
+    ],
+    [
+      303,
+      305
+    ],
+    [
+      308,
+      309
+    ],
+    [
+      310,
+      311
+    ],
+    [
+      311,
+      312
+    ],
+    [
+      311,
+      313
+    ],
+    [
+      311,
+      320
+    ],
+    [
+      313,
+      314
+    ],
+    [
+      313,
+      319
+    ],
+    [
+      314,
+      315
+    ],
+    [
+      314,
+      318
+    ],
+    [
+      315,
+      316
+    ],
+    [
+      315,
+      317
+    ],
+    [
+      320,
+      321
+    ],
+    [
+      320,
+      324
+    ],
+    [
+      321,
+      322
+    ],
+    [
+      321,
+      323
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      13,
+      16
+    ],
+    [
+      13,
+      23
+    ],
+    [
+      20,
+      35
+    ],
+    [
+      20,
+      185
+    ],
+    [
+      274,
+      291
+    ],
+    [
+      274,
+      305
+    ],
+    [
+      300,
+      325
+    ],
+    [
+      300,
+      317
+    ],
+    [
+      16,
+      23
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      24,
+      20
+    ],
+    [
+      27,
+      42
+    ],
+    [
+      37,
+      57
+    ],
+    [
+      50,
+      66
+    ],
+    [
+      59,
+      75
+    ],
+    [
+      68,
+      83
+    ],
+    [
+      77,
+      112
+    ],
+    [
+      106,
+      142
+    ],
+    [
+      135,
+      152
+    ],
+    [
+      145,
+      162
+    ],
+    [
+      155,
+      172
+    ],
+    [
+      165,
+      279
+    ],
+    [
+      275,
+      282
+    ],
+    [
+      282,
+      274
+    ],
+    [
+      285,
+      305
+    ],
+    [
+      301,
+      308
+    ],
+    [
+      308,
+      300
+    ],
+    [
+      311,
+      325
+    ],
+    [
+      23,
+      21
+    ],
+    [
+      31,
+      27
+    ],
+    [
+      38,
+      48
+    ],
+    [
+      44,
+      37
+    ],
+    [
+      53,
+      50
+    ],
+    [
+      62,
+      59
+    ],
+    [
+      71,
+      68
+    ],
+    [
+      78,
+      92
+    ],
+    [
+      87,
+      102
+    ],
+    [
+      96,
+      77
+    ],
+    [
+      107,
+      121
+    ],
+    [
+      116,
+      131
+    ],
+    [
+      125,
+      106
+    ],
+    [
+      138,
+      135
+    ],
+    [
+      148,
+      145
+    ],
+    [
+      158,
+      155
+    ],
+    [
+      168,
+      165
+    ],
+    [
+      177,
+      195
+    ],
+    [
+      187,
+      204
+    ],
+    [
+      197,
+      213
+    ],
+    [
+      206,
+      222
+    ],
+    [
+      215,
+      231
+    ],
+    [
+      224,
+      240
+    ],
+    [
+      233,
+      250
+    ],
+    [
+      243,
+      260
+    ],
+    [
+      253,
+      270
+    ],
+    [
+      263,
+      279
+    ],
+    [
+      276,
+      281
+    ],
+    [
+      281,
+      275
+    ],
+    [
+      287,
+      297
+    ],
+    [
+      294,
+      285
+    ],
+    [
+      302,
+      307
+    ],
+    [
+      307,
+      301
+    ],
+    [
+      313,
+      323
+    ],
+    [
+      320,
+      311
+    ],
+    [
+      32,
+      31
+    ],
+    [
+      39,
+      38
+    ],
+    [
+      45,
+      44
+    ],
+    [
+      54,
+      53
+    ],
+    [
+      63,
+      62
+    ],
+    [
+      72,
+      71
+    ],
+    [
+      79,
+      78
+    ],
+    [
+      88,
+      87
+    ],
+    [
+      97,
+      96
+    ],
+    [
+      108,
+      107
+    ],
+    [
+      117,
+      116
+    ],
+    [
+      126,
+      125
+    ],
+    [
+      139,
+      138
+    ],
+    [
+      149,
+      148
+    ],
+    [
+      159,
+      158
+    ],
+    [
+      169,
+      168
+    ],
+    [
+      181,
+      177
+    ],
+    [
+      191,
+      187
+    ],
+    [
+      200,
+      197
+    ],
+    [
+      209,
+      206
+    ],
+    [
+      218,
+      215
+    ],
+    [
+      227,
+      224
+    ],
+    [
+      236,
+      233
+    ],
+    [
+      246,
+      243
+    ],
+    [
+      256,
+      253
+    ],
+    [
+      266,
+      263
+    ],
+    [
+      277,
+      276
+    ],
+    [
+      288,
+      293
+    ],
+    [
+      293,
+      287
+    ],
+    [
+      295,
+      294
+    ],
+    [
+      303,
+      302
+    ],
+    [
+      314,
+      319
+    ],
+    [
+      319,
+      313
+    ],
+    [
+      321,
+      320
+    ],
+    [
+      33,
+      32
+    ],
+    [
+      40,
+      39
+    ],
+    [
+      46,
+      45
+    ],
+    [
+      55,
+      54
+    ],
+    [
+      64,
+      63
+    ],
+    [
+      73,
+      72
+    ],
+    [
+      80,
+      85
+    ],
+    [
+      85,
+      79
+    ],
+    [
+      89,
+      94
+    ],
+    [
+      94,
+      88
+    ],
+    [
+      98,
+      97
+    ],
+    [
+      109,
+      114
+    ],
+    [
+      114,
+      108
+    ],
+    [
+      118,
+      123
+    ],
+    [
+      123,
+      117
+    ],
+    [
+      127,
+      126
+    ],
+    [
+      140,
+      139
+    ],
+    [
+      150,
+      149
+    ],
+    [
+      160,
+      159
+    ],
+    [
+      170,
+      169
+    ],
+    [
+      182,
+      181
+    ],
+    [
+      192,
+      191
+    ],
+    [
+      201,
+      200
+    ],
+    [
+      210,
+      209
+    ],
+    [
+      219,
+      218
+    ],
+    [
+      228,
+      227
+    ],
+    [
+      237,
+      236
+    ],
+    [
+      247,
+      246
+    ],
+    [
+      257,
+      256
+    ],
+    [
+      267,
+      266
+    ],
+    [
+      279,
+      277
+    ],
+    [
+      289,
+      288
+    ],
+    [
+      297,
+      295
+    ],
+    [
+      305,
+      303
+    ],
+    [
+      315,
+      314
+    ],
+    [
+      323,
+      321
+    ],
+    [
+      35,
+      33
+    ],
+    [
+      42,
+      40
+    ],
+    [
+      48,
+      46
+    ],
+    [
+      57,
+      55
+    ],
+    [
+      66,
+      64
+    ],
+    [
+      75,
+      73
+    ],
+    [
+      81,
+      80
+    ],
+    [
+      90,
+      89
+    ],
+    [
+      99,
+      104
+    ],
+    [
+      104,
+      98
+    ],
+    [
+      110,
+      109
+    ],
+    [
+      119,
+      118
+    ],
+    [
+      128,
+      133
+    ],
+    [
+      133,
+      127
+    ],
+    [
+      142,
+      140
+    ],
+    [
+      152,
+      150
+    ],
+    [
+      162,
+      160
+    ],
+    [
+      172,
+      170
+    ],
+    [
+      183,
+      182
+    ],
+    [
+      193,
+      192
+    ],
+    [
+      202,
+      201
+    ],
+    [
+      211,
+      210
+    ],
+    [
+      220,
+      219
+    ],
+    [
+      229,
+      228
+    ],
+    [
+      238,
+      237
+    ],
+    [
+      248,
+      247
+    ],
+    [
+      258,
+      257
+    ],
+    [
+      268,
+      267
+    ],
+    [
+      291,
+      289
+    ],
+    [
+      317,
+      315
+    ],
+    [
+      83,
+      81
+    ],
+    [
+      92,
+      90
+    ],
+    [
+      100,
+      99
+    ],
+    [
+      112,
+      110
+    ],
+    [
+      121,
+      119
+    ],
+    [
+      129,
+      128
+    ],
+    [
+      185,
+      183
+    ],
+    [
+      195,
+      193
+    ],
+    [
+      204,
+      202
+    ],
+    [
+      213,
+      211
+    ],
+    [
+      222,
+      220
+    ],
+    [
+      231,
+      229
+    ],
+    [
+      240,
+      238
+    ],
+    [
+      250,
+      248
+    ],
+    [
+      260,
+      258
+    ],
+    [
+      270,
+      268
+    ],
+    [
+      102,
+      100
+    ],
+    [
+      131,
+      129
+    ],
+    [
+      7,
+      13
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      13,
+      16
+    ],
+    [
+      20,
+      68
+    ],
+    [
+      20,
+      42
+    ],
+    [
+      20,
+      192
+    ],
+    [
+      20,
+      128
+    ],
+    [
+      20,
+      102
+    ],
+    [
+      20,
+      114
+    ],
+    [
+      20,
+      38
+    ],
+    [
+      20,
+      215
+    ],
+    [
+      20,
+      209
+    ],
+    [
+      20,
+      240
+    ],
+    [
+      20,
+      150
+    ],
+    [
+      20,
+      104
+    ],
+    [
+      20,
+      213
+    ],
+    [
+      20,
+      243
+    ],
+    [
+      20,
+      162
+    ],
+    [
+      20,
+      256
+    ],
+    [
+      20,
+      27
+    ],
+    [
+      20,
+      168
+    ],
+    [
+      20,
+      228
+    ],
+    [
+      20,
+      40
+    ],
+    [
+      20,
+      204
+    ],
+    [
+      20,
+      170
+    ],
+    [
+      20,
+      50
+    ],
+    [
+      20,
+      59
+    ],
+    [
+      20,
+      206
+    ],
+    [
+      20,
+      112
+    ],
+    [
+      20,
+      129
+    ],
+    [
+      20,
+      138
+    ],
+    [
+      20,
+      247
+    ],
+    [
+      20,
+      181
+    ],
+    [
+      20,
+      195
+    ],
+    [
+      20,
+      148
+    ],
+    [
+      20,
+      238
+    ],
+    [
+      20,
+      54
+    ],
+    [
+      20,
+      80
+    ],
+    [
+      20,
+      152
+    ],
+    [
+      20,
+      118
+    ],
+    [
+      20,
+      100
+    ],
+    [
+      20,
+      182
+    ],
+    [
+      20,
+      224
+    ],
+    [
+      20,
+      258
+    ],
+    [
+      20,
+      88
+    ],
+    [
+      20,
+      268
+    ],
+    [
+      20,
+      127
+    ],
+    [
+      20,
+      202
+    ],
+    [
+      20,
+      201
+    ],
+    [
+      20,
+      108
+    ],
+    [
+      20,
+      158
+    ],
+    [
+      20,
+      160
+    ],
+    [
+      20,
+      48
+    ],
+    [
+      20,
+      66
+    ],
+    [
+      20,
+      116
+    ],
+    [
+      20,
+      72
+    ],
+    [
+      20,
+      236
+    ],
+    [
+      20,
+      200
+    ],
+    [
+      20,
+      260
+    ],
+    [
+      20,
+      123
+    ],
+    [
+      20,
+      159
+    ],
+    [
+      20,
+      237
+    ],
+    [
+      20,
+      253
+    ],
+    [
+      20,
+      140
+    ],
+    [
+      20,
+      71
+    ],
+    [
+      20,
+      177
+    ],
+    [
+      20,
+      53
+    ],
+    [
+      20,
+      229
+    ],
+    [
+      20,
+      135
+    ],
+    [
+      20,
+      117
+    ],
+    [
+      20,
+      55
+    ],
+    [
+      20,
+      227
+    ],
+    [
+      20,
+      222
+    ],
+    [
+      20,
+      109
+    ],
+    [
+      20,
+      39
+    ],
+    [
+      20,
+      133
+    ],
+    [
+      20,
+      172
+    ],
+    [
+      20,
+      107
+    ],
+    [
+      20,
+      94
+    ],
+    [
+      20,
+      73
+    ],
+    [
+      20,
+      96
+    ],
+    [
+      20,
+      77
+    ],
+    [
+      20,
+      64
+    ],
+    [
+      20,
+      57
+    ],
+    [
+      20,
+      98
+    ],
+    [
+      20,
+      75
+    ],
+    [
+      20,
+      37
+    ],
+    [
+      20,
+      145
+    ],
+    [
+      20,
+      81
+    ],
+    [
+      20,
+      169
+    ],
+    [
+      20,
+      131
+    ],
+    [
+      20,
+      85
+    ],
+    [
+      20,
+      149
+    ],
+    [
+      20,
+      257
+    ],
+    [
+      20,
+      185
+    ],
+    [
+      20,
+      197
+    ],
+    [
+      20,
+      119
+    ],
+    [
+      20,
+      121
+    ],
+    [
+      20,
+      92
+    ],
+    [
+      20,
+      87
+    ],
+    [
+      20,
+      97
+    ],
+    [
+      20,
+      44
+    ],
+    [
+      20,
+      35
+    ],
+    [
+      20,
+      191
+    ],
+    [
+      20,
+      187
+    ],
+    [
+      20,
+      231
+    ],
+    [
+      20,
+      90
+    ],
+    [
+      20,
+      246
+    ],
+    [
+      20,
+      79
+    ],
+    [
+      20,
+      33
+    ],
+    [
+      20,
+      267
+    ],
+    [
+      20,
+      155
+    ],
+    [
+      20,
+      233
+    ],
+    [
+      20,
+      139
+    ],
+    [
+      20,
+      32
+    ],
+    [
+      20,
+      183
+    ],
+    [
+      20,
+      89
+    ],
+    [
+      20,
+      99
+    ],
+    [
+      20,
+      46
+    ],
+    [
+      20,
+      193
+    ],
+    [
+      20,
+      142
+    ],
+    [
+      20,
+      210
+    ],
+    [
+      20,
+      45
+    ],
+    [
+      20,
+      106
+    ],
+    [
+      20,
+      270
+    ],
+    [
+      20,
+      220
+    ],
+    [
+      20,
+      126
+    ],
+    [
+      20,
+      263
+    ],
+    [
+      20,
+      83
+    ],
+    [
+      20,
+      165
+    ],
+    [
+      20,
+      211
+    ],
+    [
+      20,
+      110
+    ],
+    [
+      20,
+      63
+    ],
+    [
+      20,
+      248
+    ],
+    [
+      20,
+      250
+    ],
+    [
+      20,
+      218
+    ],
+    [
+      20,
+      125
+    ],
+    [
+      20,
+      266
+    ],
+    [
+      20,
+      219
+    ],
+    [
+      20,
+      78
+    ],
+    [
+      20,
+      62
+    ],
+    [
+      20,
+      31
+    ],
+    [
+      274,
+      288
+    ],
+    [
+      274,
+      297
+    ],
+    [
+      274,
+      291
+    ],
+    [
+      274,
+      285
+    ],
+    [
+      274,
+      289
+    ],
+    [
+      274,
+      293
+    ],
+    [
+      274,
+      295
+    ],
+    [
+      274,
+      287
+    ],
+    [
+      274,
+      294
+    ],
+    [
+      300,
+      317
+    ],
+    [
+      300,
+      315
+    ],
+    [
+      300,
+      311
+    ],
+    [
+      300,
+      323
+    ],
+    [
+      300,
+      321
+    ],
+    [
+      300,
+      319
+    ],
+    [
+      300,
+      320
+    ],
+    [
+      300,
+      314
+    ],
+    [
+      300,
+      313
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      16,
+      325
+    ],
+    [
+      20,
+      325
+    ],
+    [
+      20,
+      325
+    ],
+    [
+      177,
+      325
+    ],
+    [
+      187,
+      325
+    ],
+    [
+      187,
+      325
+    ],
+    [
+      197,
+      325
+    ],
+    [
+      206,
+      325
+    ],
+    [
+      215,
+      325
+    ],
+    [
+      224,
+      325
+    ],
+    [
+      233,
+      325
+    ],
+    [
+      243,
+      325
+    ],
+    [
+      253,
+      325
+    ],
+    [
+      253,
+      325
+    ],
+    [
+      263,
+      325
+    ],
+    [
+      263,
+      325
+    ],
+    [
+      263,
+      325
+    ],
+    [
+      27,
+      325
+    ],
+    [
+      27,
+      325
+    ],
+    [
+      37,
+      325
+    ],
+    [
+      50,
+      325
+    ],
+    [
+      59,
+      325
+    ],
+    [
+      68,
+      325
+    ],
+    [
+      77,
+      325
+    ],
+    [
+      77,
+      325
+    ],
+    [
+      106,
+      325
+    ],
+    [
+      106,
+      325
+    ],
+    [
+      106,
+      325
+    ],
+    [
+      135,
+      325
+    ],
+    [
+      145,
+      325
+    ],
+    [
+      145,
+      325
+    ],
+    [
+      155,
+      325
+    ],
+    [
+      165,
+      325
+    ],
+    [
+      165,
+      325
+    ],
+    [
+      165,
+      325
+    ],
+    [
+      274,
+      325
+    ],
+    [
+      274,
+      325
+    ],
+    [
+      285,
+      325
+    ],
+    [
+      285,
+      325
+    ],
+    [
+      300,
+      325
+    ],
+    [
+      300,
+      325
+    ],
+    [
+      300,
+      325
+    ],
+    [
+      311,
+      325
+    ],
+    [
+      311,
+      325
+    ],
+    [
+      311,
+      325
+    ],
+    [
+      311,
+      325
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      24,
+      20
+    ],
+    [
+      282,
+      274
+    ],
+    [
+      308,
+      300
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      13,
+      24
+    ],
+    [
+      16,
+      24
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      8,
+      27
+    ],
+    [
+      7,
+      27
+    ],
+    [
+      9,
+      27
+    ],
+    [
+      20,
+      27
+    ],
+    [
+      24,
+      27
+    ],
+    [
+      27,
+      37
+    ],
+    [
+      20,
+      50
+    ],
+    [
+      27,
+      50
+    ],
+    [
+      7,
+      50
+    ],
+    [
+      27,
+      50
+    ],
+    [
+      37,
+      50
+    ],
+    [
+      37,
+      50
+    ],
+    [
+      27,
+      50
+    ],
+    [
+      20,
+      59
+    ],
+    [
+      50,
+      59
+    ],
+    [
+      7,
+      59
+    ],
+    [
+      50,
+      59
+    ],
+    [
+      37,
+      59
+    ],
+    [
+      50,
+      59
+    ],
+    [
+      20,
+      68
+    ],
+    [
+      59,
+      68
+    ],
+    [
+      7,
+      68
+    ],
+    [
+      59,
+      68
+    ],
+    [
+      50,
+      68
+    ],
+    [
+      59,
+      68
+    ],
+    [
+      27,
+      68
+    ],
+    [
+      37,
+      68
+    ],
+    [
+      20,
+      135
+    ],
+    [
+      68,
+      135
+    ],
+    [
+      7,
+      135
+    ],
+    [
+      68,
+      135
+    ],
+    [
+      59,
+      135
+    ],
+    [
+      68,
+      135
+    ],
+    [
+      27,
+      135
+    ],
+    [
+      37,
+      135
+    ],
+    [
+      50,
+      135
+    ],
+    [
+      20,
+      145
+    ],
+    [
+      135,
+      145
+    ],
+    [
+      7,
+      145
+    ],
+    [
+      135,
+      145
+    ],
+    [
+      59,
+      145
+    ],
+    [
+      135,
+      145
+    ],
+    [
+      27,
+      145
+    ],
+    [
+      37,
+      145
+    ],
+    [
+      50,
+      145
+    ],
+    [
+      68,
+      145
+    ],
+    [
+      20,
+      155
+    ],
+    [
+      145,
+      155
+    ],
+    [
+      7,
+      155
+    ],
+    [
+      145,
+      155
+    ],
+    [
+      59,
+      155
+    ],
+    [
+      145,
+      155
+    ],
+    [
+      37,
+      155
+    ],
+    [
+      20,
+      165
+    ],
+    [
+      155,
+      165
+    ],
+    [
+      7,
+      165
+    ],
+    [
+      155,
+      165
+    ],
+    [
+      145,
+      165
+    ],
+    [
+      155,
+      165
+    ],
+    [
+      37,
+      165
+    ],
+    [
+      59,
+      165
+    ],
+    [
+      263,
+      282
+    ],
+    [
+      165,
+      282
+    ],
+    [
+      7,
+      282
+    ],
+    [
+      282,
+      285
+    ],
+    [
+      7,
+      285
+    ],
+    [
+      282,
+      308
+    ],
+    [
+      285,
+      308
+    ],
+    [
+      7,
+      308
+    ],
+    [
+      308,
+      311
+    ],
+    [
+      7,
+      311
+    ],
+    [
+      285,
+      311
+    ],
+    [
+      8,
+      177
+    ],
+    [
+      7,
+      177
+    ],
+    [
+      9,
+      177
+    ],
+    [
+      20,
+      177
+    ],
+    [
+      24,
+      177
+    ],
+    [
+      177,
+      187
+    ],
+    [
+      7,
+      187
+    ],
+    [
+      20,
+      187
+    ],
+    [
+      177,
+      187
+    ],
+    [
+      177,
+      187
+    ],
+    [
+      177,
+      187
+    ],
+    [
+      20,
+      197
+    ],
+    [
+      187,
+      197
+    ],
+    [
+      7,
+      197
+    ],
+    [
+      187,
+      197
+    ],
+    [
+      177,
+      197
+    ],
+    [
+      187,
+      197
+    ],
+    [
+      20,
+      206
+    ],
+    [
+      197,
+      206
+    ],
+    [
+      7,
+      206
+    ],
+    [
+      197,
+      206
+    ],
+    [
+      187,
+      206
+    ],
+    [
+      197,
+      206
+    ],
+    [
+      20,
+      215
+    ],
+    [
+      206,
+      215
+    ],
+    [
+      7,
+      215
+    ],
+    [
+      206,
+      215
+    ],
+    [
+      197,
+      215
+    ],
+    [
+      206,
+      215
+    ],
+    [
+      177,
+      215
+    ],
+    [
+      20,
+      224
+    ],
+    [
+      215,
+      224
+    ],
+    [
+      7,
+      224
+    ],
+    [
+      215,
+      224
+    ],
+    [
+      206,
+      224
+    ],
+    [
+      215,
+      224
+    ],
+    [
+      187,
+      224
+    ],
+    [
+      20,
+      233
+    ],
+    [
+      224,
+      233
+    ],
+    [
+      7,
+      233
+    ],
+    [
+      224,
+      233
+    ],
+    [
+      215,
+      233
+    ],
+    [
+      224,
+      233
+    ],
+    [
+      177,
+      233
+    ],
+    [
+      197,
+      233
+    ],
+    [
+      20,
+      243
+    ],
+    [
+      233,
+      243
+    ],
+    [
+      7,
+      243
+    ],
+    [
+      233,
+      243
+    ],
+    [
+      224,
+      243
+    ],
+    [
+      233,
+      243
+    ],
+    [
+      187,
+      243
+    ],
+    [
+      206,
+      243
+    ],
+    [
+      20,
+      253
+    ],
+    [
+      243,
+      253
+    ],
+    [
+      7,
+      253
+    ],
+    [
+      243,
+      253
+    ],
+    [
+      233,
+      253
+    ],
+    [
+      243,
+      253
+    ],
+    [
+      177,
+      253
+    ],
+    [
+      197,
+      253
+    ],
+    [
+      215,
+      253
+    ],
+    [
+      20,
+      263
+    ],
+    [
+      253,
+      263
+    ],
+    [
+      7,
+      263
+    ],
+    [
+      253,
+      263
+    ],
+    [
+      243,
+      263
+    ],
+    [
+      253,
+      263
+    ],
+    [
+      187,
+      263
+    ],
+    [
+      206,
+      263
+    ],
+    [
+      224,
+      263
+    ]
+  ]
+
+}

@@ -1,0 +1,723 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 7,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "get_seg_base",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "get_seg_base",
+      "signature": "uint8_t get_seg_base (uint32_t,uint32_t)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 7,
+      "_label": "METHOD",
+      "code": "static inline uint8_t *get_seg_base(uint32_t e1, uint32_t e2)\n\n{\n\n    return (uint8_t *)((e1 >> 16) | ((e2 & 0xff) << 16) | (e2 & 0xff000000));\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "e1",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint32_t e1",
+      "typeFullName": "uint32_t",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "e2",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint32_t e2",
+      "typeFullName": "uint32_t",
+      "columnNumber": 50,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    return (uint8_t *)((e1 >> 16) | ((e2 & 0xff) << 16) | (e2 & 0xff000000));\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 10,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return (uint8_t *)((e1 >> 16) | ((e2 & 0xff) << 16) | (e2 & 0xff000000));",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 5,
+      "id": 11
+    },
+    {
+      "name": "<operator>.cast",
+      "signature": "",
+      "code": "(uint8_t *)((e1 >> 16) | ((e2 & 0xff) << 16) | (e2 & 0xff000000))",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.cast",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 12,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTTypeId",
+      "code": "uint8_t *",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 5,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.or",
+      "signature": "",
+      "code": "(e1 >> 16) | ((e2 & 0xff) << 16) | (e2 & 0xff000000)",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "<operator>.or",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.or",
+      "signature": "",
+      "code": "(e1 >> 16) | ((e2 & 0xff) << 16)",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.or",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.arithmeticShiftRight",
+      "signature": "",
+      "code": "e1 >> 16",
+      "typeFullName": "<empty>",
+      "columnNumber": 25,
+      "order": 1,
+      "methodFullName": "<operator>.arithmeticShiftRight",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "e1",
+      "code": "e1",
+      "typeFullName": "uint32_t",
+      "columnNumber": 25,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "16",
+      "typeFullName": "int",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.shiftLeft",
+      "signature": "",
+      "code": "(e2 & 0xff) << 16",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 2,
+      "methodFullName": "<operator>.shiftLeft",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "e2 & 0xff",
+      "typeFullName": "<empty>",
+      "columnNumber": 39,
+      "order": 1,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "e2",
+      "code": "e2",
+      "typeFullName": "uint32_t",
+      "columnNumber": 39,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0xff",
+      "typeFullName": "int",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "16",
+      "typeFullName": "int",
+      "columnNumber": 53,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "e2 & 0xff000000",
+      "typeFullName": "<empty>",
+      "columnNumber": 60,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "e2",
+      "code": "e2",
+      "typeFullName": "uint32_t",
+      "columnNumber": 60,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0xff000000",
+      "typeFullName": "int",
+      "columnNumber": 65,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "uint8_t",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 27
+    },
+    {
+      "name": "e1",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint32_t e1",
+      "typeFullName": "uint32_t",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 74
+    },
+    {
+      "name": "e2",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "uint32_t e2",
+      "typeFullName": "uint32_t",
+      "columnNumber": 50,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 75
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 29
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      29
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      27
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      24
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      19
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      22
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      26
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      11,
+      27
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      15,
+      24
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      16,
+      20
+    ],
+    [
+      19,
+      15
+    ],
+    [
+      20,
+      19
+    ],
+    [
+      7,
+      13
+    ]
+  ],
+  
+  "cdg_edges":  [
+    
+  ],
+  
+  "ddg_edges":  [
+    [
+      11,
+      27
+    ],
+    [
+      16,
+      27
+    ],
+    [
+      15,
+      27
+    ],
+    [
+      19,
+      27
+    ],
+    [
+      15,
+      27
+    ],
+    [
+      14,
+      27
+    ],
+    [
+      24,
+      27
+    ],
+    [
+      14,
+      27
+    ],
+    [
+      12,
+      27
+    ],
+    [
+      12,
+      27
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      19,
+      15
+    ],
+    [
+      19,
+      15
+    ],
+    [
+      20,
+      24
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      20,
+      19
+    ],
+    [
+      20,
+      19
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      9,
+      20
+    ],
+    [
+      7,
+      20
+    ]
+  ]
+
+}

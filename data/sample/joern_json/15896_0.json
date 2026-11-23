@@ -1,0 +1,3973 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 193,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "tb_invalidate_phys_page_range",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tb_invalidate_phys_page_range",
+      "signature": "void tb_invalidate_phys_page_range (tb_page_addr_t,tb_page_addr_t,int)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 193,
+      "_label": "METHOD",
+      "code": "void tb_invalidate_phys_page_range(tb_page_addr_t start, tb_page_addr_t end,\n\n                                   int is_cpu_write_access)\n\n{\n\n    TranslationBlock *tb, *tb_next;\n\n#if defined(TARGET_HAS_PRECISE_SMC)\n\n    CPUState *cpu = current_cpu;\n\n    CPUArchState *env = NULL;\n\n#endif\n\n    tb_page_addr_t tb_start, tb_end;\n\n    PageDesc *p;\n\n    int n;\n\n#ifdef TARGET_HAS_PRECISE_SMC\n\n    int current_tb_not_found = is_cpu_write_access;\n\n    TranslationBlock *current_tb = NULL;\n\n    int current_tb_modified = 0;\n\n    target_ulong current_pc = 0;\n\n    target_ulong current_cs_base = 0;\n\n    uint32_t current_flags = 0;\n\n#endif /* TARGET_HAS_PRECISE_SMC */\n\n\n\n    assert_memory_lock();\n\n    assert_tb_locked();\n\n\n\n    p = page_find(start >> TARGET_PAGE_BITS);\n\n    if (!p) {\n\n        return;\n\n    }\n\n#if defined(TARGET_HAS_PRECISE_SMC)\n\n    if (cpu != NULL) {\n\n        env = cpu->env_ptr;\n\n    }\n\n#endif\n\n\n\n    /* we remove all the TBs in the range [start, end[ */\n\n    /* XXX: see if in some ca...",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "start",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "tb_page_addr_t start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 36,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "end",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "tb_page_addr_t end",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 58,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "is_cpu_write_access",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int is_cpu_write_access",
+      "typeFullName": "int",
+      "columnNumber": 36,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 3,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    TranslationBlock *tb, *tb_next;\n\n#if defined(TARGET_HAS_PRECISE_SMC)\n\n    CPUState *cpu = current_cpu;\n\n    CPUArchState *env = NULL;\n\n#endif\n\n    tb_page_addr_t tb_start, tb_end;\n\n    PageDesc *p;\n\n    int n;\n\n#ifdef TARGET_HAS_PRECISE_SMC\n\n    int current_tb_not_found = is_cpu_write_access;\n\n    TranslationBlock *current_tb = NULL;\n\n    int current_tb_modified = 0;\n\n    target_ulong current_pc = 0;\n\n    target_ulong current_cs_base = 0;\n\n    uint32_t current_flags = 0;\n\n#endif /* TARGET_HAS_PRECISE_SMC */\n\n\n\n    assert_memory_lock();\n\n    assert_tb_locked();\n\n\n\n    p = page_find(start >> TARGET_PAGE_BITS);\n\n    if (!p) {\n\n        return;\n\n    }\n\n#if defined(TARGET_HAS_PRECISE_SMC)\n\n    if (cpu != NULL) {\n\n        env = cpu->env_ptr;\n\n    }\n\n#endif\n\n\n\n    /* we remove all the TBs in the range [start, end[ */\n\n    /* XXX: see if in some cases it could be faster to invalidate all\n\n       the code */\n\n    tb = p->first_tb;\n\n    while (tb != NULL) {\n\n        n = (uintptr_t)tb & ...",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "BLOCK",
+      "lineNumber": 5,
+      "id": 11,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "TranslationBlock* tb",
+      "lineNumber": 7,
+      "id": 12
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_next",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 27,
+      "order": 2,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "TranslationBlock* tb_next",
+      "lineNumber": 7,
+      "id": 13
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 20,
+      "order": 3,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "tb_page_addr_t tb_start",
+      "lineNumber": 17,
+      "id": 14
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_end",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 30,
+      "order": 4,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "tb_page_addr_t tb_end",
+      "lineNumber": 17,
+      "id": 15
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "p",
+      "typeFullName": "PageDesc*",
+      "columnNumber": 14,
+      "order": 5,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "PageDesc* p",
+      "lineNumber": 19,
+      "id": 16
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "n",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 6,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int n",
+      "lineNumber": 21,
+      "id": 17
+    },
+    {
+      "name": "assert_memory_lock",
+      "signature": "",
+      "code": "assert_memory_lock()",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "assert_memory_lock",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "assert_tb_locked",
+      "signature": "",
+      "code": "assert_tb_locked()",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 8,
+      "methodFullName": "assert_tb_locked",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "p = page_find(start >> TARGET_PAGE_BITS)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 9,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "p",
+      "code": "p",
+      "typeFullName": "PageDesc*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "page_find",
+      "signature": "",
+      "code": "page_find(start >> TARGET_PAGE_BITS)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "page_find",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 22,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.arithmeticShiftRight",
+      "signature": "",
+      "code": "start >> TARGET_PAGE_BITS",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 1,
+      "methodFullName": "<operator>.arithmeticShiftRight",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "start",
+      "code": "start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 24,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "TARGET_PAGE_BITS",
+      "code": "TARGET_PAGE_BITS",
+      "typeFullName": "ANY",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!p)",
+      "columnNumber": 5,
+      "order": 10,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 49,
+      "id": 26
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!p",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "p",
+      "code": "p",
+      "typeFullName": "PageDesc*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        return;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 49,
+      "id": 29,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return;",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 51,
+      "id": 30
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb = p->first_tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 11,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 73,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 73,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "p->first_tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 73,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "p",
+      "code": "p",
+      "typeFullName": "PageDesc*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 73,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "first_tb",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "first_tb",
+      "lineNumber": 73,
+      "id": 35
+    },
+    {
+      "parserTypeName": "<empty>",
+      "code": "while (tb != NULL)",
+      "order": 12,
+      "controlStructureType": "WHILE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "id": 36
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "tb != NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 75,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 75,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 75,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        n = (uintptr_t)tb & 3;\n\n        tb = (TranslationBlock *)((uintptr_t)tb & ~3);\n\n        tb_next = tb->page_next[n];\n\n        /* NOTE: this is subtle as a TB may span two physical pages */\n\n        if (n == 0) {\n\n            /* NOTE: tb_end may be after the end of the page, but\n\n               it is not a problem */\n\n            tb_start = tb->page_addr[0] + (tb->pc & ~TARGET_PAGE_MASK);\n\n            tb_end = tb_start + tb->size;\n\n        } else {\n\n            tb_start = tb->page_addr[1];\n\n            tb_end = tb_start + ((tb->pc + tb->size) & ~TARGET_PAGE_MASK);\n\n        }\n\n        if (!(tb_end <= start || tb_start >= end)) {\n\n#ifdef TARGET_HAS_PRECISE_SMC\n\n            if (current_tb_not_found) {\n\n                current_tb_not_found = 0;\n\n                current_tb = NULL;\n\n                if (cpu->mem_io_pc) {\n\n                    /* now we have a real cpu fault */\n\n                    current_tb = tb_find_pc(cpu->mem_io_pc);\n\n                }\n\n            }\n\n         ...",
+      "typeFullName": "void",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 75,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "n = (uintptr_t)tb & 3",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 77,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "n",
+      "code": "n",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 77,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "(uintptr_t)tb & 3",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 77,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.cast",
+      "signature": "",
+      "code": "(uintptr_t)tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.cast",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 77,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTTypeId",
+      "code": "uintptr_t",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 77,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 77,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "3",
+      "typeFullName": "int",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 77,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb = (TranslationBlock *)((uintptr_t)tb & ~3)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 79,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.cast",
+      "signature": "",
+      "code": "(TranslationBlock *)((uintptr_t)tb & ~3)",
+      "typeFullName": "<empty>",
+      "columnNumber": 14,
+      "order": 2,
+      "methodFullName": "<operator>.cast",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTTypeId",
+      "code": "TranslationBlock *",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 79,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "(uintptr_t)tb & ~3",
+      "typeFullName": "<empty>",
+      "columnNumber": 35,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.cast",
+      "signature": "",
+      "code": "(uintptr_t)tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 35,
+      "order": 1,
+      "methodFullName": "<operator>.cast",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTTypeId",
+      "code": "uintptr_t",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 79,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 79,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.not",
+      "signature": "",
+      "code": "~3",
+      "typeFullName": "<empty>",
+      "columnNumber": 51,
+      "order": 2,
+      "methodFullName": "<operator>.not",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "3",
+      "typeFullName": "int",
+      "columnNumber": 52,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 79,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb_next = tb->page_next[n]",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 81,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_next",
+      "code": "tb_next",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 81,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "tb->page_next[n]",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 2,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 81,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->page_next",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 81,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 81,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "page_next",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "page_next",
+      "lineNumber": 81,
+      "id": 63
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "n",
+      "code": "n",
+      "typeFullName": "int",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 81,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (n == 0)",
+      "columnNumber": 9,
+      "order": 4,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 85,
+      "id": 65
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "n == 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 85,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "n",
+      "code": "n",
+      "typeFullName": "int",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 85,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 18,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 85,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            /* NOTE: tb_end may be after the end of the page, but\n\n               it is not a problem */\n\n            tb_start = tb->page_addr[0] + (tb->pc & ~TARGET_PAGE_MASK);\n\n            tb_end = tb_start + tb->size;\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 85,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb_start = tb->page_addr[0] + (tb->pc & ~TARGET_PAGE_MASK)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_start",
+      "code": "tb_start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "tb->page_addr[0] + (tb->pc & ~TARGET_PAGE_MASK)",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 72,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "tb->page_addr[0]",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->page_addr",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "page_addr",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "page_addr",
+      "lineNumber": 91,
+      "id": 76
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 91,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "tb->pc & ~TARGET_PAGE_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 44,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->pc",
+      "typeFullName": "<empty>",
+      "columnNumber": 44,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 44,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 80,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "pc",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "pc",
+      "lineNumber": 91,
+      "id": 81
+    },
+    {
+      "name": "<operator>.not",
+      "signature": "",
+      "code": "~TARGET_PAGE_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 53,
+      "order": 2,
+      "methodFullName": "<operator>.not",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "TARGET_PAGE_MASK",
+      "code": "TARGET_PAGE_MASK",
+      "typeFullName": "ANY",
+      "columnNumber": 54,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 83,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb_end = tb_start + tb->size",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_end",
+      "code": "tb_end",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 93,
+      "id": 85,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "tb_start + tb->size",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 86,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_start",
+      "code": "tb_start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 93,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->size",
+      "typeFullName": "<empty>",
+      "columnNumber": 33,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 88,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 33,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 93,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "size",
+      "columnNumber": 33,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "size",
+      "lineNumber": 93,
+      "id": 90
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 16,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 95,
+      "id": 91
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            tb_start = tb->page_addr[1];\n\n            tb_end = tb_start + ((tb->pc + tb->size) & ~TARGET_PAGE_MASK);\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 95,
+      "id": 92,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb_start = tb->page_addr[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 97,
+      "id": 93,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_start",
+      "code": "tb_start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 97,
+      "id": 94,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectIndexAccess",
+      "signature": "",
+      "code": "tb->page_addr[1]",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 2,
+      "methodFullName": "<operator>.indirectIndexAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 97,
+      "id": 95,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->page_addr",
+      "typeFullName": "<empty>",
+      "columnNumber": 24,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 97,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 24,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 97,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "page_addr",
+      "columnNumber": 24,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "page_addr",
+      "lineNumber": 97,
+      "id": 98
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 97,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb_end = tb_start + ((tb->pc + tb->size) & ~TARGET_PAGE_MASK)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 100,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_end",
+      "code": "tb_end",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 101,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "tb_start + ((tb->pc + tb->size) & ~TARGET_PAGE_MASK)",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 102,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_start",
+      "code": "tb_start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 22,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 103,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "(tb->pc + tb->size) & ~TARGET_PAGE_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 104,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addition",
+      "signature": "",
+      "code": "tb->pc + tb->size",
+      "typeFullName": "<empty>",
+      "columnNumber": 35,
+      "order": 1,
+      "methodFullName": "<operator>.addition",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->pc",
+      "typeFullName": "<empty>",
+      "columnNumber": 35,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 35,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 107,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "pc",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "pc",
+      "lineNumber": 99,
+      "id": 108
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->size",
+      "typeFullName": "<empty>",
+      "columnNumber": 44,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 109,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 44,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "size",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "size",
+      "lineNumber": 99,
+      "id": 111
+    },
+    {
+      "name": "<operator>.not",
+      "signature": "",
+      "code": "~TARGET_PAGE_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 56,
+      "order": 2,
+      "methodFullName": "<operator>.not",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 99,
+      "id": 112,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "TARGET_PAGE_MASK",
+      "code": "TARGET_PAGE_MASK",
+      "typeFullName": "ANY",
+      "columnNumber": 57,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 99,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!(tb_end <= start || tb_start >= end))",
+      "columnNumber": 9,
+      "order": 5,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 103,
+      "id": 114
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!(tb_end <= start || tb_start >= end)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 103,
+      "id": 115,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.logicalOr",
+      "signature": "",
+      "code": "tb_end <= start || tb_start >= end",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.logicalOr",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 103,
+      "id": 116,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.lessEqualsThan",
+      "signature": "",
+      "code": "tb_end <= start",
+      "typeFullName": "<empty>",
+      "columnNumber": 15,
+      "order": 1,
+      "methodFullName": "<operator>.lessEqualsThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 103,
+      "id": 117,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_end",
+      "code": "tb_end",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 103,
+      "id": 118,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "start",
+      "code": "start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 103,
+      "id": 119,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.greaterEqualsThan",
+      "signature": "",
+      "code": "tb_start >= end",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 2,
+      "methodFullName": "<operator>.greaterEqualsThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 103,
+      "id": 120,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_start",
+      "code": "tb_start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 103,
+      "id": 121,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "end",
+      "code": "end",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 46,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 103,
+      "id": 122,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n#ifdef TARGET_HAS_PRECISE_SMC\n\n            if (current_tb_not_found) {\n\n                current_tb_not_found = 0;\n\n                current_tb = NULL;\n\n                if (cpu->mem_io_pc) {\n\n                    /* now we have a real cpu fault */\n\n                    current_tb = tb_find_pc(cpu->mem_io_pc);\n\n                }\n\n            }\n\n            if (current_tb == tb &&\n\n                (current_tb->cflags & CF_COUNT_MASK) != 1) {\n\n                /* If we are modifying the current TB, we must stop\n\n                its execution. We could be more precise by checking\n\n                that the modification is after the current PC, but it\n\n                would require a specialized function to partially\n\n                restore the CPU state */\n\n\n\n                current_tb_modified = 1;\n\n                cpu_restore_state_from_tb(cpu, current_tb, cpu->mem_io_pc);\n\n                cpu_get_tb_cpu_state(env, &current_pc, &current_cs_base,\n\n                                     &cu...",
+      "typeFullName": "void",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 103,
+      "id": 123,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "tb_phys_invalidate",
+      "signature": "",
+      "code": "tb_phys_invalidate(tb, -1)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "tb_phys_invalidate",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 151,
+      "id": 124,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 32,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 151,
+      "id": 125,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.minus",
+      "signature": "",
+      "code": "-1",
+      "typeFullName": "<empty>",
+      "columnNumber": 36,
+      "order": 2,
+      "methodFullName": "<operator>.minus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 151,
+      "id": 126,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 151,
+      "id": 127,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb = tb_next",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 6,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 155,
+      "id": 128,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 155,
+      "id": 129,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_next",
+      "code": "tb_next",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 14,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 155,
+      "id": 130,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (!p->first_tb)",
+      "columnNumber": 5,
+      "order": 13,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 163,
+      "id": 131
+    },
+    {
+      "name": "<operator>.logicalNot",
+      "signature": "",
+      "code": "!p->first_tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.logicalNot",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 163,
+      "id": 132,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "p->first_tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 163,
+      "id": 133,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "p",
+      "code": "p",
+      "typeFullName": "PageDesc*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 163,
+      "id": 134,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "first_tb",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "first_tb",
+      "lineNumber": 163,
+      "id": 135
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        invalidate_page_bitmap(p);\n\n        tlb_unprotect_code(start);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 163,
+      "id": 136,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "invalidate_page_bitmap",
+      "signature": "",
+      "code": "invalidate_page_bitmap(p)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "invalidate_page_bitmap",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 165,
+      "id": 137,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "p",
+      "code": "p",
+      "typeFullName": "PageDesc*",
+      "columnNumber": 32,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 165,
+      "id": 138,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "tlb_unprotect_code",
+      "signature": "",
+      "code": "tlb_unprotect_code(start)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "tlb_unprotect_code",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 167,
+      "id": 139,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "start",
+      "code": "start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 28,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 167,
+      "id": 140,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 5,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 141
+    },
+    {
+      "name": "start",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "tb_page_addr_t start",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 36,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 260
+    },
+    {
+      "name": "end",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "tb_page_addr_t end",
+      "typeFullName": "tb_page_addr_t",
+      "columnNumber": 58,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 261
+    },
+    {
+      "name": "is_cpu_write_access",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int is_cpu_write_access",
+      "typeFullName": "int",
+      "columnNumber": 36,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 3,
+      "id": 262
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 143
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      143
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      141
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      11,
+      17
+    ],
+    [
+      11,
+      18
+    ],
+    [
+      11,
+      19
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      11,
+      26
+    ],
+    [
+      11,
+      31
+    ],
+    [
+      11,
+      36
+    ],
+    [
+      11,
+      131
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      22
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      25
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      29
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      31,
+      33
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      35
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      40
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      40,
+      48
+    ],
+    [
+      40,
+      58
+    ],
+    [
+      40,
+      65
+    ],
+    [
+      40,
+      114
+    ],
+    [
+      40,
+      128
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      41,
+      43
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      47
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      44,
+      46
+    ],
+    [
+      48,
+      49
+    ],
+    [
+      48,
+      50
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      52
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      52,
+      56
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      53,
+      55
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      58,
+      60
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      60,
+      64
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      61,
+      63
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      65,
+      69
+    ],
+    [
+      65,
+      91
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      66,
+      68
+    ],
+    [
+      69,
+      70
+    ],
+    [
+      69,
+      84
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      70,
+      72
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      78
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      73,
+      77
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      74,
+      76
+    ],
+    [
+      78,
+      79
+    ],
+    [
+      78,
+      82
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      79,
+      81
+    ],
+    [
+      82,
+      83
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      84,
+      86
+    ],
+    [
+      86,
+      87
+    ],
+    [
+      86,
+      88
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      88,
+      90
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      92,
+      93
+    ],
+    [
+      92,
+      100
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      93,
+      95
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      95,
+      99
+    ],
+    [
+      96,
+      97
+    ],
+    [
+      96,
+      98
+    ],
+    [
+      100,
+      101
+    ],
+    [
+      100,
+      102
+    ],
+    [
+      102,
+      103
+    ],
+    [
+      102,
+      104
+    ],
+    [
+      104,
+      105
+    ],
+    [
+      104,
+      112
+    ],
+    [
+      105,
+      106
+    ],
+    [
+      105,
+      109
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      106,
+      108
+    ],
+    [
+      109,
+      110
+    ],
+    [
+      109,
+      111
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      114,
+      115
+    ],
+    [
+      114,
+      123
+    ],
+    [
+      115,
+      116
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      116,
+      120
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      117,
+      119
+    ],
+    [
+      120,
+      121
+    ],
+    [
+      120,
+      122
+    ],
+    [
+      123,
+      124
+    ],
+    [
+      124,
+      125
+    ],
+    [
+      124,
+      126
+    ],
+    [
+      126,
+      127
+    ],
+    [
+      128,
+      129
+    ],
+    [
+      128,
+      130
+    ],
+    [
+      131,
+      132
+    ],
+    [
+      131,
+      136
+    ],
+    [
+      132,
+      133
+    ],
+    [
+      133,
+      134
+    ],
+    [
+      133,
+      135
+    ],
+    [
+      136,
+      137
+    ],
+    [
+      136,
+      139
+    ],
+    [
+      137,
+      138
+    ],
+    [
+      139,
+      140
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      18,
+      19
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      20,
+      27
+    ],
+    [
+      31,
+      37
+    ],
+    [
+      22,
+      20
+    ],
+    [
+      27,
+      30
+    ],
+    [
+      27,
+      35
+    ],
+    [
+      33,
+      31
+    ],
+    [
+      37,
+      45
+    ],
+    [
+      37,
+      135
+    ],
+    [
+      132,
+      141
+    ],
+    [
+      132,
+      137
+    ],
+    [
+      23,
+      22
+    ],
+    [
+      30,
+      141
+    ],
+    [
+      35,
+      33
+    ],
+    [
+      41,
+      51
+    ],
+    [
+      48,
+      63
+    ],
+    [
+      58,
+      66
+    ],
+    [
+      128,
+      37
+    ],
+    [
+      133,
+      132
+    ],
+    [
+      137,
+      139
+    ],
+    [
+      139,
+      141
+    ],
+    [
+      43,
+      41
+    ],
+    [
+      50,
+      48
+    ],
+    [
+      60,
+      58
+    ],
+    [
+      66,
+      76
+    ],
+    [
+      66,
+      98
+    ],
+    [
+      115,
+      126
+    ],
+    [
+      115,
+      128
+    ],
+    [
+      135,
+      133
+    ],
+    [
+      44,
+      43
+    ],
+    [
+      51,
+      54
+    ],
+    [
+      52,
+      50
+    ],
+    [
+      61,
+      60
+    ],
+    [
+      70,
+      90
+    ],
+    [
+      84,
+      117
+    ],
+    [
+      116,
+      115
+    ],
+    [
+      124,
+      128
+    ],
+    [
+      45,
+      44
+    ],
+    [
+      53,
+      56
+    ],
+    [
+      56,
+      52
+    ],
+    [
+      63,
+      61
+    ],
+    [
+      72,
+      70
+    ],
+    [
+      86,
+      84
+    ],
+    [
+      93,
+      108
+    ],
+    [
+      100,
+      117
+    ],
+    [
+      117,
+      116
+    ],
+    [
+      117,
+      120
+    ],
+    [
+      120,
+      116
+    ],
+    [
+      126,
+      124
+    ],
+    [
+      54,
+      53
+    ],
+    [
+      73,
+      81
+    ],
+    [
+      78,
+      72
+    ],
+    [
+      88,
+      86
+    ],
+    [
+      95,
+      93
+    ],
+    [
+      102,
+      100
+    ],
+    [
+      74,
+      73
+    ],
+    [
+      79,
+      82
+    ],
+    [
+      82,
+      78
+    ],
+    [
+      90,
+      88
+    ],
+    [
+      96,
+      95
+    ],
+    [
+      104,
+      102
+    ],
+    [
+      76,
+      74
+    ],
+    [
+      81,
+      79
+    ],
+    [
+      98,
+      96
+    ],
+    [
+      105,
+      112
+    ],
+    [
+      112,
+      104
+    ],
+    [
+      106,
+      111
+    ],
+    [
+      109,
+      105
+    ],
+    [
+      108,
+      106
+    ],
+    [
+      111,
+      109
+    ],
+    [
+      7,
+      18
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      27,
+      30
+    ],
+    [
+      27,
+      37
+    ],
+    [
+      27,
+      132
+    ],
+    [
+      27,
+      35
+    ],
+    [
+      27,
+      33
+    ],
+    [
+      27,
+      135
+    ],
+    [
+      27,
+      133
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      37,
+      115
+    ],
+    [
+      37,
+      60
+    ],
+    [
+      37,
+      51
+    ],
+    [
+      37,
+      52
+    ],
+    [
+      37,
+      37
+    ],
+    [
+      37,
+      128
+    ],
+    [
+      37,
+      56
+    ],
+    [
+      37,
+      50
+    ],
+    [
+      37,
+      44
+    ],
+    [
+      37,
+      54
+    ],
+    [
+      37,
+      43
+    ],
+    [
+      37,
+      58
+    ],
+    [
+      37,
+      61
+    ],
+    [
+      37,
+      48
+    ],
+    [
+      37,
+      66
+    ],
+    [
+      37,
+      116
+    ],
+    [
+      37,
+      45
+    ],
+    [
+      37,
+      53
+    ],
+    [
+      37,
+      41
+    ],
+    [
+      37,
+      117
+    ],
+    [
+      37,
+      63
+    ],
+    [
+      132,
+      137
+    ],
+    [
+      132,
+      139
+    ],
+    [
+      66,
+      73
+    ],
+    [
+      66,
+      96
+    ],
+    [
+      66,
+      98
+    ],
+    [
+      66,
+      81
+    ],
+    [
+      66,
+      84
+    ],
+    [
+      66,
+      102
+    ],
+    [
+      66,
+      104
+    ],
+    [
+      66,
+      74
+    ],
+    [
+      66,
+      95
+    ],
+    [
+      66,
+      76
+    ],
+    [
+      66,
+      112
+    ],
+    [
+      66,
+      93
+    ],
+    [
+      66,
+      90
+    ],
+    [
+      66,
+      79
+    ],
+    [
+      66,
+      100
+    ],
+    [
+      66,
+      88
+    ],
+    [
+      66,
+      70
+    ],
+    [
+      66,
+      108
+    ],
+    [
+      66,
+      111
+    ],
+    [
+      66,
+      86
+    ],
+    [
+      66,
+      72
+    ],
+    [
+      66,
+      106
+    ],
+    [
+      66,
+      82
+    ],
+    [
+      66,
+      105
+    ],
+    [
+      66,
+      78
+    ],
+    [
+      66,
+      109
+    ],
+    [
+      115,
+      126
+    ],
+    [
+      115,
+      124
+    ],
+    [
+      117,
+      120
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      30,
+      141
+    ],
+    [
+      9,
+      141
+    ],
+    [
+      10,
+      141
+    ],
+    [
+      18,
+      141
+    ],
+    [
+      19,
+      141
+    ],
+    [
+      23,
+      141
+    ],
+    [
+      22,
+      141
+    ],
+    [
+      20,
+      141
+    ],
+    [
+      20,
+      141
+    ],
+    [
+      27,
+      141
+    ],
+    [
+      27,
+      141
+    ],
+    [
+      37,
+      141
+    ],
+    [
+      23,
+      141
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      18
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      22,
+      20
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      23,
+      22
+    ],
+    [
+      23,
+      22
+    ],
+    [
+      20,
+      27
+    ],
+    [
+      7,
+      27
+    ],
+    [
+      7,
+      30
+    ],
+    [
+      31,
+      37
+    ],
+    [
+      78,
+      37
+    ],
+    [
+      128,
+      37
+    ],
+    [
+      7,
+      37
+    ],
+    [
+      48,
+      37
+    ],
+    [
+      43,
+      41
+    ],
+    [
+      43,
+      41
+    ],
+    [
+      52,
+      48
+    ],
+    [
+      52,
+      48
+    ],
+    [
+      58,
+      128
+    ],
+    [
+      7,
+      128
+    ],
+    [
+      27,
+      132
+    ],
+    [
+      8,
+      23
+    ],
+    [
+      7,
+      23
+    ],
+    [
+      27,
+      137
+    ],
+    [
+      132,
+      137
+    ],
+    [
+      7,
+      137
+    ],
+    [
+      23,
+      139
+    ],
+    [
+      117,
+      139
+    ],
+    [
+      7,
+      139
+    ],
+    [
+      37,
+      43
+    ],
+    [
+      78,
+      43
+    ],
+    [
+      7,
+      43
+    ],
+    [
+      48,
+      43
+    ],
+    [
+      52,
+      50
+    ],
+    [
+      52,
+      50
+    ],
+    [
+      41,
+      66
+    ],
+    [
+      7,
+      66
+    ],
+    [
+      78,
+      70
+    ],
+    [
+      78,
+      70
+    ],
+    [
+      70,
+      84
+    ],
+    [
+      7,
+      84
+    ],
+    [
+      48,
+      84
+    ],
+    [
+      116,
+      115
+    ],
+    [
+      116,
+      115
+    ],
+    [
+      37,
+      44
+    ],
+    [
+      78,
+      44
+    ],
+    [
+      7,
+      44
+    ],
+    [
+      48,
+      44
+    ],
+    [
+      78,
+      52
+    ],
+    [
+      7,
+      52
+    ],
+    [
+      37,
+      52
+    ],
+    [
+      48,
+      52
+    ],
+    [
+      56,
+      52
+    ],
+    [
+      93,
+      100
+    ],
+    [
+      7,
+      100
+    ],
+    [
+      104,
+      100
+    ],
+    [
+      104,
+      100
+    ],
+    [
+      117,
+      116
+    ],
+    [
+      117,
+      116
+    ],
+    [
+      120,
+      116
+    ],
+    [
+      120,
+      116
+    ],
+    [
+      48,
+      124
+    ],
+    [
+      78,
+      124
+    ],
+    [
+      7,
+      124
+    ],
+    [
+      126,
+      124
+    ],
+    [
+      78,
+      53
+    ],
+    [
+      7,
+      53
+    ],
+    [
+      37,
+      53
+    ],
+    [
+      48,
+      53
+    ],
+    [
+      7,
+      56
+    ],
+    [
+      78,
+      72
+    ],
+    [
+      78,
+      72
+    ],
+    [
+      70,
+      86
+    ],
+    [
+      7,
+      86
+    ],
+    [
+      48,
+      86
+    ],
+    [
+      100,
+      117
+    ],
+    [
+      84,
+      117
+    ],
+    [
+      7,
+      117
+    ],
+    [
+      23,
+      117
+    ],
+    [
+      7,
+      120
+    ],
+    [
+      93,
+      120
+    ],
+    [
+      70,
+      120
+    ],
+    [
+      9,
+      120
+    ],
+    [
+      7,
+      126
+    ],
+    [
+      48,
+      78
+    ],
+    [
+      82,
+      78
+    ],
+    [
+      93,
+      102
+    ],
+    [
+      7,
+      102
+    ],
+    [
+      104,
+      102
+    ],
+    [
+      104,
+      102
+    ],
+    [
+      112,
+      82
+    ],
+    [
+      7,
+      82
+    ],
+    [
+      48,
+      104
+    ],
+    [
+      78,
+      104
+    ],
+    [
+      112,
+      104
+    ],
+    [
+      48,
+      105
+    ],
+    [
+      78,
+      105
+    ],
+    [
+      82,
+      112
+    ],
+    [
+      7,
+      112
+    ]
+  ]
+
+}

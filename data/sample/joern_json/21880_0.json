@@ -1,0 +1,3983 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 119,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "cpu_loop_exec_tb",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "cpu_loop_exec_tb",
+      "signature": "void cpu_loop_exec_tb (CPUState*,TranslationBlock*,TranslationBlock**,int*,SyncClocks*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 119,
+      "_label": "METHOD",
+      "code": "static inline void cpu_loop_exec_tb(CPUState *cpu, TranslationBlock *tb,\n\n                                    TranslationBlock **last_tb, int *tb_exit,\n\n                                    SyncClocks *sc)\n\n{\n\n    uintptr_t ret;\n\n    int32_t insns_left;\n\n\n\n    if (unlikely(atomic_read(&cpu->exit_request))) {\n\n        return;\n\n    }\n\n\n\n    trace_exec_tb(tb, tb->pc);\n\n    ret = cpu_tb_exec(cpu, tb);\n\n    tb = (TranslationBlock *)(ret & ~TB_EXIT_MASK);\n\n    *tb_exit = ret & TB_EXIT_MASK;\n\n    if (*tb_exit != TB_EXIT_REQUESTED) {\n\n        *last_tb = tb;\n\n        return;\n\n    }\n\n\n\n    *last_tb = NULL;\n\n    insns_left = atomic_read(&cpu->icount_decr.u32);\n\n    atomic_set(&cpu->icount_decr.u16.high, 0);\n\n    if (insns_left < 0) {\n\n        /* Something asked us to stop executing\n\n         * chained TBs; just continue round the main\n\n         * loop. Whatever requested the exit will also\n\n         * have set something else (eg exit_request or\n\n         * interrupt_request) which we will handl...",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "CPUState *cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "TranslationBlock *tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "last_tb",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "TranslationBlock **last_tb",
+      "typeFullName": "TranslationBlock**",
+      "columnNumber": 37,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 3,
+      "lineNumber": 3,
+      "id": 10
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_exit",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int *tb_exit",
+      "typeFullName": "int*",
+      "columnNumber": 65,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 4,
+      "lineNumber": 3,
+      "id": 11
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sc",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "SyncClocks *sc",
+      "typeFullName": "SyncClocks*",
+      "columnNumber": 37,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 5,
+      "lineNumber": 5,
+      "id": 12
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    uintptr_t ret;\n\n    int32_t insns_left;\n\n\n\n    if (unlikely(atomic_read(&cpu->exit_request))) {\n\n        return;\n\n    }\n\n\n\n    trace_exec_tb(tb, tb->pc);\n\n    ret = cpu_tb_exec(cpu, tb);\n\n    tb = (TranslationBlock *)(ret & ~TB_EXIT_MASK);\n\n    *tb_exit = ret & TB_EXIT_MASK;\n\n    if (*tb_exit != TB_EXIT_REQUESTED) {\n\n        *last_tb = tb;\n\n        return;\n\n    }\n\n\n\n    *last_tb = NULL;\n\n    insns_left = atomic_read(&cpu->icount_decr.u32);\n\n    atomic_set(&cpu->icount_decr.u16.high, 0);\n\n    if (insns_left < 0) {\n\n        /* Something asked us to stop executing\n\n         * chained TBs; just continue round the main\n\n         * loop. Whatever requested the exit will also\n\n         * have set something else (eg exit_request or\n\n         * interrupt_request) which we will handle\n\n         * next time around the loop.  But we need to\n\n         * ensure the zeroing of tcg_exit_req (see cpu_tb_exec)\n\n         * comes before the next read of cpu->exit_request\n\n         * or cpu->inte...",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 6,
+      "_label": "BLOCK",
+      "lineNumber": 7,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "typeFullName": "uintptr_t",
+      "columnNumber": 15,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "uintptr_t ret",
+      "lineNumber": 9,
+      "id": 14
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int32_t insns_left",
+      "lineNumber": 11,
+      "id": 15
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (unlikely(atomic_read(&cpu->exit_request)))",
+      "columnNumber": 5,
+      "order": 3,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 15,
+      "id": 16
+    },
+    {
+      "name": "unlikely",
+      "signature": "",
+      "code": "unlikely(atomic_read(&cpu->exit_request))",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "unlikely",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "atomic_read",
+      "signature": "",
+      "code": "atomic_read(&cpu->exit_request)",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 1,
+      "methodFullName": "atomic_read",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&cpu->exit_request",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 19,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->exit_request",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 15,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "exit_request",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "exit_request",
+      "lineNumber": 15,
+      "id": 22
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        return;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 15,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return;",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 17,
+      "id": 24
+    },
+    {
+      "name": "trace_exec_tb",
+      "signature": "",
+      "code": "trace_exec_tb(tb, tb->pc)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 4,
+      "methodFullName": "trace_exec_tb",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "tb->pc",
+      "typeFullName": "<empty>",
+      "columnNumber": 23,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "pc",
+      "columnNumber": 23,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "pc",
+      "lineNumber": 23,
+      "id": 29
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "ret = cpu_tb_exec(cpu, tb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 5,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "uintptr_t",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 31,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "cpu_tb_exec",
+      "signature": "",
+      "code": "cpu_tb_exec(cpu, tb)",
+      "typeFullName": "<empty>",
+      "columnNumber": 11,
+      "order": 2,
+      "methodFullName": "cpu_tb_exec",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 25,
+      "id": 32,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "tb = (TranslationBlock *)(ret & ~TB_EXIT_MASK)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 6,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.cast",
+      "signature": "",
+      "code": "(TranslationBlock *)(ret & ~TB_EXIT_MASK)",
+      "typeFullName": "<empty>",
+      "columnNumber": 10,
+      "order": 2,
+      "methodFullName": "<operator>.cast",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 37,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTTypeId",
+      "code": "TranslationBlock *",
+      "typeFullName": "<empty>",
+      "columnNumber": 11,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 27,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "ret & ~TB_EXIT_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "uintptr_t",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.not",
+      "signature": "",
+      "code": "~TB_EXIT_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 37,
+      "order": 2,
+      "methodFullName": "<operator>.not",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "TB_EXIT_MASK",
+      "code": "TB_EXIT_MASK",
+      "typeFullName": "ANY",
+      "columnNumber": 38,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 42,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*tb_exit = ret & TB_EXIT_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 7,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 43,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirection",
+      "signature": "",
+      "code": "*tb_exit",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirection",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_exit",
+      "code": "tb_exit",
+      "typeFullName": "int*",
+      "columnNumber": 6,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.and",
+      "signature": "",
+      "code": "ret & TB_EXIT_MASK",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 2,
+      "methodFullName": "<operator>.and",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 29,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "ret",
+      "code": "ret",
+      "typeFullName": "uintptr_t",
+      "columnNumber": 16,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "TB_EXIT_MASK",
+      "code": "TB_EXIT_MASK",
+      "typeFullName": "ANY",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 29,
+      "id": 48,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (*tb_exit != TB_EXIT_REQUESTED)",
+      "columnNumber": 5,
+      "order": 8,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 31,
+      "id": 49
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "*tb_exit != TB_EXIT_REQUESTED",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirection",
+      "signature": "",
+      "code": "*tb_exit",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirection",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 31,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb_exit",
+      "code": "tb_exit",
+      "typeFullName": "int*",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "TB_EXIT_REQUESTED",
+      "code": "TB_EXIT_REQUESTED",
+      "typeFullName": "ANY",
+      "columnNumber": 21,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 31,
+      "id": 53,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        *last_tb = tb;\n\n        return;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 40,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 31,
+      "id": 54,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*last_tb = tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirection",
+      "signature": "",
+      "code": "*last_tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirection",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 33,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "last_tb",
+      "code": "last_tb",
+      "typeFullName": "TranslationBlock**",
+      "columnNumber": 10,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 20,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "code": "return;",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 35,
+      "id": 59
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "*last_tb = NULL",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 9,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirection",
+      "signature": "",
+      "code": "*last_tb",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 1,
+      "methodFullName": "<operator>.indirection",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 41,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "last_tb",
+      "code": "last_tb",
+      "typeFullName": "TranslationBlock**",
+      "columnNumber": 6,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 62,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "NULL",
+      "code": "NULL",
+      "typeFullName": "ANY",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 41,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "insns_left = atomic_read(&cpu->icount_decr.u32)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 10,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 65,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "atomic_read",
+      "signature": "",
+      "code": "atomic_read(&cpu->icount_decr.u32)",
+      "typeFullName": "<empty>",
+      "columnNumber": 18,
+      "order": 2,
+      "methodFullName": "atomic_read",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&cpu->icount_decr.u32",
+      "typeFullName": "<empty>",
+      "columnNumber": 30,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr.u32",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 43,
+      "id": 69,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 43,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "icount_decr",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "icount_decr",
+      "lineNumber": 43,
+      "id": 71
+    },
+    {
+      "code": "u32",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "u32",
+      "lineNumber": 43,
+      "id": 72
+    },
+    {
+      "name": "atomic_set",
+      "signature": "",
+      "code": "atomic_set(&cpu->icount_decr.u16.high, 0)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 11,
+      "methodFullName": "atomic_set",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.addressOf",
+      "signature": "",
+      "code": "&cpu->icount_decr.u16.high",
+      "typeFullName": "<empty>",
+      "columnNumber": 16,
+      "order": 1,
+      "methodFullName": "<operator>.addressOf",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr.u16.high",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr.u16",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 76,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr",
+      "typeFullName": "<empty>",
+      "columnNumber": 17,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 17,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "icount_decr",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "icount_decr",
+      "lineNumber": 45,
+      "id": 79
+    },
+    {
+      "code": "u16",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "u16",
+      "lineNumber": 45,
+      "id": 80
+    },
+    {
+      "code": "high",
+      "columnNumber": 17,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "high",
+      "lineNumber": 45,
+      "id": 81
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 44,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 45,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (insns_left < 0)",
+      "columnNumber": 5,
+      "order": 12,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 47,
+      "id": 83
+    },
+    {
+      "name": "<operator>.lessThan",
+      "signature": "",
+      "code": "insns_left < 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.lessThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 85,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 47,
+      "id": 86,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        /* Something asked us to stop executing\n\n         * chained TBs; just continue round the main\n\n         * loop. Whatever requested the exit will also\n\n         * have set something else (eg exit_request or\n\n         * interrupt_request) which we will handle\n\n         * next time around the loop.  But we need to\n\n         * ensure the zeroing of tcg_exit_req (see cpu_tb_exec)\n\n         * comes before the next read of cpu->exit_request\n\n         * or cpu->interrupt_request.\n\n         */\n\n        smp_mb();\n\n        return;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 25,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 47,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "smp_mb",
+      "signature": "",
+      "code": "smp_mb()",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "smp_mb",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 69,
+      "id": 88,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "code": "return;",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 71,
+      "id": 89
+    },
+    {
+      "name": "assert",
+      "signature": "",
+      "code": "assert(use_icount)",
+      "typeFullName": "<empty>",
+      "columnNumber": 5,
+      "order": 13,
+      "methodFullName": "assert",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 79,
+      "id": 90,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "use_icount",
+      "code": "use_icount",
+      "typeFullName": "ANY",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 79,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (cpu->icount_extra)",
+      "columnNumber": 5,
+      "order": 14,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 83,
+      "id": 92
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->icount_extra",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 83,
+      "id": 93,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 83,
+      "id": 94,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "icount_extra",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "icount_extra",
+      "lineNumber": 83,
+      "id": 95
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        /* Refill decrementer and continue execution.  */\n\n        cpu->icount_extra += insns_left;\n\n        insns_left = MIN(0xffff, cpu->icount_extra);\n\n        cpu->icount_extra -= insns_left;\n\n        cpu->icount_decr.u16.low = insns_left;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 28,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 83,
+      "id": 96,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignmentPlus",
+      "signature": "",
+      "code": "cpu->icount_extra += insns_left",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.assignmentPlus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 87,
+      "id": 97,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->icount_extra",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 87,
+      "id": 98,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 87,
+      "id": 99,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "icount_extra",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "icount_extra",
+      "lineNumber": 87,
+      "id": 100
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 87,
+      "id": 101,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "insns_left = MIN(0xffff, cpu->icount_extra)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 89,
+      "id": 102,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 89,
+      "id": 103,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "MIN",
+      "signature": "",
+      "code": "MIN(0xffff, cpu->icount_extra)",
+      "typeFullName": "<empty>",
+      "columnNumber": 22,
+      "order": 2,
+      "methodFullName": "MIN",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 89,
+      "id": 104,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0xffff",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "LITERAL",
+      "lineNumber": 89,
+      "id": 105,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->icount_extra",
+      "typeFullName": "<empty>",
+      "columnNumber": 34,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 89,
+      "id": 106,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 34,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 89,
+      "id": 107,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "icount_extra",
+      "columnNumber": 34,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "icount_extra",
+      "lineNumber": 89,
+      "id": 108
+    },
+    {
+      "name": "<operator>.assignmentMinus",
+      "signature": "",
+      "code": "cpu->icount_extra -= insns_left",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "<operator>.assignmentMinus",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 109,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->icount_extra",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 91,
+      "id": 110,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 111,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "icount_extra",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "icount_extra",
+      "lineNumber": 91,
+      "id": 112
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 91,
+      "id": 113,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "cpu->icount_decr.u16.low = insns_left",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 114,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr.u16.low",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 115,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.fieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr.u16",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.fieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 116,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->icount_decr",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 93,
+      "id": 117,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 93,
+      "id": 118,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "icount_decr",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "icount_decr",
+      "lineNumber": 93,
+      "id": 119
+    },
+    {
+      "code": "u16",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "u16",
+      "lineNumber": 93,
+      "id": 120
+    },
+    {
+      "code": "low",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "low",
+      "lineNumber": 93,
+      "id": 121
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 36,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 93,
+      "id": 122,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTCompoundStatement",
+      "code": "else",
+      "columnNumber": 12,
+      "order": 3,
+      "controlStructureType": "ELSE",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 95,
+      "id": 123
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n        /* Execute any remaining instructions, then let the main loop\n\n         * handle the next event.\n\n         */\n\n        if (insns_left > 0) {\n\n            cpu_exec_nocache(cpu, insns_left, tb, false);\n\n            align_clocks(sc, cpu);\n\n        }\n\n        cpu->exception_index = EXCP_INTERRUPT;\n\n        cpu_loop_exit(cpu);\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 95,
+      "id": 124,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTIfStatement",
+      "code": "if (insns_left > 0)",
+      "columnNumber": 9,
+      "order": 1,
+      "controlStructureType": "IF",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 103,
+      "id": 125
+    },
+    {
+      "name": "<operator>.greaterThan",
+      "signature": "",
+      "code": "insns_left > 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.greaterThan",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 103,
+      "id": 126,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 103,
+      "id": 127,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 103,
+      "id": 128,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n            cpu_exec_nocache(cpu, insns_left, tb, false);\n\n            align_clocks(sc, cpu);\n\n        }",
+      "typeFullName": "void",
+      "columnNumber": 29,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 103,
+      "id": 129,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "cpu_exec_nocache",
+      "signature": "",
+      "code": "cpu_exec_nocache(cpu, insns_left, tb, false)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "cpu_exec_nocache",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 105,
+      "id": 130,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 30,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 105,
+      "id": 131,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "insns_left",
+      "code": "insns_left",
+      "typeFullName": "int32_t",
+      "columnNumber": 35,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 105,
+      "id": 132,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "tb",
+      "code": "tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 47,
+      "order": 3,
+      "_label": "IDENTIFIER",
+      "lineNumber": 105,
+      "id": 133,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 3
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "false",
+      "code": "false",
+      "typeFullName": "ANY",
+      "columnNumber": 51,
+      "order": 4,
+      "_label": "IDENTIFIER",
+      "lineNumber": 105,
+      "id": 134,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 4
+    },
+    {
+      "name": "align_clocks",
+      "signature": "",
+      "code": "align_clocks(sc, cpu)",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 2,
+      "methodFullName": "align_clocks",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 107,
+      "id": 135,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sc",
+      "code": "sc",
+      "typeFullName": "SyncClocks*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 107,
+      "id": 136,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 30,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 107,
+      "id": 137,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "cpu->exception_index = EXCP_INTERRUPT",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 2,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 138,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "cpu->exception_index",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 111,
+      "id": 139,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 140,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "exception_index",
+      "columnNumber": 9,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "exception_index",
+      "lineNumber": 111,
+      "id": 141
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "EXCP_INTERRUPT",
+      "code": "EXCP_INTERRUPT",
+      "typeFullName": "ANY",
+      "columnNumber": 32,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 111,
+      "id": 142,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "cpu_loop_exit",
+      "signature": "",
+      "code": "cpu_loop_exit(cpu)",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "cpu_loop_exit",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 113,
+      "id": 143,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "cpu",
+      "code": "cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 23,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 113,
+      "id": 144,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 7,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 145
+    },
+    {
+      "name": "cpu",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "CPUState *cpu",
+      "typeFullName": "CPUState*",
+      "columnNumber": 37,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 290
+    },
+    {
+      "name": "tb",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "TranslationBlock *tb",
+      "typeFullName": "TranslationBlock*",
+      "columnNumber": 52,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 291
+    },
+    {
+      "name": "last_tb",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "TranslationBlock **last_tb",
+      "typeFullName": "TranslationBlock**",
+      "columnNumber": 37,
+      "order": 3,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 3,
+      "lineNumber": 3,
+      "id": 292
+    },
+    {
+      "name": "tb_exit",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "int *tb_exit",
+      "typeFullName": "int*",
+      "columnNumber": 65,
+      "order": 4,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 4,
+      "lineNumber": 3,
+      "id": 293
+    },
+    {
+      "name": "sc",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "SyncClocks *sc",
+      "typeFullName": "SyncClocks*",
+      "columnNumber": 37,
+      "order": 5,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 5,
+      "lineNumber": 5,
+      "id": 294
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 147
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      147
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      145
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      13,
+      25
+    ],
+    [
+      13,
+      30
+    ],
+    [
+      13,
+      35
+    ],
+    [
+      13,
+      43
+    ],
+    [
+      13,
+      49
+    ],
+    [
+      13,
+      60
+    ],
+    [
+      13,
+      64
+    ],
+    [
+      13,
+      73
+    ],
+    [
+      13,
+      83
+    ],
+    [
+      13,
+      90
+    ],
+    [
+      13,
+      92
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      23
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      22
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      25,
+      27
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      29
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      30,
+      32
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      32,
+      34
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      35,
+      37
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      39,
+      41
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      46
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      46,
+      47
+    ],
+    [
+      46,
+      48
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      49,
+      54
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      53
+    ],
+    [
+      51,
+      52
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      54,
+      59
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      58
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      60,
+      63
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      64,
+      66
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      68,
+      69
+    ],
+    [
+      68,
+      72
+    ],
+    [
+      69,
+      70
+    ],
+    [
+      69,
+      71
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      73,
+      82
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      75,
+      76
+    ],
+    [
+      75,
+      81
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      76,
+      80
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      77,
+      79
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      83,
+      87
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      84,
+      86
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      87,
+      89
+    ],
+    [
+      90,
+      91
+    ],
+    [
+      92,
+      93
+    ],
+    [
+      92,
+      96
+    ],
+    [
+      92,
+      123
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      93,
+      95
+    ],
+    [
+      96,
+      97
+    ],
+    [
+      96,
+      102
+    ],
+    [
+      96,
+      109
+    ],
+    [
+      96,
+      114
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      97,
+      101
+    ],
+    [
+      98,
+      99
+    ],
+    [
+      98,
+      100
+    ],
+    [
+      102,
+      103
+    ],
+    [
+      102,
+      104
+    ],
+    [
+      104,
+      105
+    ],
+    [
+      104,
+      106
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      106,
+      108
+    ],
+    [
+      109,
+      110
+    ],
+    [
+      109,
+      113
+    ],
+    [
+      110,
+      111
+    ],
+    [
+      110,
+      112
+    ],
+    [
+      114,
+      115
+    ],
+    [
+      114,
+      122
+    ],
+    [
+      115,
+      116
+    ],
+    [
+      115,
+      121
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      116,
+      120
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      117,
+      119
+    ],
+    [
+      123,
+      124
+    ],
+    [
+      124,
+      125
+    ],
+    [
+      124,
+      138
+    ],
+    [
+      124,
+      143
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      125,
+      129
+    ],
+    [
+      126,
+      127
+    ],
+    [
+      126,
+      128
+    ],
+    [
+      129,
+      130
+    ],
+    [
+      129,
+      135
+    ],
+    [
+      130,
+      131
+    ],
+    [
+      130,
+      132
+    ],
+    [
+      130,
+      133
+    ],
+    [
+      130,
+      134
+    ],
+    [
+      135,
+      136
+    ],
+    [
+      135,
+      137
+    ],
+    [
+      138,
+      139
+    ],
+    [
+      138,
+      142
+    ],
+    [
+      139,
+      140
+    ],
+    [
+      139,
+      141
+    ],
+    [
+      143,
+      144
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      25,
+      32
+    ],
+    [
+      30,
+      38
+    ],
+    [
+      35,
+      44
+    ],
+    [
+      43,
+      51
+    ],
+    [
+      60,
+      71
+    ],
+    [
+      64,
+      79
+    ],
+    [
+      73,
+      84
+    ],
+    [
+      90,
+      95
+    ],
+    [
+      17,
+      24
+    ],
+    [
+      17,
+      29
+    ],
+    [
+      27,
+      25
+    ],
+    [
+      32,
+      30
+    ],
+    [
+      37,
+      35
+    ],
+    [
+      44,
+      46
+    ],
+    [
+      46,
+      43
+    ],
+    [
+      50,
+      56
+    ],
+    [
+      50,
+      61
+    ],
+    [
+      61,
+      60
+    ],
+    [
+      66,
+      64
+    ],
+    [
+      74,
+      73
+    ],
+    [
+      84,
+      88
+    ],
+    [
+      84,
+      90
+    ],
+    [
+      93,
+      100
+    ],
+    [
+      93,
+      126
+    ],
+    [
+      18,
+      17
+    ],
+    [
+      24,
+      145
+    ],
+    [
+      29,
+      27
+    ],
+    [
+      38,
+      41
+    ],
+    [
+      39,
+      37
+    ],
+    [
+      51,
+      50
+    ],
+    [
+      55,
+      59
+    ],
+    [
+      59,
+      145
+    ],
+    [
+      67,
+      66
+    ],
+    [
+      75,
+      74
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      89,
+      145
+    ],
+    [
+      95,
+      93
+    ],
+    [
+      97,
+      108
+    ],
+    [
+      102,
+      112
+    ],
+    [
+      109,
+      119
+    ],
+    [
+      114,
+      145
+    ],
+    [
+      19,
+      18
+    ],
+    [
+      41,
+      39
+    ],
+    [
+      56,
+      55
+    ],
+    [
+      68,
+      67
+    ],
+    [
+      76,
+      81
+    ],
+    [
+      81,
+      75
+    ],
+    [
+      98,
+      97
+    ],
+    [
+      104,
+      102
+    ],
+    [
+      110,
+      109
+    ],
+    [
+      115,
+      114
+    ],
+    [
+      138,
+      143
+    ],
+    [
+      143,
+      145
+    ],
+    [
+      20,
+      19
+    ],
+    [
+      69,
+      72
+    ],
+    [
+      72,
+      68
+    ],
+    [
+      77,
+      80
+    ],
+    [
+      80,
+      76
+    ],
+    [
+      100,
+      98
+    ],
+    [
+      106,
+      104
+    ],
+    [
+      112,
+      110
+    ],
+    [
+      116,
+      121
+    ],
+    [
+      121,
+      115
+    ],
+    [
+      126,
+      130
+    ],
+    [
+      126,
+      141
+    ],
+    [
+      139,
+      138
+    ],
+    [
+      22,
+      20
+    ],
+    [
+      71,
+      69
+    ],
+    [
+      79,
+      77
+    ],
+    [
+      108,
+      106
+    ],
+    [
+      117,
+      120
+    ],
+    [
+      120,
+      116
+    ],
+    [
+      130,
+      135
+    ],
+    [
+      135,
+      141
+    ],
+    [
+      141,
+      139
+    ],
+    [
+      119,
+      117
+    ],
+    [
+      7,
+      22
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      17,
+      30
+    ],
+    [
+      17,
+      51
+    ],
+    [
+      17,
+      37
+    ],
+    [
+      17,
+      38
+    ],
+    [
+      17,
+      25
+    ],
+    [
+      17,
+      27
+    ],
+    [
+      17,
+      50
+    ],
+    [
+      17,
+      44
+    ],
+    [
+      17,
+      35
+    ],
+    [
+      17,
+      43
+    ],
+    [
+      17,
+      24
+    ],
+    [
+      17,
+      32
+    ],
+    [
+      17,
+      46
+    ],
+    [
+      17,
+      29
+    ],
+    [
+      17,
+      41
+    ],
+    [
+      17,
+      39
+    ],
+    [
+      50,
+      68
+    ],
+    [
+      50,
+      60
+    ],
+    [
+      50,
+      73
+    ],
+    [
+      50,
+      77
+    ],
+    [
+      50,
+      64
+    ],
+    [
+      50,
+      75
+    ],
+    [
+      50,
+      81
+    ],
+    [
+      50,
+      84
+    ],
+    [
+      50,
+      56
+    ],
+    [
+      50,
+      69
+    ],
+    [
+      50,
+      67
+    ],
+    [
+      50,
+      74
+    ],
+    [
+      50,
+      76
+    ],
+    [
+      50,
+      59
+    ],
+    [
+      50,
+      79
+    ],
+    [
+      50,
+      80
+    ],
+    [
+      50,
+      61
+    ],
+    [
+      50,
+      66
+    ],
+    [
+      50,
+      72
+    ],
+    [
+      50,
+      71
+    ],
+    [
+      50,
+      55
+    ],
+    [
+      84,
+      95
+    ],
+    [
+      84,
+      93
+    ],
+    [
+      84,
+      90
+    ],
+    [
+      84,
+      88
+    ],
+    [
+      84,
+      89
+    ],
+    [
+      93,
+      115
+    ],
+    [
+      93,
+      98
+    ],
+    [
+      93,
+      120
+    ],
+    [
+      93,
+      102
+    ],
+    [
+      93,
+      114
+    ],
+    [
+      93,
+      104
+    ],
+    [
+      93,
+      119
+    ],
+    [
+      93,
+      121
+    ],
+    [
+      93,
+      97
+    ],
+    [
+      93,
+      112
+    ],
+    [
+      93,
+      138
+    ],
+    [
+      93,
+      100
+    ],
+    [
+      93,
+      139
+    ],
+    [
+      93,
+      108
+    ],
+    [
+      93,
+      141
+    ],
+    [
+      93,
+      116
+    ],
+    [
+      93,
+      106
+    ],
+    [
+      93,
+      143
+    ],
+    [
+      93,
+      126
+    ],
+    [
+      93,
+      110
+    ],
+    [
+      93,
+      117
+    ],
+    [
+      93,
+      109
+    ],
+    [
+      126,
+      130
+    ],
+    [
+      126,
+      135
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      24,
+      145
+    ],
+    [
+      59,
+      145
+    ],
+    [
+      89,
+      145
+    ],
+    [
+      8,
+      145
+    ],
+    [
+      9,
+      145
+    ],
+    [
+      10,
+      145
+    ],
+    [
+      11,
+      145
+    ],
+    [
+      12,
+      145
+    ],
+    [
+      18,
+      145
+    ],
+    [
+      17,
+      145
+    ],
+    [
+      17,
+      145
+    ],
+    [
+      50,
+      145
+    ],
+    [
+      60,
+      145
+    ],
+    [
+      138,
+      145
+    ],
+    [
+      90,
+      145
+    ],
+    [
+      130,
+      145
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      32,
+      30
+    ],
+    [
+      32,
+      30
+    ],
+    [
+      39,
+      35
+    ],
+    [
+      39,
+      35
+    ],
+    [
+      46,
+      43
+    ],
+    [
+      46,
+      43
+    ],
+    [
+      7,
+      60
+    ],
+    [
+      66,
+      64
+    ],
+    [
+      9,
+      25
+    ],
+    [
+      7,
+      25
+    ],
+    [
+      7,
+      73
+    ],
+    [
+      7,
+      90
+    ],
+    [
+      18,
+      17
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      7,
+      32
+    ],
+    [
+      25,
+      32
+    ],
+    [
+      25,
+      32
+    ],
+    [
+      39,
+      37
+    ],
+    [
+      39,
+      37
+    ],
+    [
+      39,
+      46
+    ],
+    [
+      7,
+      46
+    ],
+    [
+      41,
+      46
+    ],
+    [
+      43,
+      50
+    ],
+    [
+      7,
+      50
+    ],
+    [
+      25,
+      55
+    ],
+    [
+      35,
+      55
+    ],
+    [
+      7,
+      55
+    ],
+    [
+      7,
+      59
+    ],
+    [
+      64,
+      84
+    ],
+    [
+      7,
+      84
+    ],
+    [
+      7,
+      88
+    ],
+    [
+      7,
+      89
+    ],
+    [
+      84,
+      97
+    ],
+    [
+      7,
+      97
+    ],
+    [
+      104,
+      102
+    ],
+    [
+      104,
+      102
+    ],
+    [
+      102,
+      109
+    ],
+    [
+      7,
+      109
+    ],
+    [
+      7,
+      114
+    ],
+    [
+      102,
+      114
+    ],
+    [
+      8,
+      18
+    ],
+    [
+      30,
+      39
+    ],
+    [
+      7,
+      39
+    ],
+    [
+      41,
+      39
+    ],
+    [
+      32,
+      97
+    ],
+    [
+      32,
+      109
+    ],
+    [
+      104,
+      109
+    ],
+    [
+      7,
+      138
+    ],
+    [
+      7,
+      41
+    ],
+    [
+      7,
+      104
+    ],
+    [
+      32,
+      104
+    ],
+    [
+      97,
+      104
+    ],
+    [
+      32,
+      143
+    ],
+    [
+      135,
+      143
+    ],
+    [
+      138,
+      143
+    ],
+    [
+      7,
+      143
+    ],
+    [
+      8,
+      143
+    ],
+    [
+      84,
+      126
+    ],
+    [
+      7,
+      126
+    ],
+    [
+      32,
+      130
+    ],
+    [
+      7,
+      130
+    ],
+    [
+      8,
+      130
+    ],
+    [
+      126,
+      130
+    ],
+    [
+      25,
+      130
+    ],
+    [
+      35,
+      130
+    ],
+    [
+      12,
+      135
+    ],
+    [
+      7,
+      135
+    ],
+    [
+      130,
+      135
+    ],
+    [
+      8,
+      135
+    ]
+  ]
+
+}

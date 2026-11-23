@@ -1,0 +1,2478 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 55,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "audio_pcm_info_eq",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "audio_pcm_info_eq",
+      "signature": "int audio_pcm_info_eq (audio_pcm_info*,audsettings_t*)",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 55,
+      "_label": "METHOD",
+      "code": "static int audio_pcm_info_eq (struct audio_pcm_info *info, audsettings_t *as)\n\n{\n\n    int bits = 8, sign = 0;\n\n\n\n    switch (as->fmt) {\n\n    case AUD_FMT_S8:\n\n        sign = 1;\n\n    case AUD_FMT_U8:\n\n        break;\n\n\n\n    case AUD_FMT_S16:\n\n        sign = 1;\n\n    case AUD_FMT_U16:\n\n        bits = 16;\n\n        break;\n\n\n\n    case AUD_FMT_S32:\n\n        sign = 1;\n\n    case AUD_FMT_U32:\n\n        bits = 32;\n\n        break;\n\n    }\n\n    return info->freq == as->freq\n\n        && info->nchannels == as->nchannels\n\n        && info->sign == sign\n\n        && info->bits == bits\n\n        && info->swap_endianness == (as->endianness != AUDIO_HOST_ENDIANNESS);\n\n}",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 7,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "info",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "struct audio_pcm_info *info",
+      "typeFullName": "audio_pcm_info*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 1,
+      "lineNumber": 1,
+      "id": 8
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "as",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "audsettings_t *as",
+      "typeFullName": "audsettings_t*",
+      "columnNumber": 60,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_IN",
+      "possibleTypes": [
+        
+      ],
+      "index": 2,
+      "lineNumber": 1,
+      "id": 9
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    int bits = 8, sign = 0;\n\n\n\n    switch (as->fmt) {\n\n    case AUD_FMT_S8:\n\n        sign = 1;\n\n    case AUD_FMT_U8:\n\n        break;\n\n\n\n    case AUD_FMT_S16:\n\n        sign = 1;\n\n    case AUD_FMT_U16:\n\n        bits = 16;\n\n        break;\n\n\n\n    case AUD_FMT_S32:\n\n        sign = 1;\n\n    case AUD_FMT_U32:\n\n        bits = 32;\n\n        break;\n\n    }\n\n    return info->freq == as->freq\n\n        && info->nchannels == as->nchannels\n\n        && info->sign == sign\n\n        && info->bits == bits\n\n        && info->swap_endianness == (as->endianness != AUDIO_HOST_ENDIANNESS);\n\n}",
+      "typeFullName": "void",
+      "columnNumber": 1,
+      "order": 3,
+      "_label": "BLOCK",
+      "lineNumber": 3,
+      "id": 10,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bits",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int bits",
+      "lineNumber": 5,
+      "id": 11
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sign",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 2,
+      "_label": "LOCAL",
+      "possibleTypes": [
+        
+      ],
+      "code": "int sign",
+      "lineNumber": 5,
+      "id": 12
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "bits = 8",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 13,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bits",
+      "code": "bits",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 14,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "8",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 15,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "sign = 0",
+      "typeFullName": "<empty>",
+      "columnNumber": 19,
+      "order": 4,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 5,
+      "id": 16,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sign",
+      "code": "sign",
+      "typeFullName": "int",
+      "columnNumber": 19,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 5,
+      "id": 17,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "0",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 5,
+      "id": 18,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTSwitchStatement",
+      "code": "switch(as->fmt)",
+      "columnNumber": 5,
+      "order": 5,
+      "controlStructureType": "SWITCH",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 9,
+      "id": 19
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "as->fmt",
+      "typeFullName": "<empty>",
+      "columnNumber": 13,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 9,
+      "id": 20,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "as",
+      "code": "as",
+      "typeFullName": "audsettings_t*",
+      "columnNumber": 13,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 9,
+      "id": 21,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "fmt",
+      "columnNumber": 13,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "fmt",
+      "lineNumber": 9,
+      "id": 22
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "{\n\n    case AUD_FMT_S8:\n\n        sign = 1;\n\n    case AUD_FMT_U8:\n\n        break;\n\n\n\n    case AUD_FMT_S16:\n\n        sign = 1;\n\n    case AUD_FMT_U16:\n\n        bits = 16;\n\n        break;\n\n\n\n    case AUD_FMT_S32:\n\n        sign = 1;\n\n    case AUD_FMT_U32:\n\n        bits = 32;\n\n        break;\n\n    }",
+      "typeFullName": "void",
+      "columnNumber": 22,
+      "order": 2,
+      "_label": "BLOCK",
+      "lineNumber": 9,
+      "id": 23,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "case",
+      "parserTypeName": "CASTCaseStatement",
+      "code": "case AUD_FMT_S8:",
+      "columnNumber": 5,
+      "order": 1,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 11,
+      "id": 24
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "AUD_FMT_S8",
+      "code": "AUD_FMT_S8",
+      "typeFullName": "ANY",
+      "columnNumber": 10,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 11,
+      "id": 25,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "sign = 1",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 3,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 13,
+      "id": 26,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sign",
+      "code": "sign",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 13,
+      "id": 27,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 13,
+      "id": 28,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "case",
+      "parserTypeName": "CASTCaseStatement",
+      "code": "case AUD_FMT_U8:",
+      "columnNumber": 5,
+      "order": 4,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 15,
+      "id": 29
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "AUD_FMT_U8",
+      "code": "AUD_FMT_U8",
+      "typeFullName": "ANY",
+      "columnNumber": 10,
+      "order": 5,
+      "_label": "IDENTIFIER",
+      "lineNumber": 15,
+      "id": 30,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "parserTypeName": "CASTBreakStatement",
+      "code": "break;",
+      "columnNumber": 9,
+      "order": 6,
+      "controlStructureType": "BREAK",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 17,
+      "id": 31
+    },
+    {
+      "name": "case",
+      "parserTypeName": "CASTCaseStatement",
+      "code": "case AUD_FMT_S16:",
+      "columnNumber": 5,
+      "order": 7,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 21,
+      "id": 32
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "AUD_FMT_S16",
+      "code": "AUD_FMT_S16",
+      "typeFullName": "ANY",
+      "columnNumber": 10,
+      "order": 8,
+      "_label": "IDENTIFIER",
+      "lineNumber": 21,
+      "id": 33,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "sign = 1",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 9,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 23,
+      "id": 34,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sign",
+      "code": "sign",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 23,
+      "id": 35,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 23,
+      "id": 36,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "case",
+      "parserTypeName": "CASTCaseStatement",
+      "code": "case AUD_FMT_U16:",
+      "columnNumber": 5,
+      "order": 10,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 25,
+      "id": 37
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "AUD_FMT_U16",
+      "code": "AUD_FMT_U16",
+      "typeFullName": "ANY",
+      "columnNumber": 10,
+      "order": 11,
+      "_label": "IDENTIFIER",
+      "lineNumber": 25,
+      "id": 38,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "bits = 16",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 12,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 27,
+      "id": 39,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bits",
+      "code": "bits",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 27,
+      "id": 40,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "16",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 27,
+      "id": 41,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTBreakStatement",
+      "code": "break;",
+      "columnNumber": 9,
+      "order": 13,
+      "controlStructureType": "BREAK",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 29,
+      "id": 42
+    },
+    {
+      "name": "case",
+      "parserTypeName": "CASTCaseStatement",
+      "code": "case AUD_FMT_S32:",
+      "columnNumber": 5,
+      "order": 14,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 33,
+      "id": 43
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "AUD_FMT_S32",
+      "code": "AUD_FMT_S32",
+      "typeFullName": "ANY",
+      "columnNumber": 10,
+      "order": 15,
+      "_label": "IDENTIFIER",
+      "lineNumber": 33,
+      "id": 44,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "sign = 1",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 16,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 35,
+      "id": 45,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sign",
+      "code": "sign",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 35,
+      "id": 46,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "1",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 35,
+      "id": 47,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "case",
+      "parserTypeName": "CASTCaseStatement",
+      "code": "case AUD_FMT_U32:",
+      "columnNumber": 5,
+      "order": 17,
+      "_label": "JUMP_TARGET",
+      "argumentIndex": -1,
+      "lineNumber": 37,
+      "id": 48
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "AUD_FMT_U32",
+      "code": "AUD_FMT_U32",
+      "typeFullName": "ANY",
+      "columnNumber": 10,
+      "order": 18,
+      "_label": "IDENTIFIER",
+      "lineNumber": 37,
+      "id": 49,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.assignment",
+      "signature": "",
+      "code": "bits = 32",
+      "typeFullName": "<empty>",
+      "columnNumber": 9,
+      "order": 19,
+      "methodFullName": "<operator>.assignment",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 39,
+      "id": 50,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bits",
+      "code": "bits",
+      "typeFullName": "int",
+      "columnNumber": 9,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 39,
+      "id": 51,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "32",
+      "typeFullName": "int",
+      "columnNumber": 16,
+      "order": 2,
+      "_label": "LITERAL",
+      "lineNumber": 39,
+      "id": 52,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "parserTypeName": "CASTBreakStatement",
+      "code": "break;",
+      "columnNumber": 9,
+      "order": 20,
+      "controlStructureType": "BREAK",
+      "_label": "CONTROL_STRUCTURE",
+      "argumentIndex": -1,
+      "lineNumber": 41,
+      "id": 53
+    },
+    {
+      "code": "return info->freq == as->freq\n\n        && info->nchannels == as->nchannels\n\n        && info->sign == sign\n\n        && info->bits == bits\n\n        && info->swap_endianness == (as->endianness != AUDIO_HOST_ENDIANNESS);",
+      "columnNumber": 5,
+      "order": 6,
+      "_label": "RETURN",
+      "argumentIndex": -1,
+      "lineNumber": 45,
+      "id": 54
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "info->freq == as->freq\n\n        && info->nchannels == as->nchannels\n\n        && info->sign == sign\n\n        && info->bits == bits\n\n        && info->swap_endianness == (as->endianness != AUDIO_HOST_ENDIANNESS)",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 55,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "info->freq == as->freq\n\n        && info->nchannels == as->nchannels\n\n        && info->sign == sign\n\n        && info->bits == bits",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 56,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "info->freq == as->freq\n\n        && info->nchannels == as->nchannels\n\n        && info->sign == sign",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 57,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.logicalAnd",
+      "signature": "",
+      "code": "info->freq == as->freq\n\n        && info->nchannels == as->nchannels",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.logicalAnd",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 58,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "info->freq == as->freq",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 59,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "info->freq",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 60,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "info",
+      "code": "info",
+      "typeFullName": "audio_pcm_info*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 61,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "freq",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "freq",
+      "lineNumber": 45,
+      "id": 62
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "as->freq",
+      "typeFullName": "<empty>",
+      "columnNumber": 26,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 45,
+      "id": 63,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "as",
+      "code": "as",
+      "typeFullName": "audsettings_t*",
+      "columnNumber": 26,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 45,
+      "id": 64,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "freq",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "freq",
+      "lineNumber": 45,
+      "id": 65
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "info->nchannels == as->nchannels",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 2,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 66,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "info->nchannels",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 67,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "info",
+      "code": "info",
+      "typeFullName": "audio_pcm_info*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 68,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "nchannels",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "nchannels",
+      "lineNumber": 47,
+      "id": 69
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "as->nchannels",
+      "typeFullName": "<empty>",
+      "columnNumber": 31,
+      "order": 2,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 47,
+      "id": 70,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "as",
+      "code": "as",
+      "typeFullName": "audsettings_t*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 47,
+      "id": 71,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "nchannels",
+      "columnNumber": 31,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "nchannels",
+      "lineNumber": 47,
+      "id": 72
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "info->sign == sign",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 2,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 73,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "info->sign",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 49,
+      "id": 74,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "info",
+      "code": "info",
+      "typeFullName": "audio_pcm_info*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 75,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "sign",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "sign",
+      "lineNumber": 49,
+      "id": 76
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "sign",
+      "code": "sign",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 49,
+      "id": 77,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "info->bits == bits",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 2,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 78,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "info->bits",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 51,
+      "id": 79,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "info",
+      "code": "info",
+      "typeFullName": "audio_pcm_info*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 51,
+      "id": 80,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "bits",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "bits",
+      "lineNumber": 51,
+      "id": 81
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "bits",
+      "code": "bits",
+      "typeFullName": "int",
+      "columnNumber": 26,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 51,
+      "id": 82,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.equals",
+      "signature": "",
+      "code": "info->swap_endianness == (as->endianness != AUDIO_HOST_ENDIANNESS)",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 2,
+      "methodFullName": "<operator>.equals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 83,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "info->swap_endianness",
+      "typeFullName": "<empty>",
+      "columnNumber": 12,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 84,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "info",
+      "code": "info",
+      "typeFullName": "audio_pcm_info*",
+      "columnNumber": 12,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 85,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "swap_endianness",
+      "columnNumber": 12,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "swap_endianness",
+      "lineNumber": 53,
+      "id": 86
+    },
+    {
+      "name": "<operator>.notEquals",
+      "signature": "",
+      "code": "as->endianness != AUDIO_HOST_ENDIANNESS",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 2,
+      "methodFullName": "<operator>.notEquals",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 87,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "name": "<operator>.indirectFieldAccess",
+      "signature": "",
+      "code": "as->endianness",
+      "typeFullName": "<empty>",
+      "columnNumber": 38,
+      "order": 1,
+      "methodFullName": "<operator>.indirectFieldAccess",
+      "_label": "CALL",
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "dispatchType": "STATIC_DISPATCH",
+      "lineNumber": 53,
+      "id": 88,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "as",
+      "code": "as",
+      "typeFullName": "audsettings_t*",
+      "columnNumber": 38,
+      "order": 1,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 89,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "code": "endianness",
+      "columnNumber": 38,
+      "order": 2,
+      "_label": "FIELD_IDENTIFIER",
+      "argumentIndex": 2,
+      "canonicalName": "endianness",
+      "lineNumber": 53,
+      "id": 90
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "name": "AUDIO_HOST_ENDIANNESS",
+      "code": "AUDIO_HOST_ENDIANNESS",
+      "typeFullName": "ANY",
+      "columnNumber": 56,
+      "order": 2,
+      "_label": "IDENTIFIER",
+      "lineNumber": 53,
+      "id": 91,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 2
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "int",
+      "columnNumber": 1,
+      "order": 4,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 92
+    },
+    {
+      "name": "info",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "struct audio_pcm_info *info",
+      "typeFullName": "audio_pcm_info*",
+      "columnNumber": 31,
+      "order": 1,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 1,
+      "lineNumber": 1,
+      "id": 139
+    },
+    {
+      "name": "as",
+      "evaluationStrategy": "BY_VALUE",
+      "isVariadic": false,
+      "code": "audsettings_t *as",
+      "typeFullName": "audsettings_t*",
+      "columnNumber": 60,
+      "order": 2,
+      "_label": "METHOD_PARAMETER_OUT",
+      "index": 2,
+      "lineNumber": 1,
+      "id": 140
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 94
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      94
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      92
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      10,
+      16
+    ],
+    [
+      10,
+      19
+    ],
+    [
+      10,
+      54
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      22
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      23,
+      25
+    ],
+    [
+      23,
+      26
+    ],
+    [
+      23,
+      29
+    ],
+    [
+      23,
+      30
+    ],
+    [
+      23,
+      31
+    ],
+    [
+      23,
+      32
+    ],
+    [
+      23,
+      33
+    ],
+    [
+      23,
+      34
+    ],
+    [
+      23,
+      37
+    ],
+    [
+      23,
+      38
+    ],
+    [
+      23,
+      39
+    ],
+    [
+      23,
+      42
+    ],
+    [
+      23,
+      43
+    ],
+    [
+      23,
+      44
+    ],
+    [
+      23,
+      45
+    ],
+    [
+      23,
+      48
+    ],
+    [
+      23,
+      49
+    ],
+    [
+      23,
+      50
+    ],
+    [
+      23,
+      53
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      34,
+      36
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      39,
+      41
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      45,
+      47
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      52
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      55,
+      83
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      56,
+      78
+    ],
+    [
+      57,
+      58
+    ],
+    [
+      57,
+      73
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      58,
+      66
+    ],
+    [
+      59,
+      60
+    ],
+    [
+      59,
+      63
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      60,
+      62
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      63,
+      65
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      66,
+      70
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      67,
+      69
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      70,
+      72
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      73,
+      77
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      74,
+      76
+    ],
+    [
+      78,
+      79
+    ],
+    [
+      78,
+      82
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      79,
+      81
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      83,
+      87
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      84,
+      86
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      87,
+      91
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      88,
+      90
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      13,
+      16
+    ],
+    [
+      16,
+      22
+    ],
+    [
+      54,
+      92
+    ],
+    [
+      20,
+      26
+    ],
+    [
+      20,
+      62
+    ],
+    [
+      20,
+      34
+    ],
+    [
+      20,
+      39
+    ],
+    [
+      20,
+      45
+    ],
+    [
+      20,
+      50
+    ],
+    [
+      55,
+      54
+    ],
+    [
+      22,
+      20
+    ],
+    [
+      26,
+      62
+    ],
+    [
+      34,
+      39
+    ],
+    [
+      39,
+      62
+    ],
+    [
+      45,
+      50
+    ],
+    [
+      50,
+      62
+    ],
+    [
+      56,
+      55
+    ],
+    [
+      56,
+      86
+    ],
+    [
+      83,
+      55
+    ],
+    [
+      57,
+      56
+    ],
+    [
+      57,
+      81
+    ],
+    [
+      78,
+      56
+    ],
+    [
+      84,
+      90
+    ],
+    [
+      87,
+      83
+    ],
+    [
+      58,
+      57
+    ],
+    [
+      58,
+      76
+    ],
+    [
+      73,
+      57
+    ],
+    [
+      79,
+      78
+    ],
+    [
+      86,
+      84
+    ],
+    [
+      88,
+      87
+    ],
+    [
+      59,
+      58
+    ],
+    [
+      59,
+      69
+    ],
+    [
+      66,
+      58
+    ],
+    [
+      74,
+      73
+    ],
+    [
+      81,
+      79
+    ],
+    [
+      90,
+      88
+    ],
+    [
+      60,
+      65
+    ],
+    [
+      63,
+      59
+    ],
+    [
+      67,
+      72
+    ],
+    [
+      70,
+      66
+    ],
+    [
+      76,
+      74
+    ],
+    [
+      62,
+      60
+    ],
+    [
+      65,
+      63
+    ],
+    [
+      69,
+      67
+    ],
+    [
+      72,
+      70
+    ],
+    [
+      7,
+      13
+    ]
+  ],
+  
+  "cdg_edges":  [
+    [
+      20,
+      34
+    ],
+    [
+      20,
+      26
+    ],
+    [
+      20,
+      45
+    ],
+    [
+      20,
+      50
+    ],
+    [
+      20,
+      39
+    ],
+    [
+      56,
+      84
+    ],
+    [
+      56,
+      87
+    ],
+    [
+      56,
+      90
+    ],
+    [
+      56,
+      83
+    ],
+    [
+      56,
+      88
+    ],
+    [
+      56,
+      86
+    ],
+    [
+      57,
+      81
+    ],
+    [
+      57,
+      79
+    ],
+    [
+      57,
+      78
+    ],
+    [
+      58,
+      73
+    ],
+    [
+      58,
+      74
+    ],
+    [
+      58,
+      76
+    ],
+    [
+      59,
+      66
+    ],
+    [
+      59,
+      72
+    ],
+    [
+      59,
+      69
+    ],
+    [
+      59,
+      67
+    ],
+    [
+      59,
+      70
+    ]
+  ],
+  
+  "ddg_edges":  [
+    [
+      54,
+      92
+    ],
+    [
+      8,
+      92
+    ],
+    [
+      9,
+      92
+    ],
+    [
+      13,
+      92
+    ],
+    [
+      13,
+      92
+    ],
+    [
+      16,
+      92
+    ],
+    [
+      16,
+      92
+    ],
+    [
+      45,
+      92
+    ],
+    [
+      45,
+      92
+    ],
+    [
+      50,
+      92
+    ],
+    [
+      50,
+      92
+    ],
+    [
+      34,
+      92
+    ],
+    [
+      34,
+      92
+    ],
+    [
+      39,
+      92
+    ],
+    [
+      39,
+      92
+    ],
+    [
+      26,
+      92
+    ],
+    [
+      26,
+      92
+    ],
+    [
+      59,
+      92
+    ],
+    [
+      59,
+      92
+    ],
+    [
+      58,
+      92
+    ],
+    [
+      66,
+      92
+    ],
+    [
+      66,
+      92
+    ],
+    [
+      58,
+      92
+    ],
+    [
+      57,
+      92
+    ],
+    [
+      73,
+      92
+    ],
+    [
+      73,
+      92
+    ],
+    [
+      57,
+      92
+    ],
+    [
+      56,
+      92
+    ],
+    [
+      78,
+      92
+    ],
+    [
+      78,
+      92
+    ],
+    [
+      56,
+      92
+    ],
+    [
+      55,
+      92
+    ],
+    [
+      83,
+      92
+    ],
+    [
+      87,
+      92
+    ],
+    [
+      87,
+      92
+    ],
+    [
+      83,
+      92
+    ],
+    [
+      55,
+      92
+    ],
+    [
+      55,
+      92
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      55,
+      54
+    ],
+    [
+      7,
+      25
+    ],
+    [
+      7,
+      26
+    ],
+    [
+      7,
+      30
+    ],
+    [
+      7,
+      33
+    ],
+    [
+      7,
+      34
+    ],
+    [
+      7,
+      38
+    ],
+    [
+      7,
+      39
+    ],
+    [
+      7,
+      44
+    ],
+    [
+      7,
+      45
+    ],
+    [
+      7,
+      49
+    ],
+    [
+      7,
+      50
+    ],
+    [
+      56,
+      55
+    ],
+    [
+      56,
+      55
+    ],
+    [
+      83,
+      55
+    ],
+    [
+      83,
+      55
+    ],
+    [
+      57,
+      56
+    ],
+    [
+      57,
+      56
+    ],
+    [
+      78,
+      56
+    ],
+    [
+      78,
+      56
+    ],
+    [
+      8,
+      83
+    ],
+    [
+      87,
+      83
+    ],
+    [
+      87,
+      83
+    ],
+    [
+      58,
+      57
+    ],
+    [
+      58,
+      57
+    ],
+    [
+      73,
+      57
+    ],
+    [
+      73,
+      57
+    ],
+    [
+      8,
+      78
+    ],
+    [
+      13,
+      78
+    ],
+    [
+      50,
+      78
+    ],
+    [
+      39,
+      78
+    ],
+    [
+      7,
+      78
+    ],
+    [
+      9,
+      87
+    ],
+    [
+      7,
+      87
+    ],
+    [
+      59,
+      58
+    ],
+    [
+      59,
+      58
+    ],
+    [
+      66,
+      58
+    ],
+    [
+      66,
+      58
+    ],
+    [
+      8,
+      73
+    ],
+    [
+      16,
+      73
+    ],
+    [
+      45,
+      73
+    ],
+    [
+      34,
+      73
+    ],
+    [
+      26,
+      73
+    ],
+    [
+      7,
+      73
+    ],
+    [
+      8,
+      59
+    ],
+    [
+      9,
+      59
+    ],
+    [
+      8,
+      66
+    ],
+    [
+      9,
+      66
+    ]
+  ]
+
+}

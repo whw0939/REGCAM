@@ -1,0 +1,103 @@
+{
+  
+  "ast_nodes":  [
+    {
+      "name": "<global>",
+      "astParentFullName": "tmp.c:<global>",
+      "columnNumberEnd": 1,
+      "fullName": "tmp.c:<global>",
+      "signature": "",
+      "astParentType": "TYPE_DECL",
+      "columnNumber": 1,
+      "lineNumberEnd": 43,
+      "_label": "METHOD",
+      "code": "<global>",
+      "isExternal": false,
+      "lineNumber": 1,
+      "id": 5,
+      "order": 1,
+      "filename": "tmp.c"
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "code": "<empty>",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 1,
+      "_label": "BLOCK",
+      "lineNumber": 1,
+      "id": 6,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": -1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "parserTypeName": "CASTProblemDeclaration",
+      "code": "static int dxva2_vp9_start_frame(AVCodecContext *avctx,\n\n                                 av_unused const uint8_t *buffer,\n\n                                 av_unused uint32_t size)\n\n{\n\n    const VP9SharedContext *h = avctx->priv_data;\n\n    AVDXVAContext *ctx = avctx->hwaccel_context;\n\n    struct vp9_dxva2_picture_context *ctx_pic = h->frames[CUR_FRAME].hwaccel_picture_private;\n\n\n\n    if (DXVA_CONTEXT_DECODER(avctx, ctx) == NULL ||\n\n        DXVA_CONTEXT_CFG(avctx, ctx) == NULL ||\n\n        DXVA_CONTEXT_COUNT(avctx, ctx) <= 0)\n\n        return -1;\n\n    av_assert0(ctx_pic);\n\n\n\n    /* Fill up DXVA_PicParams_VP9 */\n\n    if (fill_picture_parameters(avctx, ctx, h, &ctx_pic->pp) < 0)\n\n        return -1;\n\n\n\n    ctx_pic->bitstream_size = 0;\n\n    ctx_pic->bitstream      = NULL;\n\n    return 0;\n\n}",
+      "typeFullName": "<empty>",
+      "columnNumber": 1,
+      "order": 1,
+      "containedRef": "<empty>",
+      "_label": "UNKNOWN",
+      "lineNumber": 1,
+      "id": 7,
+      "possibleTypes": [
+        
+      ],
+      "argumentIndex": 1
+    },
+    {
+      "dynamicTypeHintFullName": [
+        
+      ],
+      "evaluationStrategy": "BY_VALUE",
+      "code": "RET",
+      "typeFullName": "ANY",
+      "columnNumber": 1,
+      "order": 2,
+      "_label": "METHOD_RETURN",
+      "possibleTypes": [
+        
+      ],
+      "lineNumber": 1,
+      "id": 8
+    }
+  ],
+  
+  "ast_edges":  [
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  
+  "cfg_edges":  [
+    [
+      13,
+      15
+    ]
+  ],
+  
+  "cdg_edges":  [
+    
+  ],
+  
+  "ddg_edges":  [
+    
+  ]
+
+}
